@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>App name</title>
+  <link rel="stylesheet" href="https://cdn.winuihub.com/winonweb/0.1.0-beta.2/winonweb.css" />
+  <script type="module" src="https://cdn.winuihub.com/winonweb/0.1.0-beta.2/winonweb.js"></script>
+  <style>
+    /* The page is the window: it fills the browser and only the content scrolls. */
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    [hidden] { display: none !important; }
+
+    /* WinUI's TitleBar. Windows draws the window's own buttons. */
+    .title-bar { display: flex; align-items: center; gap: 16px; flex: none; height: 48px; padding-inline: 16px; font: var(--win-type-caption); }
+    .glyph { font: 16px/1 var(--win-font-family-icons); }
+
+    win-navigation-view { flex: 1; min-height: 0; }
+    .page { box-sizing: border-box; height: 100%; overflow: auto; padding: 16px 56px 36px; }
+    .page > * { max-width: 1000px; }
+    .page h2 { margin: 16px 0 8px; font: var(--win-type-body-strong); }
+    .secondary { color: var(--win-text-fill-color-secondary); }
+
+    .cards { display: grid; gap: 4px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    /* A row has 16px of its own at the start: this puts its text in line with the page. */
+    .page > win-list-view { margin-inline: -16px; max-width: 1032px; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; align-items: center; gap: 16px; padding-block: 8px; }
+    .row .name { overflow: hidden; text-overflow: ellipsis; }
+    .row .amount { text-align: end; }
+    .row win-button { margin-inline-end: 3px; } /* room for its focus frame */
+    .row win-button .glyph { display: block; }
+    .row small { display: block; font: var(--win-type-caption); color: var(--win-text-fill-color-secondary); }
+    /* In high contrast a row turns its own colors around under the pointer: its text has to follow. */
+    @media (forced-colors: active) { .page .row * { color: inherit; } }
+    .empty { display: grid; justify-items: center; gap: 8px; padding: 64px 16px; text-align: center; }
+    .empty .glyph { font-size: 40px; }
+    .empty p { margin: 0; }
+    .fields { display: grid; gap: 16px; }
+    .error { color: var(--win-system-fill-color-critical); }
+
+    @media (max-width: 640px) {
+      .page { padding: 16px; }
+      .row { grid-template-columns: minmax(0, 1fr) auto auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-bar">
+    <span class="glyph" aria-hidden="true">&#xE74C;</span>
+    <span>App name</span>
+  </header>
+
+  <!-- The view's own `header` is the page's title: it stays clear of the menu button in a narrow window.
+       Remove back-button="collapsed" when there are pages to go back from. -->
+  <win-navigation-view label="Pages" back-button="collapsed" open-pane-length="240">
+    <win-navigation-view-item slot="menu" icon="&#xE80F;" value="home" selected>Home</win-navigation-view-item>
+
+    <section class="page" data-page="home">
+      <div class="toolbar">
+        <win-button id="add" appearance="accent"><span slot="icon" class="glyph">&#xE710;</span>Add item</win-button>
+      </div>
+      <win-list-view id="items" aria-label="Items" selection-mode="none" item-click-enabled></win-list-view>
+      <div class="empty" id="empty" hidden>
+        <span class="glyph" aria-hidden="true">&#xE7B8;</span>
+        <p>Nothing here yet</p>
+        <p class="secondary">What you add shows up here.</p>
+      </div>
+    </section>
+
+    <section class="page" data-page="settings" hidden>
+      <h2>Appearance</h2>
+      <div class="cards">
+        <win-settings-card icon="&#xE790;" header="App theme" description="Which colors the app uses">
+          <win-combo-box id="theme" label="App theme" value="system">
+            <win-combo-box-item value="system">Use system setting</win-combo-box-item>
+            <win-combo-box-item value="light">Light</win-combo-box-item>
+            <win-combo-box-item value="dark">Dark</win-combo-box-item>
+          </win-combo-box>
+        </win-settings-card>
+      </div>
+    </section>
+  </win-navigation-view>
+
+  <!-- One menu for all rows, one dialog to add and to edit, and one question before anything is lost. -->
+  <win-menu-flyout id="row-menu">
+    <win-menu-flyout-item value="edit" icon="&#xE70F;">Edit</win-menu-flyout-item>
+    <win-menu-flyout-item value="delete" icon="&#xE74D;">Delete</win-menu-flyout-item>
+  </win-menu-flyout>
+
+  <win-content-dialog id="editor" close-button-text="Cancel" default-button="primary">
+    <div class="fields">
+      <win-text-box id="name" header="Name"></win-text-box>
+      <win-number-box id="amount" header="Amount" min="0"></win-number-box>
+    </div>
+  </win-content-dialog>
+
+  <win-content-dialog id="confirm" heading="Delete item?" primary-button-text="Delete" close-button-text="Cancel" default-button="close">
+    <span id="confirm-text"></span>
+  </win-content-dialog>
+
+  <script type="module">
+    const $ = (selector) => document.querySelector(selector);
+    await customElements.whenDefined('win-navigation-view');
+
+    // --- Data: made up, and kept only while the page is open ---
+    let nextId = 3;
+    let items = [
+      { id: '1', name: 'First item', detail: 'Changed today', amount: 12.5 },
+      { id: '2', name: 'Second item', detail: 'Changed yesterday', amount: 4 },
+    ];
+
+    // --- Pages. #settings opens one directly. No element has that as its id: Tab would start from there ---
+    const nav = $('win-navigation-view');
+    const show = (id) => {
+      for (const page of document.querySelectorAll('.page')) page.hidden = page.dataset.page !== id;
+      nav.header = nav.selectedItem?.label ?? 'Settings';
+      history.replaceState(null, '', `#${id}`);
+    };
+    nav.addEventListener('selectionchanged', (e) => show(e.detail.isSettings ? 'settings' : e.detail.item.value));
+    const open = () => {
+      const id = location.hash.slice(1);
+      const item = id === 'settings' ? nav.settingsItem : document.querySelector(`win-navigation-view-item[value="${CSS.escape(id)}"]`);
+      if (item && item !== nav.selectedItem) nav.selectedItem = item;
+      else if (nav.selectedItem !== nav.settingsItem) show(nav.selectedItem.value);
+    };
+    addEventListener('hashchange', open);
+    open();
+
+    // --- Home ---
+    const list = $('#items');
+    const render = () => {
+      list.replaceChildren(...items.map((entry) => {
+        const row = document.createElement('win-list-view-item');
+        row.value = entry.id;
+        row.innerHTML = `
+          <div class="row">
+            <div class="name"><span></span><small></small></div>
+            <span class="amount"></span>
+            <win-button appearance="subtle"><span class="glyph">&#xE712;</span><win-tooltip>More options</win-tooltip></win-button>
+          </div>`;
+        row.querySelector('.name span').textContent = entry.name;
+        row.querySelector('small').textContent = entry.detail;
+        row.querySelector('.amount').textContent = entry.amount.toLocaleString();
+        const more = row.querySelector('win-button');
+        more.setAttribute('aria-label', `More options for ${entry.name}`);
+        more.addEventListener('click', () => openMenu(entry, more));
+        return row;
+      }));
+      list.hidden = !items.length;
+      $('#empty').hidden = items.length > 0;
+    };
+    /** The rows are new after render(). They take the focus a frame later. */
+    const focusRow = async (id) => {
+      await new Promise(requestAnimationFrame);
+      const row = list.items.find((element) => element.value === id);
+      row?.scrollIntoView({ block: 'nearest' });
+      row?.focus();
+    };
+    const entryOf = (row) => items.find((entry) => entry.id === row.value);
+
+    // --- Add and edit: errors go under the fields, and keep the dialog open ---
+    const editor = $('#editor');
+    const name = $('#name');
+    const amount = $('#amount');
+    const rules = [
+      [name, () => (name.value.trim() ? '' : 'Enter a name.')],
+      [amount, () => (amount.value > 0 ? '' : 'Enter an amount above 0.')],
+    ];
+    const setError = (field, text) => {
+      field.querySelector('.error')?.remove();
+      if (text) field.insertAdjacentHTML('beforeend', `<span slot="description" class="error">${text}</span>`);
+    };
+    for (const [field] of rules) for (const type of ['input', 'change']) field.addEventListener(type, () => setError(field));
+    editor.addEventListener('primarybuttonclick', (e) => {
+      for (const [field, check] of rules) setError(field, check());
+      const wrong = rules.find(([, check]) => check());
+      if (!wrong) return;
+      e.preventDefault();
+      wrong[0].focus();
+    });
+    const edit = async (entry) => {
+      editor.heading = entry ? 'Edit item' : 'Add item';
+      editor.primaryButtonText = entry ? 'Save' : 'Add';
+      name.value = entry?.name ?? '';
+      amount.value = entry?.amount ?? NaN;
+      for (const [field] of rules) setError(field);
+      if (await editor.show() !== 'primary') return;
+      const values = { name: name.value.trim(), amount: amount.value, detail: 'Changed now' };
+      if (entry) Object.assign(entry, values);
+      else items.unshift(entry = { id: String(nextId++), ...values });
+      render();
+      focusRow(entry.id);
+    };
+    $('#add').addEventListener('click', () => edit());
+    list.addEventListener('itemclick', (e) => edit(entryOf(e.detail.item)));
+
+    const remove = async (entry) => {
+      $('#confirm-text').textContent = `${entry.name} is removed from the list.`;
+      if (await $('#confirm').show() !== 'primary') return;
+      const at = items.indexOf(entry);
+      const next = items[at + 1] ?? items[at - 1];
+      items = items.filter((other) => other !== entry);
+      render();
+      if (next) focusRow(next.id);
+      else $('#add').focus();
+    };
+
+    // --- The menu of a row: from its button, or with a right click ---
+    const menu = $('#row-menu');
+    let chosen;
+    const openMenu = (entry, anchor, point) => {
+      chosen = entry;
+      menu.showAt(anchor, point);
+    };
+    menu.addEventListener('click', (e) => {
+      if (e.target.value === 'edit') edit(chosen);
+      if (e.target.value === 'delete') remove(chosen);
+    });
+    list.addEventListener('contextmenu', (e) => {
+      const row = e.target.closest('win-list-view-item');
+      if (!row) return;
+      e.preventDefault();
+      openMenu(entryOf(row), row, { x: e.clientX, y: e.clientY });
+    });
+    render();
+
+    // --- Theme. ?theme=dark in the address sets it too, for screenshots ---
+    const setTheme = (theme) => {
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.winTheme = theme;
+      else delete document.documentElement.dataset.winTheme;
+    };
+    const theme = $('#theme');
+    theme.value = new URLSearchParams(location.search).get('theme') ?? 'system';
+    setTheme(theme.value);
+    theme.addEventListener('change', () => setTheme(theme.value));
+  </script>
+</body>
+</html>

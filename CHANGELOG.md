@@ -5,6 +5,9 @@ released together, with the same version. [todo.md](todo.md#versioning) says wha
 
 ## Unreleased
 
+- **A plugin for coding agents**, `winui-prototype`, from this repository: its skill `prototype` turns an idea
+  into a clickable page, and `build-native` turns that page into a WinUI 3 app. See the
+  [README](README.md#from-a-web-prototype-to-native-winui).
 - **InfoBar and TeachingTip**: the corners of the close button's focus ring are as round as WinUI's.
 
 ## 0.1.0-beta.2 (December 22, 2026)

@@ -17,6 +17,8 @@
     "check:bundle": "node scripts/check-bundle.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:packages": "node scripts/check-packages.mjs",
+    "check:skills": "node scripts/skills.mjs --check",
+    "skills:build": "node scripts/skills.mjs",
     "set-version": "node scripts/set-version.mjs",
     "cdn:build": "node scripts/cdn.mjs",
     "cdn:dev": "npx --yes wrangler@4.169.1 dev --config cdn/wrangler.jsonc --port 8787",

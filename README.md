@@ -133,7 +133,21 @@ differs](docs/fidelity.md)
 ### From a web prototype to native WinUI
 
 A screen made with these controls is a precise brief: each one stands for the WinUI control of the same name, at
-the same size and in the same colors. Give the agent or developer:
+the same size and in the same colors.
+
+**With a coding agent**, install the plugin `winui-prototype`. It has two skills: `prototype` turns an idea into a
+clickable page, and `build-native` turns that page into a WinUI 3 app.
+
+| Agent | Install |
+| --- | --- |
+| Claude Code | `claude plugin marketplace add winuihub/winonweb`<br>`claude plugin install winui-prototype@winonweb` |
+| GitHub Copilot CLI | `copilot plugin marketplace add winuihub/winonweb`<br>`copilot plugin install winui-prototype@winonweb` |
+| OpenAI Codex | `codex plugin marketplace add winuihub/winonweb`<br>then choose it in Codex's list of plugins |
+| Others | copy the folders in [`plugins/winui-prototype/skills`](plugins/winui-prototype/skills) to where your agent keeps its skills |
+
+Then say, for example, "Prototype a subscription tracker for Windows", and later "Now build it in WinUI".
+
+**Without the plugin**, give the agent or developer:
 
 1. **The prototype's code**, and a screenshot in light and dark.
 2. **`node_modules/@winonweb/components/custom-elements.json`**. It describes every property and event, with

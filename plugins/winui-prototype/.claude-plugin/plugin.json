@@ -1,0 +1,21 @@
+{
+  "name": "winui-prototype",
+  "version": "0.1.0",
+  "description": "Turn an idea into a clickable prototype of a Windows app, with WinUI 3 controls for the web (WinOnWeb), and then into a native WinUI 3 app. Not affiliated with Microsoft.",
+  "author": {
+    "name": "Aadhil"
+  },
+  "homepage": "https://winuihub.com/winonweb/",
+  "repository": "https://github.com/winuihub/winonweb",
+  "license": "MIT",
+  "keywords": [
+    "windows",
+    "winui",
+    "prototype",
+    "mockup",
+    "design",
+    "fluent",
+    "winonweb"
+  ],
+  "displayName": "WinUI prototype"
+}

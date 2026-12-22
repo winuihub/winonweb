@@ -18,9 +18,11 @@ A release goes to four places, in this order:
 npm run set-version 0.1.0-beta.3   # then CHANGELOG.md, and the exact version in packages/components/README.md
 npm ci
 npm run build
+npm run skills:build                # the guides of the plugin for coding agents, for this version
 npm run check:controls
 npm run check:bundle
 npm run check:packages
+npm run check:skills
 npm run check:a11y
 node scripts/publish.mjs           # shows what would be published, and publishes nothing
 ```
@@ -28,6 +30,20 @@ node scripts/publish.mjs           # shows what would be published, and publishe
 The tests have to pass on GitHub for the commit that is released. Try the packed files in the apps of the
 reference store too (`tools/framework_apps`), and in a plain React and Vue app: that is where missing files
 and wrong types show.
+
+The plugin's prototypes load the version from the CDN, so push that commit only when the release follows at once.
+
+## The plugin for coding agents
+
+`plugins/winui-prototype` has two skills: `prototype` and `build-native`. This repository is its marketplace, for
+Claude Code and Copilot (`.claude-plugin/`) and for Codex (`.agents/plugins/`): what is on `main` is what people install.
+
+- The guides in `references/controls`, `references/controls.md` and `elements.json` are written by `npm run skills:build`,
+  from `custom-elements.json` and the gallery's pages. Where WinUI has another name, and the description of a property
+  does not say so, it goes in `scripts/lib/winui-names.mjs`. Look it up first (`winapp find-api members <type>`).
+- The rest is written by hand.
+- After any change, raise the plugin's own version in both `plugin.json` files, also when only the guides are new for a
+  release. Without that, nobody who has the plugin gets it, and no check notices.
 
 ## A release by hand
 

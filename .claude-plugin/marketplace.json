@@ -1,0 +1,15 @@
+{
+  "name": "winonweb",
+  "description": "Plugins for coding agents, from WinOnWeb: WinUI 3 controls for the web.",
+  "owner": {
+    "name": "Aadhil"
+  },
+  "plugins": [
+    {
+      "name": "winui-prototype",
+      "source": "./plugins/winui-prototype",
+      "description": "Turn an idea into a clickable prototype of a Windows app, with WinUI 3 controls for the web (WinOnWeb), and then into a native WinUI 3 app. Not affiliated with Microsoft.",
+      "category": "development"
+    }
+  ]
+}
