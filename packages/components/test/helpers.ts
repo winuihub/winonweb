@@ -147,3 +147,17 @@ export async function axNode(
 
 export const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 export const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/**
+ * Wait for the CSS transitions that a new state starts in the fixtures. A fixed time is not enough: on a
+ * slow machine an 83ms fade can still be running after 150ms.
+ */
+export async function transitioned(): Promise<void> {
+  await wait(150);
+  const running = (root: ParentNode): Animation[] =>
+    [...root.querySelectorAll('*')].flatMap(({ shadowRoot }) =>
+      shadowRoot ? [...shadowRoot.getAnimations().filter((a) => a instanceof CSSTransition), ...running(shadowRoot)] : [],
+    );
+  // A transition that another one replaces is cancelled, and `finished` rejects.
+  await Promise.all(containers.flatMap(running).map((a) => a.finished.catch(() => {})));
+}

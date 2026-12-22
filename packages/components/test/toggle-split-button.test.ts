@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinMenuFlyout, WinToggleSplitButton } from '../src/index.js';
-import { axNode, cleanup, fixture, isChromium, part, rgba, settle, tokenValue, wait } from './helpers.js';
+import { axNode, cleanup, fixture, isChromium, part, rgba, settle, tokenValue, transitioned } from './helpers.js';
 
 afterEach(async () => {
   for (const m of document.querySelectorAll('win-menu-flyout')) m.hide();
@@ -30,9 +30,6 @@ const borders = (el: Element) => {
   return [rgba(s.borderTopColor), rgba(s.borderBottomColor)];
 };
 const token = (el: Element, name: string, prop: 'color' | 'background-color' = 'background-color') => rgba(tokenValue(el, name, prop));
-
-/** Wait out the 83 ms background transition. */
-const transitioned = () => wait(150);
 
 const ACCENT = '--win-accent-fill-color-default';
 const ACCENT_OVER = '--win-accent-fill-color-secondary';

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinHyperlinkButton } from '../src/index.js';
-import { argb, axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, wait } from './helpers.js';
+import { argb, axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, transitioned, wait } from './helpers.js';
 
 afterEach(() => {
   cleanup();
@@ -88,7 +88,7 @@ describe('win-hyperlink-button', () => {
     it('hover: SubtleFillColorSecondary fill, AccentTextFillColorSecondary text', async () => {
       const el = await fixture<WinHyperlinkButton>('<win-hyperlink-button>Hover</win-hyperlink-button>', 'light');
       await userEvent.hover(el);
-      await wait(150);
+      await transitioned();
       const s = getComputedStyle(part(el, 'base'));
       expect(rgba(s.backgroundColor)).toEqual(argb('#09000000'));
       expect(rgba(s.color)).toEqual(argb('#FF001A68'));
@@ -99,7 +99,7 @@ describe('win-hyperlink-button', () => {
       const el = await fixture<WinHyperlinkButton>('<win-hyperlink-button>Press</win-hyperlink-button>', 'light');
       el.focus();
       await userEvent.keyboard('[Space>]');
-      await wait(150);
+      await transitioned();
       const s = getComputedStyle(part(el, 'base'));
       expect(rgba(s.backgroundColor)).toEqual(argb('#06000000'));
       expect(rgba(s.color)).toEqual(argb('#FF0067C0'));

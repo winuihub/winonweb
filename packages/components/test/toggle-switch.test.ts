@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinToggleSwitch } from '../src/index.js';
-import { argb, axNode, cleanup, fill, fixture, internals, isChromium, part, rgba, settle, shadow, wait } from './helpers.js';
+import { argb, axNode, cleanup, fill, fixture, internals, isChromium, part, rgba, settle, shadow, transitioned, wait } from './helpers.js';
 
 afterEach(cleanup);
 
@@ -134,14 +134,14 @@ describe('win-toggle-switch', () => {
 
     it('on: AccentFillColorDefault track and TextOnAccentFillColorPrimary knob, per theme', async () => {
       const el = await fixture<WinToggleSwitch>('<win-toggle-switch checked></win-toggle-switch>', 'light');
-      await wait(150);
+      await transitioned();
       const bounds = () => getComputedStyle(part(el, 'track'), '::after');
       expect(rgba(bounds().backgroundColor)).toEqual(argb('#FF0067C0'));
       expect(bounds().opacity).toBe('1');
       expect(getComputedStyle(part(el, 'track'), '::before').opacity).toBe('0');
       expect(rgba(getComputedStyle(part(el, 'thumb')).backgroundColor)).toEqual(argb('#FFFFFFFF'));
       el.parentElement!.dataset.winTheme = 'dark';
-      await wait(150);
+      await transitioned();
       expect(rgba(bounds().backgroundColor)).toEqual(argb('#FF4CC2FF'));
       expect(rgba(getComputedStyle(part(el, 'thumb')).backgroundColor)).toEqual(argb('#FF000000'));
     });

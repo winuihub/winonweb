@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinButton } from '../src/index.js';
-import { argb, axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, tokenValue, wait } from './helpers.js';
+import { argb, axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, tokenValue, transitioned, wait } from './helpers.js';
 
 afterEach(cleanup);
 
@@ -163,7 +163,7 @@ describe('win-button', () => {
       const el = await fixture<WinButton>('<win-button>Flip</win-button>', 'light');
       const before = getComputedStyle(part(el, 'base')).backgroundColor;
       el.parentElement!.dataset.winTheme = 'dark';
-      await wait(150); // BrushTransition: the background animates over 83ms
+      await transitioned(); // BrushTransition: the background animates over 83ms
       const after = getComputedStyle(part(el, 'base')).backgroundColor;
       expect(rgba(before)).not.toEqual(rgba(after));
       expect(rgba(after)).toEqual(argb('#0FFFFFFF'));
@@ -188,7 +188,7 @@ describe('win-button', () => {
       const el = await fixture<WinButton>('<win-button>Press</win-button>', 'light');
       el.focus();
       await userEvent.keyboard('[Space>]');
-      await wait(150);
+      await transitioned();
       const s = getComputedStyle(part(el, 'base'));
       expect(rgba(s.backgroundColor)).toEqual(argb('#4DF9F9F9'));
       expect(rgba(s.color)).toEqual(argb('#9E000000'));
@@ -200,7 +200,7 @@ describe('win-button', () => {
       const el = await fixture<WinButton>('<win-button appearance="accent">Press</win-button>', 'light');
       el.focus();
       await userEvent.keyboard('[Space>]');
-      await wait(150);
+      await transitioned();
       const s = getComputedStyle(part(el, 'base'));
       expect(rgba(s.color)).toEqual(argb('#B3FFFFFF'));
       expect(rgba(s.backgroundColor)).toEqual(rgba('rgb(0 103 192 / 0.8)'));
@@ -213,7 +213,7 @@ describe('win-button', () => {
       await userEvent.hover(el);
       const s = getComputedStyle(part(el, 'base'));
       expect(s.transitionDuration).toContain('0.083s');
-      await wait(150);
+      await transitioned();
       expect(rgba(getComputedStyle(part(el, 'base')).backgroundColor)).toEqual(argb('#80F9F9F9'));
       await userEvent.unhover(el);
     });
@@ -229,7 +229,7 @@ describe('win-button', () => {
       const el = await fixture<WinButton>('<win-button appearance="subtle">Subtle</win-button>', 'light');
       expect(rgba(getComputedStyle(part(el, 'base')).backgroundColor)[3]).toBe(0);
       await userEvent.hover(el);
-      await wait(150);
+      await transitioned();
       const s = getComputedStyle(part(el, 'base'));
       expect(rgba(s.backgroundColor)).toEqual(argb('#09000000'));
       expect(rgba(s.borderTopColor)).toEqual(argb('#09000000'));

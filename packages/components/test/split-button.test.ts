@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinMenuFlyout, WinMenuFlyoutItem, WinSplitButton } from '../src/index.js';
 import { ceilToDevicePixel } from '../src/base/layout-round.js';
-import { cleanup, fixture, internals, part, rgba, settle, tokenValue, wait } from './helpers.js';
+import { cleanup, fixture, internals, part, rgba, settle, tokenValue, transitioned, wait } from './helpers.js';
 
 afterEach(async () => {
   for (const m of document.querySelectorAll('win-menu-flyout')) m.hide();
@@ -47,9 +47,6 @@ async function laidOut(root: HTMLElement): Promise<void> {
   await document.fonts.ready;
   await wait(50);
 }
-
-/** Wait out the 83 ms background transition. */
-const transitioned = () => wait(150);
 
 async function clickSecondary(button: WinSplitButton): Promise<WinMenuFlyout> {
   await userEvent.click(part(button, 'secondary'));

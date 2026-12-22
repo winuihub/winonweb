@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinToggleButton } from '../src/index.js';
-import { argb, axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, tokenValue, wait } from './helpers.js';
+import { argb, axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, tokenValue, transitioned } from './helpers.js';
 
 afterEach(cleanup);
 
@@ -103,7 +103,7 @@ describe('win-toggle-button', () => {
       const el = await fixture<WinToggleButton>('<win-toggle-button checked>T</win-toggle-button>', 'light');
       el.focus();
       await userEvent.keyboard('[Space>]');
-      await wait(150);
+      await transitioned();
       const s = getComputedStyle(part(el, 'base'));
       expect(rgba(s.backgroundColor)).toEqual(rgba('rgb(0 103 192 / 0.8)'));
       expect(rgba(s.color)).toEqual(argb('#B3FFFFFF'));
