@@ -1,6 +1,7 @@
 import type { PropertyValues } from 'lit';
 import { accessibleText } from './accessible-text.js';
-import { snapToDevicePixel } from './layout-round.js';
+import { outerBox, snapToDevicePixel } from './layout-round.js';
+import { movedSince, movedSinceAt } from './moved.js';
 import { WinElement } from './win-element.js';
 
 /**
@@ -112,6 +113,8 @@ export abstract class WinFlyoutBase extends WinElement {
   #placementOverride: FlyoutPlacement | null = null;
   #restoreFocus: HTMLElement | null = null;
   #shown = false;
+  /** Whether what it was placed against has moved since. */
+  #moved: () => boolean = () => true;
   /**
    * The anchor a light-dismiss pointerdown landed on, until that press's click has been
    * dispatched: that click must not reopen the flyout, and no later one is affected.
@@ -228,7 +231,7 @@ export abstract class WinFlyoutBase extends WinElement {
     popup.style.left = '0px';
     popup.style.top = '0px';
     // Not offsetWidth: rounded to whole pixels, it puts a centered flyout half a pixel off.
-    const { width: w, height: h } = popup.getBoundingClientRect();
+    const { width: w, height: h } = outerBox(popup);
     const vw = document.documentElement.clientWidth;
     const vh = document.documentElement.clientHeight;
     let left: number;
@@ -260,6 +263,7 @@ export abstract class WinFlyoutBase extends WinElement {
     popup.style.top = `${snapToDevicePixel(top)}px`;
     popup.classList.toggle('up', side === 'top');
     popup.dataset.side = side;
+    this.#moved = this.#point ? movedSinceAt(this.#point.x, this.#point.y, popup) : movedSince(this.#target);
   }
 
   // --- Lifecycle ---------------------------------------------------------------
@@ -362,7 +366,7 @@ export abstract class WinFlyoutBase extends WinElement {
 
   // Scrolling the page would leave the flyout behind: close it, as WinUI does when its window moves.
   #onScroll = (e: Event): void => {
-    if (!e.composedPath().includes(this)) this.hide();
+    if (!e.composedPath().includes(this) && this.#moved()) this.hide();
   };
 
   #onViewportChange = (): void => {

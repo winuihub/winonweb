@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinMenuFlyout, WinMenuFlyoutItem, WinMenuFlyoutSubItem } from '../src/index.js';
-import { axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, shadow, tokenValue, wait } from './helpers.js';
+import { axNode, cleanup, fixture, internals, isChromium, outerRect, part, rgba, ringColor, settle, shadow, tokenValue, wait } from './helpers.js';
 
 afterEach(async () => {
   for (const m of document.querySelectorAll('win-menu-flyout')) m.hide();
@@ -96,7 +96,7 @@ describe('win-menu-flyout', () => {
   it('touch opening: 40px rows, 3px separator, 129px tall as in the Gallery; centred 4px above the button', async () => {
     const root = await fixture(OPTIONS);
     const menu = await openByTouch(root);
-    const box = rect(surface(menu));
+    const box = outerRect(surface(menu));
     const rows = itemsOf(menu).map((i) => rect(i).height);
     expect(rows).toEqual([40, 40, 40]);
     expect(rect(root.querySelector('win-menu-flyout-separator')!).height).toBe(3);
@@ -105,15 +105,18 @@ describe('win-menu-flyout', () => {
     const button = rect(root.querySelector('win-button')!);
     expect(button.top - box.bottom).toBe(4);
     expect(Math.abs(box.left + box.width / 2 - (button.left + button.width / 2))).toBeLessThan(0.51);
-    // CornerRadius 8 on the centre of the border: 8.5 outside.
-    expect(getComputedStyle(surface(menu)).borderTopLeftRadius).toBe('8.5px');
+    // CornerRadius 8 on the centre of the border: 7.5 inside. The border is a ring of the shadow,
+    // so that the shadow shows through it.
+    expect(getComputedStyle(surface(menu)).borderTopLeftRadius).toBe('7.5px');
+    expect(getComputedStyle(surface(menu)).borderTopWidth).toBe('0px');
+    expect(ringColor(surface(menu))).toEqual(rgba(tokenValue(menu, '--win-surface-stroke-color-flyout')));
   });
 
   it('mouse opening: narrow 32px rows; the menu surface takes focus', async () => {
     const root = await fixture(OPTIONS);
     const menu = await openByClick(root);
     expect(itemsOf(menu).map((i) => rect(i).height)).toEqual([32, 32, 32]);
-    expect(rect(surface(menu)).height).toBe(105);
+    expect(outerRect(surface(menu)).height).toBe(105);
     expect(menu.matches(':state(narrow)')).toBe(true);
     expect(deepActive()).toBe(surface(menu));
   });
@@ -121,7 +124,7 @@ describe('win-menu-flyout', () => {
   it('is as wide as its widest item plus margins; 96 at least', async () => {
     const root = await fixture(OPTIONS);
     const menu = await openByClick(root);
-    const box = rect(surface(menu));
+    const box = outerRect(surface(menu));
     const widest = Math.max(...itemsOf(menu).map((i) => rect(part(i, 'base')).width));
     expect(box.width).toBeCloseTo(widest + 8 + 2, 1);
     expect(box.width).toBeGreaterThanOrEqual(96);
@@ -340,7 +343,7 @@ describe('win-menu-flyout', () => {
     const sendTo = itemsOf(menu)[1] as unknown as WinMenuFlyoutSubItem;
     sendTo.openSubMenu(false);
     await settle(root);
-    const box = rect(part(sendTo, 'menu'));
+    const box = outerRect(part(sendTo, 'menu'));
     expect(box.right).toBe(rect(sendTo).left + 4);
     expect(box.top).toBe(rect(sendTo).top);
   });
@@ -360,7 +363,7 @@ describe('win-menu-flyout', () => {
     expect(focusedItem()).toBe(sendTo.querySelector('win-menu-flyout-item'));
     expect(sendTo.matches(':state(submenu-open)') || sendTo.subMenuOpen).toBe(true);
     const item = rect(sendTo);
-    const box = rect(sub);
+    const box = outerRect(sub);
     expect(box.left).toBe(item.right - 4);
     expect(box.top).toBe(item.top);
     // Sub-menu rows use the root's narrow padding.
@@ -433,7 +436,7 @@ describe('win-menu-flyout', () => {
     const root = await fixture(OPTIONS.replace('padding: 200px 300px', 'padding: 0 300px'));
     const menu = await openByClick(root);
     const button = rect(root.querySelector('win-button')!);
-    const box = rect(surface(menu));
+    const box = outerRect(surface(menu));
     expect(box.top - button.bottom).toBe(4);
     expect(surface(menu).classList.contains('up')).toBe(false);
   });
@@ -442,7 +445,7 @@ describe('win-menu-flyout', () => {
     const root = await fixture(OPTIONS.replace('label="Options"', 'label="Options" placement="bottom-start"'));
     const menu = await openByClick(root);
     const button = rect(root.querySelector('win-button')!);
-    const box = rect(surface(menu));
+    const box = outerRect(surface(menu));
     expect(box.top - button.bottom).toBe(4);
     expect(box.left).toBe(button.left);
   });
@@ -463,7 +466,7 @@ describe('win-menu-flyout', () => {
     await userEvent.click(area, { button: 'right', position: { x: 50, y: 40 } });
     await settle(root);
     await vi.waitFor(() => expect(isShown(menu)).toBe(true));
-    const box = rect(surface(menu));
+    const box = outerRect(surface(menu));
     const a = rect(area);
     expect(Math.abs(box.left - (a.left + 50))).toBeLessThan(1.5);
     expect(Math.abs(box.top - (a.top + 40))).toBeLessThan(1.5);
@@ -479,7 +482,7 @@ describe('win-menu-flyout', () => {
     menu.showAt(null, { x: 20, y: 30 });
     await settle(root);
     expect(isShown(menu)).toBe(true);
-    expect([rect(surface(menu)).left, rect(surface(menu)).top]).toEqual([20, 30]);
+    expect([outerRect(surface(menu)).left, outerRect(surface(menu)).top]).toEqual([20, 30]);
     menu.hide();
     await settle(root);
     expect(isShown(menu)).toBe(false);

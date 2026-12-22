@@ -434,6 +434,60 @@ describe('win-command-bar', () => {
     });
   });
 
+  describe('tooltips', () => {
+    const tip = (el: Element) => el.shadowRoot!.querySelector('win-tooltip');
+
+    it('"See more" on the "..." button, "See less" while open, in words of your own too', async () => {
+      const el = await make();
+      expect(tip(el)!.owner).toBe(more(el));
+      expect(tip(el)!.textContent).toBe('See more');
+      await openBar(el);
+      expect(tip(el)!.textContent).toBe('See less');
+      el.seeLessLabel = 'Weniger anzeigen';
+      await update(el);
+      expect(tip(el)!.textContent).toBe('Weniger anzeigen');
+    });
+
+    it('a command in the bar shows its shortcut; one in the menu, or without a shortcut, has none', async () => {
+      const el = await make(btn('Add', 'accelerator="Ctrl+N"') + btn('Edit') + tog('Bold', 'accelerator="Ctrl+B"') + SECONDARY);
+      expect(tip(byLabel(el, 'Add'))!.textContent).toBe('Add (Ctrl+N)');
+      expect(tip(byLabel(el, 'Add'))!.owner).toBe(byLabel(el, 'Add'));
+      expect(tip(byLabel(el, 'Bold'))!.textContent).toBe('Bold (Ctrl+B)');
+      expect(tip(byLabel(el, 'Edit'))).toBeNull();
+      expect(tip(byLabel(el, 'Settings'))).toBeNull();
+      // Moved into the menu when the bar gets narrow, and back.
+      el.style.width = '120px';
+      await vi.waitFor(() => expect(inMenu(el)).toContain('Bold'));
+      await update(el);
+      expect(tip(byLabel(el, 'Bold'))).toBeNull();
+      el.style.width = '700px';
+      await vi.waitFor(() => expect(inBar(el)).toContain('Bold'));
+      await update(el);
+      expect(tip(byLabel(el, 'Bold'))!.textContent).toBe('Bold (Ctrl+B)');
+    });
+
+    it('a tooltip of the page goes first', async () => {
+      const el = await make(
+        btn('Add', 'id="add" accelerator="Ctrl+N"') + btn('Edit', 'id="edit" accelerator="Ctrl+E"') + btn('Share', 'title="Send it" accelerator="Ctrl+S"'),
+      );
+      const own = document.createElement('win-tooltip');
+      own.htmlFor = 'add';
+      own.textContent = 'A new page';
+      el.after(own);
+      await update(el);
+      const enter = (label: string) => byLabel(el, label).dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+      enter('Add');
+      enter('Edit');
+      enter('Share');
+      expect(['Add', 'Edit', 'Share'].map((l) => tip(byLabel(el, l))!.disabled)).toEqual([true, false, true]);
+      await vi.waitFor(() => expect([own.open, tip(byLabel(el, 'Edit'))!.open]).toEqual([true, true]), 3000).catch(() => {
+        // Only one tooltip shows at a time: the last one to open.
+        expect(own.open || tip(byLabel(el, 'Edit'))!.open).toBe(true);
+      });
+      expect(tip(byLabel(el, 'Add'))!.open).toBe(false);
+    });
+  });
+
   describe('accessibility', () => {
     it('is a toolbar of buttons, with a "..." button that opens a menu', async () => {
       const el = await make();

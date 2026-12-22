@@ -1,5 +1,5 @@
 import { css } from 'lit';
-import { strokedRadius } from '../base/styles.js';
+import { innerRadius, popupRing, strokedRadius } from '../base/styles.js';
 
 /**
  * WinUI DefaultMenuFlyoutItemStyle, DefaultToggleMenuFlyoutItemStyle,
@@ -223,21 +223,21 @@ export const menuPopupStyles = css`
   .popup {
     position: fixed;
     inset: auto;
-    margin: 0;
+    --_border: var(--win-stroke-width-default);
+    margin: var(--_border);
     padding: 2px 0;
     /* The 96 DIP minimum is the content's, inside the border (the ScrollViewer's
        FlyoutContentMinWidth): the Gallery's DropDownButton menu is 98 wide, items 88. */
-    --_border: var(--win-stroke-width-default);
-    min-width: calc(96px + 2 * var(--_border));
-    max-width: min(456px, 100vw);
-    min-height: 32px;
-    max-height: 100vh;
+    min-width: 96px;
+    max-width: calc(min(456px, 100vw) - 2 * var(--_border));
+    min-height: calc(32px - 2 * var(--_border));
+    max-height: calc(100vh - 2 * var(--_border));
     overflow: hidden auto;
     overscroll-behavior: contain;
-    border: var(--_border) solid var(--win-surface-stroke-color-flyout);
-    border-radius: ${strokedRadius('overlay')};
-    background: var(--win-acrylic-background-fill-color-default-fallback) padding-box;
-    box-shadow: var(--win-elevation-flyout);
+    border: 0;
+    border-radius: ${innerRadius('overlay')};
+    background: var(--win-acrylic-background-fill-color-default-fallback);
+    box-shadow: ${popupRing};
     color: var(--win-text-fill-color-primary);
     font: var(--win-type-body);
     text-align: start;
@@ -266,26 +266,31 @@ export const menuPopupStyles = css`
   /* Unfold away from the anchor: downwards, or upwards for a menu above its anchor. */
   @keyframes win-menu-open {
     from {
-      clip-path: inset(0 0 100% 0 round ${strokedRadius('overlay')});
+      clip-path: inset(-1px -1px 100% -1px round ${strokedRadius('overlay')});
     }
     to {
-      clip-path: inset(0 0 0 0 round ${strokedRadius('overlay')});
+      clip-path: inset(-1px -1px -1px -1px round ${strokedRadius('overlay')});
     }
   }
   @keyframes win-menu-open-up {
     from {
-      clip-path: inset(100% 0 0 0 round ${strokedRadius('overlay')});
+      clip-path: inset(100% -1px -1px -1px round ${strokedRadius('overlay')});
     }
     to {
-      clip-path: inset(0 0 0 0 round ${strokedRadius('overlay')});
+      clip-path: inset(-1px -1px -1px -1px round ${strokedRadius('overlay')});
     }
   }
 
   @media (forced-colors: active) {
     .popup {
       forced-color-adjust: none;
-      --_border: 2px;
-      border: var(--_border) solid CanvasText;
+      margin: 0;
+      min-width: 100px;
+      max-width: min(456px, 100vw);
+      min-height: 32px;
+      max-height: 100vh;
+      border: 2px solid CanvasText;
+      border-radius: ${strokedRadius('overlay')};
       background: Canvas;
       box-shadow: none;
       color: CanvasText;

@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyDeclarations, type PropertyValues, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { movedSince } from './moved.js';
 import { WinFormElement } from './win-element.js';
 
 /** The name of a field in the page's language, lower case as WinUI shows it ("month"). */
@@ -102,6 +103,8 @@ export abstract class WinPickerBase extends WinFormElement {
 
   /** The flyout's listeners are attached. */
   #shown = false;
+  /** Whether it has moved since its popup was placed. */
+  #moved: () => boolean = () => true;
   #motion = new Map<string, ColumnMotion>();
   #repeat = 0;
   #wheel = 0;
@@ -321,6 +324,7 @@ export abstract class WinPickerBase extends WinFormElement {
     this.#shown = true;
     if (supportsPopover && !popup.matches(':popover-open')) popup.showPopover();
     this.#position();
+    this.#moved = movedSince(this.#base);
     document.addEventListener('pointerdown', this.#onOutsidePointerDown, true);
     document.addEventListener('scroll', this.#onScroll, true);
     window.addEventListener('resize', this.#onViewportChange);
@@ -721,7 +725,7 @@ export abstract class WinPickerBase extends WinFormElement {
 
   // Scrolling the page would leave the flyout behind: close it, as WinUI does when its window moves.
   #onScroll = (e: Event): void => {
-    if (!e.composedPath().includes(this)) this.open = false;
+    if (!e.composedPath().includes(this) && this.#moved()) this.open = false;
   };
 
   #onViewportChange = (): void => {

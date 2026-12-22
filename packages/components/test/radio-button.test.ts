@@ -30,6 +30,23 @@ describe('win-radio-button', () => {
     expect(getComputedStyle(part(el, 'label')).padding).toBe('6px 0px 0px 8px');
   });
 
+  it('sets a wrapped label in TextBlock lines (18.62), the first where a single line is', async () => {
+    const el = await fixture<WinRadioButton>(
+      '<win-radio-button style="width: 220px">A label that is long enough to need three lines of text in the two hundred pixels it has here</win-radio-button>',
+    );
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const tops = [...new Set([...range.getClientRects()].map((r) => Math.round(r.top)))];
+    expect(tops.length).toBe(3);
+    expect((tops[2] - tops[0]) / 2).toBeLessThan(19.1);
+    // Capture app, lab_a_wrapped: 62 high at 2x; the text's height is rounded up to a device pixel.
+    const high = 6 + Math.ceil(3 * 18.62 * devicePixelRatio - 0.01) / devicePixelRatio;
+    await vi.waitFor(() => expect(el.getBoundingClientRect().height).toBeCloseTo(high, 1));
+    const { top } = el.getBoundingClientRect();
+    const box = part(el, 'control').getBoundingClientRect();
+    expect(box.top - top).toBe(6);
+  });
+
   it('selects on click and Space, fires input/change once, and stays checked when clicked again', async () => {
     const el = await fixture<WinRadioButton>('<win-radio-button>A</win-radio-button>');
     const onChange = vi.fn();

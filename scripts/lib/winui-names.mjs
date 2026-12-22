@@ -10,7 +10,7 @@
 export const EVERYWHERE = new Set([
   'disabled', 'name', 'value', 'required', 'label', 'defaultValue', 'defaultChecked', 'defaultSelected', 'fraction',
   'input', 'anchor', 'form', 'isDisabled', 'popupKind', 'shadowRootOptions', 'role', 'ariaHasPopup', 'items', 'options',
-  'moreLabel', 'backLabel', 'closeLabel', 'openPaneLabel', 'closePaneLabel', 'settingsLabel', 'searchLabel', 'queryLabel',
+  'moreLabel', 'seeMoreLabel', 'seeLessLabel', 'backLabel', 'closeLabel', 'openPaneLabel', 'closePaneLabel', 'settingsLabel', 'searchLabel', 'queryLabel',
   'addLabel', 'addTooltip', 'addedLabel', 'closeTooltip', 'closeSelectedTooltip', 'scrollBackLabel', 'scrollForwardLabel',
   'chevronTooltip', 'valueText', 'target', 'rel', 'download', 'type', 'stepUp', 'stepDown', 'select', 'toggle', 'focus',
   'slot:header', 'slot:description',

@@ -90,6 +90,14 @@ export const radioButtonStyles = css`
     min-width: 0;
     padding-top: 6px;
     padding-inline-start: 8px;
+    /* A TextBlock's line, 18.62: see info-bar.styles.ts. WinUI draws a single line where
+       a 20px one has it (capture app, lab_a_wrapped): it is centered in 20px under the padding. */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 26px;
+    line-height: var(--win-text-block-line-height, 1.330078);
     overflow-wrap: anywhere;
   }
   .label[hidden] {

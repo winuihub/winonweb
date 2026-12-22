@@ -2,6 +2,7 @@ import { html, LitElement, type PropertyValues } from 'lit';
 import { focusPath } from '../base/flyout-base.js';
 import { inverted } from '../base/inverted.js';
 import { ceilToDevicePixel, snapToDevicePixel } from '../base/layout-round.js';
+import { movedSince } from '../base/moved.js';
 import { WinElement } from '../base/win-element.js';
 import { commandBarStyles } from './command-bar.styles.js';
 import { APP_BAR_CHANGE, WinAppBarButton, type AppBarPlacement } from './win-app-bar-button.js';
@@ -126,6 +127,9 @@ export function commandsToOverflow(
  * `sticky`. The bar is 48px tall in the page (24 with `closed-display-mode="minimal"`, 0 with
  * `hidden`); opened, it covers what follows.
  *
+ * The "..." button has a tooltip, "See more" or "See less", and so has a command in the bar with an
+ * `accelerator`: "Add (Ctrl+N)".
+ *
  * It is a toolbar: give it an `aria-label`. Tab goes to each command, the arrow keys along the
  * bar, Down and Up from the "..." button into its menu (a `menu` of `menuitem` and
  * `menuitemcheckbox` elements), and Escape closes it.
@@ -155,6 +159,8 @@ export class WinCommandBar extends WinElement {
     overflowButtonVisibility: { type: String, reflect: true, attribute: 'overflow-button-visibility' },
     dynamicOverflow: { attribute: 'no-dynamic-overflow', converter: inverted, reflect: true },
     moreLabel: { type: String, attribute: 'more-label' },
+    seeMoreLabel: { type: String, attribute: 'see-more-label' },
+    seeLessLabel: { type: String, attribute: 'see-less-label' },
   };
 
   /** Whether the bar is open: labels under the icons, and the "..." menu showing (WinUI IsOpen). */
@@ -171,6 +177,10 @@ export class WinCommandBar extends WinElement {
   declare dynamicOverflow: boolean;
   /** Accessible name of the "..." button and its menu. Translate it with the page. */
   declare moreLabel: string;
+  /** Tooltip of the "..." button while the bar is closed. */
+  declare seeMoreLabel: string;
+  /** Tooltip of the "..." button while the bar is open. */
+  declare seeLessLabel: string;
 
   /** The bar's commands that are in the menu now, because they did not fit. */
   #moved: Element[] = [];
@@ -180,6 +190,8 @@ export class WinCommandBar extends WinElement {
   });
   #frame = 0;
   #shown = false;
+  /** Whether it has moved since its menu opened. */
+  #leftBehind: () => boolean = () => true;
 
   constructor() {
     super();
@@ -190,6 +202,8 @@ export class WinCommandBar extends WinElement {
     this.overflowButtonVisibility = 'auto';
     this.dynamicOverflow = true;
     this.moreLabel = 'More options';
+    this.seeMoreLabel = 'See more';
+    this.seeLessLabel = 'See less';
     this.internals.role = 'toolbar';
     this.addEventListener('keydown', this.#onKeyDown);
     this.addEventListener('click', this.#onClick);
@@ -235,6 +249,7 @@ export class WinCommandBar extends WinElement {
         <button
           part="more"
           class="more"
+          id="more"
           type="button"
           aria-label=${this.moreLabel}
           aria-haspopup="menu"
@@ -243,6 +258,7 @@ export class WinCommandBar extends WinElement {
         >
           <span class="more-base"><span class="focus-ring"></span><span class="dots" aria-hidden="true">${MORE_GLYPH}</span></span>
         </button>
+        <win-tooltip for="more">${this.open ? this.seeLessLabel : this.seeMoreLabel}</win-tooltip>
       </div>
       <div part="overflow" class="overflow" popover="manual" role="menu" aria-label=${this.moreLabel}>
         <slot name="overflowed"></slot><win-app-bar-separator class="joint" hidden></win-app-bar-separator
@@ -474,6 +490,7 @@ export class WinCommandBar extends WinElement {
   #listen(on: boolean): void {
     if (on === this.#listening) return;
     this.#listening = on;
+    if (on) this.#leftBehind = movedSince(this);
     const method = on ? 'addEventListener' : 'removeEventListener';
     document[method]('pointerdown', this.#onOutsidePointerDown as EventListener, true);
     document[method]('scroll', this.#onScroll, true);
@@ -512,7 +529,7 @@ export class WinCommandBar extends WinElement {
   readonly #onScroll = (e: Event): void => {
     if (e.composedPath().includes(this.#overflow!)) return;
     if (this.sticky) this.#placeOverflow();
-    else this.open = false;
+    else if (this.#leftBehind()) this.open = false;
   };
 
   readonly #onResize = (): void => {

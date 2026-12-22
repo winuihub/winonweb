@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinMenuFlyout, WinMenuFlyoutItem, WinSplitButton } from '../src/index.js';
 import { ceilToDevicePixel } from '../src/base/layout-round.js';
-import { cleanup, fixture, internals, part, rgba, settle, tokenValue, transitioned, wait } from './helpers.js';
+import { cleanup, fixture, internals, outerRect, part, rgba, settle, tokenValue, transitioned, wait } from './helpers.js';
 
 afterEach(async () => {
   for (const m of document.querySelectorAll('win-menu-flyout')) m.hide();
@@ -174,7 +174,7 @@ describe('win-split-button', () => {
     const button = buttonOf(root);
     const menu = await clickSecondary(button);
     const b = rect(button);
-    const m = rect(surface(menu));
+    const m = outerRect(surface(menu));
     expect(m.top - b.bottom).toBeCloseTo(4, 0);
     expect(Math.abs(m.left - b.left)).toBeLessThanOrEqual(0.5);
   });

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinNumberBox } from '../src/index.js';
-import { argb, axNode, cleanup, fixture, isChromium, part, rgba, settle, tokenValue } from './helpers.js';
+import { argb, axNode, cleanup, fixture, isChromium, outerRect, part, rgba, settle, tokenValue } from './helpers.js';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -245,7 +245,7 @@ describe('win-number-box', () => {
       el.focus();
       await settle(el.parentElement!);
       expect(getComputedStyle(popup).display).toBe('flex');
-      const p = rect(popup);
+      const p = outerRect(popup);
       expect(p.left - box.right).toBe(-21);
       expect(p.top - box.top).toBe(-27);
       const buttons = popup.querySelectorAll('button');

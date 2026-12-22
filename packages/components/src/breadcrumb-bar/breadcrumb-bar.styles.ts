@@ -199,7 +199,7 @@ export const breadcrumbBarStyles = css`
   /* It slides in over the button: without the last animation the row that passes under the
      pointer stays hovered. */
   .menu::part(menu) {
-    min-width: 96px;
+    min-width: calc(96px - 2 * var(--win-stroke-width-default)); /* 96 with its border, which is outside */
     padding-block: 1px;
     animation:
       win-breadcrumb-slide 367ms cubic-bezier(0.1, 0.9, 0.2, 1),
@@ -236,6 +236,9 @@ export const breadcrumbBarStyles = css`
   }
 
   @media (forced-colors: active) {
+    .menu::part(menu) {
+      min-width: 96px;
+    }
     .more {
       --_fg: ButtonText;
     }

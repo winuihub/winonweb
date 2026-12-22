@@ -1,5 +1,5 @@
 import { css } from 'lit';
-import { strokedRadius } from '../base/styles.js';
+import { innerRadius, popupRing, strokedRadius } from '../base/styles.js';
 
 /**
  * WinUI NumberBox (generic.xaml, WinAppSDK WinUI 2.3.9), on top of the TextBox styles.
@@ -106,15 +106,16 @@ export const numberBoxStyles = css`
   .popup {
     position: fixed;
     inset: auto;
-    margin: 0;
+    --_border: var(--win-stroke-width-default);
+    margin: var(--_border);
     display: none;
     flex-direction: column;
     gap: 4px;
     padding: 6px;
-    border: var(--win-stroke-width-default) solid light-dark(#0000000f, #00000033);
-    border-radius: ${strokedRadius('overlay')};
-    background: var(--win-acrylic-background-fill-color-default-fallback) padding-box;
-    box-shadow: var(--win-elevation-flyout);
+    border: 0;
+    border-radius: ${innerRadius('overlay')};
+    background: var(--win-acrylic-background-fill-color-default-fallback);
+    box-shadow: ${popupRing};
     color: var(--win-text-fill-color-primary);
     z-index: 2147483647;
   }
@@ -169,8 +170,10 @@ export const numberBoxStyles = css`
       color: ButtonText;
     }
     .popup {
+      margin: 0;
       background: ButtonFace;
-      border-color: CanvasText;
+      border: var(--_border) solid CanvasText;
+      border-radius: ${strokedRadius('overlay')};
       box-shadow: none;
       -webkit-backdrop-filter: none;
       backdrop-filter: none;

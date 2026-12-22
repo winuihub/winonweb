@@ -108,6 +108,21 @@ export function strokedRadius(token: 'control' | 'overlay'): CSSResult {
 }
 
 /**
+ * The border of a menu or list, as a ring outside it, and the flyout shadow (--win-elevation-flyout) of the
+ * whole. A CSS shadow is not drawn under its own box, so a real border, translucent as WinUI's is, would let
+ * the page show through and not the shadow. The popup needs a margin as wide as the ring, `--_border`, and
+ * `border-radius: innerRadius('overlay')`.
+ */
+export const popupRing = unsafeCSS(
+  '0 0 0 var(--_border) var(--win-surface-stroke-color-flyout), 0 8px 10px var(--_border) var(--win-shadow-color-flyout)',
+);
+
+/** The corner radius inside a border: WinUI centres CornerRadius on the stroke (see `strokedRadius`). */
+export function innerRadius(token: 'control' | 'overlay'): CSSResult {
+  return unsafeCSS(`max(0px, var(--win-corner-radius-${token}) - var(--win-stroke-width-default) / 2)`);
+}
+
+/**
  * The fill of a XAML `Rectangle` with a stroke. A Shape's fill runs to the stroke's
  * centerline, so half of the stroke composites over the fill (measured in the Gallery
  * at 200%: the inner stroke pixel is the stroke over the fill). Neither

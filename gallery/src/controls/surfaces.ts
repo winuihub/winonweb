@@ -148,8 +148,8 @@ const commandBar: Control = {
           'closed-display-mode': v.mode === 'compact' ? undefined : v.mode,
           sticky: v.sticky,
         })}>
-          <win-app-bar-button icon="&#xE710;" label="Add"></win-app-bar-button>
-          <win-app-bar-button icon="&#xE70F;" label="Edit"></win-app-bar-button>
+          <win-app-bar-button icon="&#xE710;" label="Add" accelerator="Ctrl+N"></win-app-bar-button>
+          <win-app-bar-button icon="&#xE70F;" label="Edit" accelerator="Ctrl+E"></win-app-bar-button>
           <win-app-bar-button icon="&#xE72D;" label="Share"></win-app-bar-button>
           <win-app-bar-separator></win-app-bar-separator>
           <win-app-bar-toggle-button icon="&#xE8DD;" label="Bold"></win-app-bar-toggle-button>

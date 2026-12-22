@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinComboBox } from '../src/index.js';
-import { argb, axNode, cleanup, fixture, isChromium, part, rgba, settle, shadow } from './helpers.js';
+import { argb, axNode, cleanup, fixture, isChromium, outerRect, part, rgba, settle, shadow } from './helpers.js';
 
 afterEach(cleanup);
 
@@ -162,11 +162,11 @@ describe('win-combo-box editable', () => {
       await vi.waitFor(() => expect(isOpen(el)).toBe(true));
       expect(events).toEqual(['open']);
       const base = rect(part(el, 'base'));
-      const list = rect(part(el, 'listbox'));
+      const list = outerRect(part(el, 'listbox'));
       expect(list.top).toBe(base.bottom);
       expect([list.left, list.width]).toEqual([base.left, base.width]);
       const list_ = getComputedStyle(part(el, 'listbox'));
-      expect([list_.borderTopLeftRadius, list_.borderBottomLeftRadius]).toEqual(['0px', '8.5px']);
+      expect([list_.borderTopLeftRadius, list_.borderBottomLeftRadius]).toEqual(['0px', '7.5px']);
       expect(getComputedStyle(part(el, 'base')).borderBottomLeftRadius).toBe('0px');
       expect(el.shadowRoot!.activeElement).toBe(input(el));
       expect(input(el).getAttribute('aria-expanded')).toBe('true');
@@ -238,7 +238,7 @@ describe('win-combo-box editable', () => {
       await settle(el.parentElement!);
       await vi.waitFor(() => expect(isOpen(el)).toBe(true));
       const top = parseFloat(getComputedStyle(part(el, 'listbox')).borderTopWidth);
-      expect(rect(part(el, 'listbox')).height).toBe(top + 4 + 15 * 37 + 4 + 1);
+      expect(outerRect(part(el, 'listbox')).height).toBe(top + 4 + 15 * 37 + 4 + 1);
     });
   });
 

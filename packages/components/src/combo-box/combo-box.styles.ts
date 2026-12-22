@@ -1,5 +1,5 @@
 import { css } from 'lit';
-import { strokedRadius } from '../base/styles.js';
+import { innerRadius, popupRing, strokedRadius } from '../base/styles.js';
 
 /**
  * WinUI DefaultComboBoxStyle (generic.xaml, WinAppSDK WinUI 2.3.9), non-editable.
@@ -296,12 +296,18 @@ export const comboBoxStyles = css`
   }
   /* WinUI's box covers the first half DIP of the list's border: only half of it shows. */
   .popup.down {
-    border-top-width: calc(var(--win-stroke-width-default) / 2);
+    margin-top: 0;
+    border-top: calc(var(--win-stroke-width-default) / 2) solid var(--win-surface-stroke-color-flyout);
+    clip-path: inset(0 -32px -32px -32px); /* nor does the shadow lie over the box */
+    --_edge-top: 0px;
     border-start-start-radius: 0;
     border-start-end-radius: 0;
   }
   .popup.up {
-    border-bottom-width: calc(var(--win-stroke-width-default) / 2);
+    margin-bottom: 0;
+    border-bottom: calc(var(--win-stroke-width-default) / 2) solid var(--win-surface-stroke-color-flyout);
+    clip-path: inset(-32px -32px 0 -32px);
+    --_edge-bottom: 0px;
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }
@@ -311,16 +317,17 @@ export const comboBoxStyles = css`
   .popup {
     position: fixed;
     inset: auto;
-    margin: 0;
+    --_border: var(--win-stroke-width-default);
+    margin: var(--_border);
     padding: 4px 0;
     width: max-content;
-    max-width: 100vw;
+    max-width: calc(100vw - 2 * var(--_border));
     overflow: hidden auto;
     overscroll-behavior: contain;
-    border: var(--win-stroke-width-default) solid var(--win-surface-stroke-color-flyout);
-    border-radius: ${strokedRadius('overlay')};
+    border: 0;
+    border-radius: ${innerRadius('overlay')};
     background: var(--win-acrylic-background-fill-color-default-fallback) padding-box;
-    box-shadow: var(--win-elevation-flyout);
+    box-shadow: ${popupRing};
     color: var(--win-text-fill-color-primary);
     font: var(--win-type-body);
     z-index: 2147483647;
@@ -348,11 +355,11 @@ export const comboBoxStyles = css`
   @keyframes win-combo-box-open {
     from {
       opacity: 0;
-      clip-path: inset(var(--_split-top, 0) 0 var(--_split-bottom, 0) 0 round ${strokedRadius('overlay')});
+      clip-path: inset(calc(var(--_split-top, 0px) - 1px) -1px calc(var(--_split-bottom, 0px) - 1px) -1px round ${strokedRadius('overlay')});
     }
     to {
       opacity: 1;
-      clip-path: inset(0 0 0 0 round ${strokedRadius('overlay')});
+      clip-path: inset(var(--_edge-top, -1px) -1px var(--_edge-bottom, -1px) -1px round ${strokedRadius('overlay')});
     }
   }
 
@@ -423,12 +430,21 @@ export const comboBoxStyles = css`
       background-color: Highlight;
     }
     .popup {
+      margin: 0;
+      max-width: 100vw;
       background: ButtonFace;
-      border-color: ButtonText;
+      border: var(--_border) solid ButtonText;
+      border-radius: ${strokedRadius('overlay')};
       box-shadow: none;
       color: ButtonText;
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+    .popup.down {
+      border-top-color: ButtonText;
+    }
+    .popup.up {
+      border-bottom-color: ButtonText;
     }
   }
 `;

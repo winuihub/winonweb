@@ -57,6 +57,19 @@ export function tokenValue(where: Element, token: string, property: 'color' | 'b
   return value;
 }
 
+/** The box of a menu or list with its border, which is a ring of its shadow in its margin. */
+export function outerRect(el: Element): DOMRect {
+  const r = el.getBoundingClientRect();
+  const s = getComputedStyle(el);
+  const [top, right, bottom, left] = [s.marginTop, s.marginRight, s.marginBottom, s.marginLeft].map(parseFloat);
+  return new DOMRect(r.left - left, r.top - top, r.width + left + right, r.height + top + bottom);
+}
+
+/** The color of an element's first shadow: that ring. */
+export function ringColor(el: Element): [number, number, number, number] {
+  return rgba(getComputedStyle(el).boxShadow.match(/^[a-z]+\([^)]*\)/)![0]);
+}
+
 /** Normalize any CSS color string to [r, g, b, a] (0-255, alpha 0-1, 2 decimals). */
 export function rgba(color: string): [number, number, number, number] {
   const srgb = color.match(/^color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.e-]+))?\)$/);

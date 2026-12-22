@@ -1,5 +1,7 @@
 import { html, type PropertyValues } from 'lit';
 import { WinElement, WinFormElement } from '../base/win-element.js';
+import { roundUpHeights } from '../base/layout-round.js';
+import { LayoutRounding } from '../base/layout-rounding.js';
 import { radioButtonStyles } from './radio-button.styles.js';
 
 const GROUP_TAG = 'win-radio-group';
@@ -48,6 +50,7 @@ export class WinRadioButton extends WinFormElement {
 
   constructor() {
     super();
+    new LayoutRounding(this, '.label', () => roundUpHeights([this.renderRoot.querySelector<HTMLElement>('.label')]));
     this.checked = false;
     this.required = false;
     this.value = 'on';
@@ -88,7 +91,7 @@ export class WinRadioButton extends WinFormElement {
         <span part="dot" class="dot"></span>
       </span>
       <span part="label" class="label" ?hidden=${!this._hasLabel}
-        ><slot @slotchange=${this.#onSlotChange}></slot
+        ><span><slot @slotchange=${this.#onSlotChange}></slot></span
       ></span>
     </div>`;
   }

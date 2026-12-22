@@ -15,6 +15,8 @@ export type {
 } from './command-bar/win-command-bar.js';
 export type { AppBarLabelPosition } from './command-bar/win-app-bar-button.js';
 
+import './tooltip.js';
+
 // The commands first, so that the bar finds them upgraded.
 if (isFree('win-app-bar-button', WinAppBarButton)) customElements.define('win-app-bar-button', WinAppBarButton);
 if (isFree('win-app-bar-toggle-button', WinAppBarToggleButton)) customElements.define('win-app-bar-toggle-button', WinAppBarToggleButton);

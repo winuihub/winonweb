@@ -1,5 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { snapToDevicePixel } from '../base/layout-round.js';
+import { outerBox, snapToDevicePixel } from '../base/layout-round.js';
 import { WinElement } from '../base/win-element.js';
 import { WinMenuFlyoutItemBase } from './menu-flyout-item-base.js';
 import { menuFlyoutItemStyles, menuPopupStyles } from './menu-flyout-item.styles.js';
@@ -139,7 +139,7 @@ export class WinMenuFlyoutSubItem extends WinMenuFlyoutItemBase implements SubMe
     popup.style.left = '0px';
     popup.style.top = '0px';
     const item = this.getBoundingClientRect();
-    const menu = popup.getBoundingClientRect();
+    const menu = outerBox(popup);
     const vw = document.documentElement.clientWidth;
     const vh = document.documentElement.clientHeight;
     const rtl = getComputedStyle(this).direction === 'rtl';

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { BreadcrumbBarItemClickDetail, WinBreadcrumbBar, WinBreadcrumbBarItem, WinMenuFlyout } from '../src/index.js';
-import { axNode, cleanup, fixture, internals, isChromium, nextFrame, part, rgba, settle, shadow, tokenValue, wait } from './helpers.js';
+import { axNode, cleanup, fixture, internals, isChromium, nextFrame, outerRect, part, rgba, settle, shadow, tokenValue, wait } from './helpers.js';
 
 // The pointer stays where the last test left it.
 beforeEach(async () => {
@@ -329,13 +329,13 @@ describe('win-breadcrumb-bar', () => {
       expect(rows(el).map((r) => r.textContent!.trim())).toEqual(['i3', 'i2', 'i1', 'i0']);
       expect(more(el).getAttribute('aria-expanded')).toBe('true');
       const anchor = part(el, 'more').getBoundingClientRect();
-      const popup = shadow(menu(el), '.popup').getBoundingClientRect();
+      const popup = outerRect(shadow(menu(el), '.popup'));
       await vi.waitFor(() =>
-        expect(Math.round(shadow(menu(el), '.popup').getBoundingClientRect().top - anchor.bottom)).toBe(4),
+        expect(Math.round(outerRect(shadow(menu(el), '.popup')).top - anchor.bottom)).toBe(4),
       );
       expect(popup.left + popup.width / 2).toBeCloseTo(anchor.left + anchor.width / 2, 0);
       expect([popup.width, popup.height]).toEqual([96, 4 + 4 * 41]);
-      expect(rel(shadow(menu(el), '.popup'), part(rows(el)[0], 'base'))).toEqual([5, 5, 86, 35]);
+      expect(rel(shadow(menu(el), '.popup'), part(rows(el)[0], 'base'))).toEqual([4, 4, 86, 35]); // from inside the border
     });
 
     it('chooses the hidden item, closes, and gives focus back', async () => {

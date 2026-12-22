@@ -86,13 +86,13 @@ LayoutTransformControl (93k).
 
 ## Known gaps in finished controls
 
-- [ ] MenuFlyout, ComboBox and NumberBox popups: let the shadow show through the border, as
+- [x] MenuFlyout, ComboBox and NumberBox popups: let the shadow show through the border, as
       Flyout and TeachingTip do
 - [ ] ComboBox: the chevron is the font's U+E70D; WinUI's AnimatedIcon draws it narrower and
       heavier (capture app, ecb_a0_rest), in both modes
 - [ ] Editable ComboBox: a touch does not open the list as it does in WinUI, and the list does not
       move for an input method's candidate window
-- [ ] Flyouts, ComboBox, CommandBar and the date and time pickers: opened by script in the same moment
+- [x] Flyouts, ComboBox, CommandBar and the date and time pickers: opened by script in the same moment
       as the page scrolls (`scrollIntoView()`, then `open`), they close at once, because the scroll is
       reported after. They could close only when their anchor has moved.
 - [x] InfoBar: the close button's focus ring has too tight a corner
@@ -104,7 +104,7 @@ LayoutTransformControl (93k).
 - [ ] TabView: reorder by touch (a touch scrolls the strip now), move tabs between views, tear
       a tab out, and a colour per tab (WinUI's Background and Foreground on TabViewItem)
 - [ ] BreadcrumbBar: the focus ring in its menu follows the template, but no capture shows it
-- [ ] CommandBar: WinUI's tooltips ("See more" and "See less" on the "..." button, and a command's
+- [x] CommandBar: WinUI's tooltips ("See more" and "See less" on the "..." button, and a command's
       shortcut, "Add (Ctrl+N)")
 - [ ] CommandBar: commands come back as soon as they fit; WinUI waits until there is a little more
       room (its restore threshold)
@@ -118,7 +118,7 @@ LayoutTransformControl (93k).
 - [ ] SelectorBar, Segmented, ListView and AutoSuggestBox: WinUI's thin scroll bar over a bar or list that
       scrolls
 - [ ] Segmented: Ctrl+click or Ctrl+Space to deselect the only selected item, as a ListView can
-- [ ] CheckBox (and probably RadioButton): the lines of a wrapped label are 20 apart, WinUI's 18.6
+- [x] CheckBox (and probably RadioButton): the lines of a wrapped label are 20 apart, WinUI's 18.6
 - [ ] CalendarView: it turns by a page, where WinUI scrolls on between months, and nothing in it
       moves (WinUI animates the turn and the change of view)
 - [ ] CalendarView: only the Gregorian calendar (CalendarIdentifier); no density bars, no

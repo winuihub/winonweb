@@ -1,5 +1,7 @@
 import { html, nothing, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { outerBox } from '../base/layout-round.js';
+import { movedSince } from '../base/moved.js';
 import { WinElement, WinFormElement } from '../base/win-element.js';
 import { comboBoxStyles } from './combo-box.styles.js';
 import { WinComboBoxItem } from './win-combo-box-item.js';
@@ -105,6 +107,8 @@ export class WinComboBox extends WinFormElement {
   #observer: MutationObserver | null = null;
   /** The drop-down's listeners are attached. */
   #shown = false;
+  /** Whether it has moved since its popup was placed. */
+  #moved: () => boolean = () => true;
   /** With `editable`: the value typed by the user when no item is selected (WinUI's custom value). */
   #custom: string | null = null;
   /** With `editable`: the item that typing or the arrows found, null for none, undefined before any. */
@@ -669,6 +673,7 @@ export class WinComboBox extends WinFormElement {
     this.#cancelling = false;
     if (this.editable) this.#positionBelow();
     else this.#position();
+    this.#moved = movedSince(this.#base);
     document.addEventListener('pointerdown', this.#onOutsidePointerDown, true);
     document.addEventListener('scroll', this.#onScroll, true);
     window.addEventListener('resize', this.#onViewportChange);
@@ -722,14 +727,15 @@ export class WinComboBox extends WinFormElement {
     const box = base.getBoundingClientRect();
     const vw = document.documentElement.clientWidth;
     const vh = document.documentElement.clientHeight;
-    popup.style.minWidth = `${box.width}px`;
-    popup.style.maxHeight = `${Math.min(MAX_DROP_DOWN_HEIGHT, vh)}px`;
+    const { marginX, marginY } = outerBox(popup);
+    popup.style.minWidth = `${box.width - marginX}px`;
+    popup.style.maxHeight = `${Math.min(MAX_DROP_DOWN_HEIGHT, vh) - marginY}px`;
     popup.style.left = '0px';
     popup.style.top = '0px';
 
     const enabled = this.#enabledItems();
     const anchor = this.#selected && !this.#selected.hidden ? this.#selected : (enabled[0] ?? null);
-    const rect = popup.getBoundingClientRect();
+    const rect = outerBox(popup);
     let anchorTop = 0;
     let anchorHeight = 0;
     if (anchor) {
@@ -764,16 +770,17 @@ export class WinComboBox extends WinFormElement {
     const box = base.getBoundingClientRect();
     const vw = document.documentElement.clientWidth;
     const vh = document.documentElement.clientHeight;
-    popup.style.minWidth = `${box.width}px`;
+    popup.style.minWidth = `${box.width - outerBox(popup).marginX}px`;
     popup.style.maxHeight = '';
     popup.style.left = '0px';
     popup.style.top = '0px';
-    const p = popup.getBoundingClientRect();
+    const p = outerBox(popup);
     let height = p.height;
     const shown = this.items.filter((i) => !i.hidden);
     if (shown.length > EDITABLE_MAX_ITEMS) {
       const last = shown[EDITABLE_MAX_ITEMS - 1].getBoundingClientRect();
-      const border = parseFloat(getComputedStyle(popup).borderBottomWidth) || 0;
+      const style = getComputedStyle(popup);
+      const border = (parseFloat(style.borderBottomWidth) || 0) + (parseFloat(style.marginBottom) || 0);
       height = Math.min(height, last.bottom - p.top + popup.scrollTop + LIST_INSET + border);
     }
     // PopupBorder Margin 0,-0.5,0,-1 puts the list half a DIP under the box, which is drawn over it.
@@ -782,15 +789,15 @@ export class WinComboBox extends WinFormElement {
     const up = top + height > vh && box.top - height >= 0;
     if (up) top = box.top - height;
     else height = Math.min(height, vh - top);
-    popup.style.maxHeight = `${Math.max(0, height)}px`;
-    const width = popup.getBoundingClientRect().width;
+    popup.classList.toggle('up', up);
+    popup.classList.toggle('down', !up);
+    popup.style.maxHeight = `${Math.max(0, height - outerBox(popup).marginY)}px`;
+    const { width } = outerBox(popup);
     const rtl = getComputedStyle(this).direction === 'rtl';
     let left = rtl ? box.right - width : box.left;
     left = Math.max(0, Math.min(left, vw - width));
     popup.style.left = `${left}px`;
     popup.style.top = `${top}px`;
-    popup.classList.toggle('up', up);
-    popup.classList.toggle('down', !up);
     this.setState('open-down', !up);
     this.setState('open-up', up);
     // Unfold from the box's edge.
@@ -880,7 +887,7 @@ export class WinComboBox extends WinFormElement {
 
   // Scrolling the page would leave the list behind: close it, as WinUI does when its window moves.
   #onScroll = (e: Event): void => {
-    if (!e.composedPath().includes(this)) this.#close();
+    if (!e.composedPath().includes(this) && this.#moved()) this.#close();
   };
 
   #onViewportChange = (): void => {

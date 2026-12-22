@@ -82,7 +82,10 @@ export class WinAppBarButton extends WinButtonBase {
   declare label: string;
   /** A Segoe Fluent Icons glyph, such as `` for Add (WinUI Icon, a FontIcon). The `icon` slot overrides it. */
   declare icon: string | undefined;
-  /** Shortcut text shown in the "..." menu, such as "Ctrl+N" (WinUI KeyboardAcceleratorTextOverride). It is display only. */
+  /**
+   * Shortcut text, such as "Ctrl+N" (WinUI KeyboardAcceleratorTextOverride): shown in the "..." menu, and in a
+   * tooltip on the bar, "Add (Ctrl+N)", unless the command has a tooltip of its own. It is display only.
+   */
   declare accelerator: string | undefined;
   /** `collapsed` hides the label in the bar whatever the bar's `default-label-position` (WinUI LabelPosition). */
   declare labelPosition: AppBarLabelPosition;
@@ -103,6 +106,9 @@ export class WinAppBarButton extends WinButtonBase {
     this.labelPosition = 'default';
     this._hasIconSlot = false;
     this.internals.role = 'button';
+    // Before the tooltip's own listeners, which are added when it is rendered.
+    this.addEventListener('pointerenter', this.#onTooltip);
+    this.addEventListener('focusin', this.#onTooltip);
   }
 
   override connectedCallback(): void {
@@ -135,8 +141,9 @@ export class WinAppBarButton extends WinButtonBase {
    * @internal
    */
   place(placement: AppBarPlacement): void {
-    this.#placement = placement;
     const { overflow, position } = placement;
+    if (overflow !== this.#placement.overflow) this.requestUpdate(); // the tooltip is the bar's only
+    this.#placement = placement;
     const collapsed = position === 'collapsed' || this.labelPosition === 'collapsed';
     this.setState('overflow', overflow);
     this.setState('compact', !overflow && placement.compact && !collapsed && position === 'bottom');
@@ -177,7 +184,10 @@ export class WinAppBarButton extends WinButtonBase {
         ><slot name="icon" @slotchange=${this.#onIconSlotChange}>${this.icon ?? nothing}</slot></span
       >
       <span part="label" class="label"><span class="text">${this.label}</span></span>
-      <span part="accelerator" class="accelerator" aria-hidden="true">${this.accelerator ?? ''}</span>`;
+      <span part="accelerator" class="accelerator" aria-hidden="true">${this.accelerator ?? ''}</span>
+      ${this.accelerator && !this.#placement.overflow
+        ? html`<win-tooltip>${`${this.label} (${this.accelerator})`.trim()}</win-tooltip>`
+        : nothing}`;
   }
 
   protected renderCheck(): unknown {
@@ -215,6 +225,15 @@ export class WinAppBarButton extends WinButtonBase {
   #onIconSlotChange(e: Event): void {
     this._hasIconSlot = (e.target as HTMLSlotElement).assignedNodes({ flatten: false }).length > 0;
   }
+
+  /** A tooltip that the page gave the command goes first (AppBarButton's m_ownsToolTip). */
+  readonly #onTooltip = (): void => {
+    const tooltip = this.renderRoot?.querySelector('win-tooltip');
+    if (!tooltip) return;
+    const root = this.getRootNode() as Document | ShadowRoot;
+    const ids = this.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
+    tooltip.disabled = !!this.title || ids.some((id) => root.getElementById?.(id)?.localName === 'win-tooltip');
+  };
 
   readonly #onFonts = (): void => {
     this.roundText();

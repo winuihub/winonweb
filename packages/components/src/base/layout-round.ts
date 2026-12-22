@@ -25,6 +25,19 @@ export function snapToDevicePixel(value: number): number {
   return Math.round(value * scale) / scale;
 }
 
+/**
+ * A popup's box with its margins. The border of a menu or list is a ring of its shadow, drawn in the
+ * margin so that the shadow shows through it (see `popupRing`); WinUI's box includes it.
+ */
+export function outerBox(popup: Element): { top: number; width: number; height: number; marginX: number; marginY: number } {
+  const r = popup.getBoundingClientRect();
+  const style = getComputedStyle(popup);
+  const [top, right, bottom, left] = [style.marginTop, style.marginRight, style.marginBottom, style.marginLeft].map((m) => parseFloat(m) || 0);
+  const marginX = left + right;
+  const marginY = top + bottom;
+  return { top: r.top - top, width: r.width + marginX, height: r.height + marginY, marginX, marginY };
+}
+
 function roundUp(elements: Iterable<HTMLElement | null | undefined>, axis: 'minHeight' | 'minWidth'): void {
   const list = [...elements].filter((el): el is HTMLElement => !!el);
   for (const el of list) el.style[axis] = '';

@@ -23,6 +23,23 @@ describe('win-checkbox', () => {
     }
   });
 
+  it('sets a wrapped label in TextBlock lines (18.62), the first where a single line is', async () => {
+    const el = await fixture<WinCheckbox>(
+      '<win-checkbox style="width: 220px">A label that is long enough to need three lines of text in the two hundred pixels it has here</win-checkbox>',
+    );
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const tops = [...new Set([...range.getClientRects()].map((r) => Math.round(r.top)))];
+    expect(tops.length).toBe(3);
+    expect((tops[2] - tops[0]) / 2).toBeLessThan(19.1);
+    // Capture app, lab_a_wrapped: 61 high at 2x; the text's height is rounded up to a device pixel.
+    const high = 5 + Math.ceil(3 * 18.62 * devicePixelRatio - 0.01) / devicePixelRatio;
+    await vi.waitFor(() => expect(el.getBoundingClientRect().height).toBeCloseTo(high, 1));
+    const { height, top } = el.getBoundingClientRect();
+    const box = part(el, 'control').getBoundingClientRect();
+    expect(Math.abs(box.top + 10 - (top + height / 2))).toBeLessThanOrEqual(0.5);
+  });
+
   it('reports checked and mixed states', async () => {
     const el = await fixture<WinCheckbox>('<win-checkbox checked>A</win-checkbox>');
     expect(internals(el).ariaChecked).toBe('true');

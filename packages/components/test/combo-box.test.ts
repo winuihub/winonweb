@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinComboBox, WinComboBoxItem } from '../src/index.js';
-import { argb, axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, shadow, wait } from './helpers.js';
+import { argb, axNode, cleanup, fixture, internals, isChromium, outerRect, part, rgba, ringColor, settle, shadow, wait } from './helpers.js';
 
 afterEach(cleanup);
 
@@ -227,7 +227,7 @@ describe('win-combo-box', () => {
       await openByClick(el);
       expect(part(el, 'base').getAttribute('aria-expanded')).toBe('true');
       const box = rect(part(el, 'base'));
-      const list = rect(part(el, 'listbox'));
+      const list = outerRect(part(el, 'listbox'));
       const selected = items(el)[2];
       const s = rect(selected);
       expect(s.top + s.height / 2).toBeCloseTo(box.top + box.height / 2, 0);
@@ -239,10 +239,10 @@ describe('win-combo-box', () => {
     it('matches WinUI geometry: CornerRadius 8, 4px padding, 33px items on a 37px pitch inset 5px, 3x16 pill', async () => {
       const el = await fixture<WinComboBox>(`<win-combo-box style="width: 200px; margin-top: 220px">${FONTS}</win-combo-box>`);
       await openByClick(el);
-      const list = rect(part(el, 'listbox'));
+      const list = outerRect(part(el, 'listbox'));
       const [first, second, third] = items(el).map(rect);
-      // CornerRadius 8 on the centre of the border: 8.5 outside.
-      expect(getComputedStyle(part(el, 'listbox')).borderTopLeftRadius).toBe('8.5px');
+      // CornerRadius 8 on the centre of the border: 7.5 inside.
+      expect(getComputedStyle(part(el, 'listbox')).borderTopLeftRadius).toBe('7.5px');
       expect(first.top - list.top).toBe(1 + 4 + 2);
       expect([first.left - list.left, first.width, first.height]).toEqual([6, 188, 33]);
       expect(second.top - first.top).toBe(37);
@@ -263,7 +263,7 @@ describe('win-combo-box', () => {
       await userEvent.keyboard('{Enter}');
       await vi.waitFor(() => expect(isOpen(el)).toBe(true));
       const list = getComputedStyle(part(el, 'listbox'));
-      expect(rgba(list.borderTopColor)).toEqual(argb('#0F000000'));
+      expect(ringColor(part(el, 'listbox'))).toEqual(argb('#0F000000'));
       const bg = rgba(list.backgroundColor);
       expect([argb('#D9FCFCFC'), argb('#FFF9F9F9')]).toContainEqual(bg);
       expect(rgba(getComputedStyle(items(el)[2]).backgroundColor)).toEqual(argb('#09000000'));

@@ -8,6 +8,17 @@ released together, with the same version. [todo.md](todo.md#versioning) says wha
 - **A plugin for coding agents**, `winui-prototype`, from this repository: its skill `prototype` turns an idea
   into a clickable page, and `build-native` turns that page into a WinUI 3 app. See the
   [README](README.md#from-a-web-prototype-to-native-winui).
+- **CommandBar**: WinUI's tooltips. The "..." button says "See more" or "See less" (`see-more-label` and
+  `see-less-label`), and a command in the bar with an `accelerator` says it too: "Add (Ctrl+N)". A tooltip of your
+  own on a command goes first.
+- **Flyouts, menus, ComboBox, CommandBar, DatePicker, TimePicker and NavigationView's menus** close on a scroll only
+  when it moves what they belong to. Opened by script right after a scroll (`scrollIntoView()`, then `open`), they
+  no longer close at once, and a list that scrolls elsewhere on the page does not close them.
+- **CheckBox and RadioButton**: the lines of a wrapped label are as close as WinUI's (18.6 pixels, not 20), and the
+  CheckBox's box is centered on them.
+- **MenuFlyout, ComboBox and NumberBox**: the shadow shows through the border of the menu, list or popup, as in
+  WinUI. The border is now part of its shadow, so `::part(menu)`, `::part(listbox)` and `::part(popup)` have a
+  `box-shadow` where they had a `border`.
 - **InfoBar and TeachingTip**: the corners of the close button's focus ring are as round as WinUI's.
 
 ## 0.1.0-beta.2 (December 22, 2026)

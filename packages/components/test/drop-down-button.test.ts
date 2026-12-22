@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import type { WinDropDownButton, WinMenuFlyout, WinMenuFlyoutItem } from '../src/index.js';
 import { ceilToDevicePixel } from '../src/base/layout-round.js';
-import { axNode, cleanup, fixture, internals, isChromium, part, rgba, settle, tokenValue, wait } from './helpers.js';
+import { axNode, cleanup, fixture, internals, isChromium, outerRect, part, rgba, settle, tokenValue, wait } from './helpers.js';
 
 afterEach(async () => {
   for (const m of document.querySelectorAll('win-menu-flyout')) m.hide();
@@ -182,7 +182,7 @@ describe('win-drop-down-button', () => {
     const button = buttonOf(root);
     const menu = await openByClick(root);
     const b = rect(button);
-    const m = rect(surface(menu));
+    const m = outerRect(surface(menu));
     expect(m.top - b.bottom).toBeCloseTo(4, 0);
     expect(Math.abs(m.left - b.left)).toBeLessThanOrEqual(0.5);
     // FlyoutThemeMinWidth 96 is the content's: the Gallery's menu is 98, items 88.
@@ -195,7 +195,7 @@ describe('win-drop-down-button', () => {
     );
     const button = buttonOf(root);
     const menu = await openByClick(root);
-    expect(rect(button).top - rect(surface(menu)).bottom).toBeCloseTo(4, 0);
+    expect(rect(button).top - outerRect(surface(menu)).bottom).toBeCloseTo(4, 0);
   });
 
   it('while the menu is open the button shows its rest state, even with the pointer over the menu', async () => {

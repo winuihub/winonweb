@@ -1,5 +1,6 @@
 import { ANCHOR_GAP, focusPath, place, type FlyoutPlacement } from '../base/flyout-base.js';
 import { roundUpWidths, snapToDevicePixel } from '../base/layout-round.js';
+import { movedSince } from '../base/moved.js';
 
 export interface NavigationPopupOptions {
   /** The `.popup` element (a manual popover), rendered by the owner. */
@@ -25,6 +26,8 @@ export interface NavigationPopupOptions {
  */
 export class NavigationPopup {
   #shown = false;
+  /** Whether its anchor has moved since it was placed. */
+  #moved: () => boolean = () => true;
   /** The last press was on the opener, which takes the focus and then closes the popup itself. */
   #openerPressed = false;
 
@@ -88,6 +91,7 @@ export class NavigationPopup {
     popup.style.left = `${snapToDevicePixel(Math.max(0, Math.min(left, vw - w)))}px`;
     popup.style.top = `${snapToDevicePixel(Math.max(0, Math.min(y, vh - h)))}px`;
     popup.dataset.side = side;
+    this.#moved = movedSince(anchor);
   }
 
   /** Focus in slotted items: their tree is the page's, so the popup is not on the path. */
@@ -110,7 +114,7 @@ export class NavigationPopup {
 
   #onScroll = (e: Event): void => {
     const popup = this.options.popup();
-    if (popup && e.composedPath().includes(popup)) return;
+    if ((popup && e.composedPath().includes(popup)) || !this.#moved()) return;
     this.options.dismiss();
   };
 
