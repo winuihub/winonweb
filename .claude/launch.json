@@ -24,6 +24,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "cdn:dev"],
       "port": 8787
+    },
+    {
+      "name": "gallery-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "gallery:site"],
+      "port": 8788
     }
   ]
 }

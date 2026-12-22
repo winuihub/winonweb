@@ -1,17 +1,24 @@
 name: Release
 
-# Publishes to npm, then to the CDN, when a GitHub release is published. Off until the repository
-# has the variable RELEASES set to "on". docs/releasing.md has the steps.
+# Publishes to npm, then to the CDN and the gallery, when a GitHub release is published. Off until the
+# repository has the variable RELEASES set to "on". docs/releasing.md has the steps.
+# Run by hand, it makes the CDN again from what is on npm, and publishes nothing there.
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      gallery:
+        description: Also put this branch's gallery online
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   test:
-    if: vars.RELEASES == 'on'
+    if: vars.RELEASES == 'on' && github.event_name == 'release'
     uses: ./.github/workflows/test.yml
 
   npm:
@@ -30,6 +37,8 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false # a release is built from nothing but its own files
+      # Trusted publishing can move npm's tags (`latest`, `beta`) from this version on.
+      - run: npm install --global npm@^11.21.0
       - run: npm ci
       - run: npm run build
       - run: npm run check:packages
@@ -39,9 +48,10 @@ jobs:
 
   cdn:
     needs: npm
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.npm.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    environment: cdn
+    environment: cloudflare
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -51,6 +61,25 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
       - run: npm run cdn:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  gallery:
+    needs: npm
+    if: ${{ !cancelled() && (inputs.gallery || needs.npm.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: cloudflare
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npm run gallery:deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

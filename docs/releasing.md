@@ -2,7 +2,7 @@
 
 The four packages have one version. What the numbers mean is in [todo.md](../todo.md#versioning).
 
-A release goes to three places, in this order:
+A release goes to four places, in this order:
 
 1. **npm**: `@winonweb/tokens`, `components`, `react` and `vue`. A version with a hyphen (`0.1.0-beta.1`)
    gets the tag `beta`, others get `latest`. Until there is a stable version, `latest` moves to the new beta
@@ -10,9 +10,7 @@ A release goes to three places, in this order:
 2. **cdn.winuihub.com**: files for pages without a build, one folder for each version on npm. The folders are
    made from the published packages, so a version's files never change.
 3. **GitHub**: a tag and a release, `v0.1.0-beta.1`, with the changelog's text.
-
-The gallery is part of the site winuihub.com, at `/winonweb/`. That site has its own repository, and takes a
-build of `gallery/dist`: update it there after each release.
+4. **winuihub.com/winonweb/**: the gallery, as the release has it.
 
 ## Before every release
 
@@ -40,6 +38,7 @@ npm login
 node scripts/publish.mjs --yes
 npm run cdn:build
 npm run cdn:deploy                 # asks to sign in to Cloudflare, if this computer is not
+npm run gallery:deploy
 ```
 
 `publish.mjs` skips what npm has already. If it stops halfway, run it again. npm takes some minutes to show a
@@ -51,18 +50,27 @@ Then make the GitHub release.
 ## Later releases, from GitHub
 
 `.github/workflows/release.yml` does it when a GitHub release is published: it runs all tests, waits for an
-approval, publishes to npm, and updates the CDN. It does nothing until it is set up, once:
+approval, publishes to npm, and updates the CDN and the gallery. It does nothing until it is set up, once:
 
-1. GitHub, Settings, Environments: `npm`, with yourself as a required reviewer, and `cdn`.
-2. In the environment `cdn`, the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token needs
-   Workers Scripts: Edit for the account, and Workers Routes: Edit for the zone winuihub.com.
+1. GitHub, Settings, Environments: `npm`, with yourself as a required reviewer, and `cloudflare`. Both only
+   for tags that start with `v`, and `cloudflare` for the branch `main` too, for a run by hand. (Done.)
+2. In the environment `cloudflare`, the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token needs
+   Workers Scripts: Edit for the account, and Workers Routes: Edit for the zone winuihub.com. To try it: Actions,
+   Release, Run workflow. That makes the CDN again from what is on npm and, if you tick it, puts the gallery of
+   `main` online.
 3. npm, for each of the four packages, Settings, Trusted publisher: GitHub Actions, `winuihub`, `winonweb`,
-   `release.yml`, the environment `npm`, and "npm publish" ticked under the allowed actions. npm drops a
-   setup that is not used within two days, so do this just before a release.
+   `release.yml`, the environment `npm`, and both `npm publish` and `npm dist-tag` ticked under the allowed
+   actions. npm drops a setup that is not used within two days, so do this just before a release.
 4. GitHub, Settings, Variables: `RELEASES` = `on`.
 
-No npm token is stored anywhere. GitHub can publish but not move a tag: while there is no stable version, run
-the `npm dist-tag` commands that `publish.mjs` prints there on a computer.
+No npm token is stored anywhere.
+
+## The gallery
+
+`gallery/wrangler.jsonc` describes the Worker `winonweb-gallery`, files only, for `winuihub.com/winonweb/`. The
+rest of winuihub.com is another Worker, in the site's own repository. Without this one's routes, that site's copy
+of the gallery shows. To try the build as Cloudflare serves it: `npm run gallery:site`, and open
+`http://localhost:8788/winonweb/`.
 
 ## The CDN
 

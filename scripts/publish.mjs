@@ -47,9 +47,7 @@ for (const { name, cwd } of packages) {
 }
 for (const name of behind) {
   const command = `npm dist-tag add ${name}@${version} latest`;
-  // Trusted publishing, which GitHub uses, can publish but not move a tag.
-  const move = yes && !process.env.GITHUB_ACTIONS;
-  if (move) execSync(command, { cwd: root, stdio: 'inherit' });
-  console.log(move ? `${name}: latest is ${version}` : `${yes ? 'Still to do by hand' : 'Then'}: ${command}`);
+  if (yes) execSync(command, { cwd: root, stdio: 'inherit' });
+  console.log(yes ? `${name}: latest is ${version}` : `Then: ${command}`);
 }
 if (!yes) console.log('Nothing was published. Add --yes to do it.');

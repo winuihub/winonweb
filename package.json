@@ -21,6 +21,8 @@
     "cdn:build": "node scripts/cdn.mjs",
     "cdn:dev": "npx --yes wrangler@4.169.1 dev --config cdn/wrangler.jsonc --port 8787",
     "cdn:deploy": "node scripts/cdn.mjs --check && npx --yes wrangler@4.169.1 deploy --config cdn/wrangler.jsonc",
+    "gallery:site": "npx --yes wrangler@4.169.1 dev --config gallery/wrangler.jsonc --port 8788",
+    "gallery:deploy": "npx --yes wrangler@4.169.1 deploy --config gallery/wrangler.jsonc",
     "gallery": "npm run dev -w @winonweb/gallery",
     "sync:winui": "npm run sync:winui -w @winonweb/tokens --"
   },
