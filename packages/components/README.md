@@ -1,0 +1,173 @@
+# @winonweb/components
+
+Controls for the web that look and behave as WinUI 3's do, as standard web components. They work in
+plain HTML and in any framework. For React and Vue there are packages with typed components:
+[`@winonweb/react`](https://www.npmjs.com/package/@winonweb/react) and
+[`@winonweb/vue`](https://www.npmjs.com/package/@winonweb/vue).
+
+Not affiliated with Microsoft.
+
+```sh
+npm install @winonweb/components @winonweb/tokens
+```
+
+```js
+import '@winonweb/tokens/index.css'; // once, in the app
+import '@winonweb/components/button.js';
+import '@winonweb/components/text-box.js';
+```
+
+```html
+<win-text-box header="Name"></win-text-box>
+<win-button appearance="accent">Save</win-button>
+```
+
+An import registers the control's elements. Import each control that you use, and a build has only
+those. `import '@winonweb/components'` registers all of them.
+
+The package is ES modules with types, for current browsers.
+
+## Without a build
+
+`dist/cdn` has every control in one script, and the tokens in one stylesheet:
+
+```html
+<link rel="stylesheet" href="https://cdn.winuihub.com/winonweb/beta/winonweb.css" />
+<script type="module" src="https://cdn.winuihub.com/winonweb/beta/winonweb.js"></script>
+
+<win-button appearance="accent">Save</win-button>
+```
+
+In place of `beta`, write the exact version (`0.1.0-beta.1`) for a page that should not change by itself.
+jsDelivr and unpkg have the same files, and the folder can also be copied to a server of your own.
+
+## Using the controls
+
+- **Properties** are attributes too, where they are text, numbers or yes and no: `selected-index="1"`.
+- **Events** are DOM events in lowercase: `selectionchanged`, `itemclick`. `event.detail` has what they say.
+- **Slots** take other content: `<svg slot="icon">`.
+- **Forms**: the input controls have `name` and `value`, take part in validation, and are reset with
+  their form.
+- **Theme**: it follows the system. `<html data-win-theme="dark">` sets it. High contrast works by itself.
+- **Types**: `document.querySelector('win-button')` is a `WinButton`.
+- `custom-elements.json` describes every property, event, slot and CSS part, for editors and tools.
+
+## Angular
+
+A component that uses the elements says so with `CUSTOM_ELEMENTS_SCHEMA`:
+
+```ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import '@winonweb/components/button.js';
+import '@winonweb/components/checkbox.js';
+
+@Component({
+  selector: 'app-terms',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <win-checkbox #agree [checked]="agreed" (change)="agreed = agree.checked">I agree</win-checkbox>
+    <win-button appearance="accent" [disabled]="!agreed" (click)="next()">Next</win-button>
+  `,
+})
+export class Terms { /* ... */ }
+```
+
+`@import '@winonweb/tokens/index.css';` goes in `styles.css`. Pages can be rendered on a server.
+
+Angular's forms know only HTML's own inputs. This directive connects them to the controls: write
+`winControl` on the control, next to `formControlName`, `[formControl]` or `[(ngModel)]`.
+
+```ts
+import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
+import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+@Directive({
+  selector: '[winControl]',
+  host: { '(input)': 'changed()', '(change)': 'changed()', '(focusout)': 'touched()' },
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => WinControl), multi: true }],
+})
+export class WinControl implements ControlValueAccessor {
+  readonly #element = inject(ElementRef).nativeElement;
+  readonly #property = 'checked' in this.#element ? 'checked' : 'value';
+  #onChange = (_value: unknown) => {};
+  touched = () => {};
+
+  changed() { this.#onChange(this.#element[this.#property]); }
+  writeValue(value: unknown) { this.#element[this.#property] = value ?? (this.#property === 'checked' ? false : ''); }
+  registerOnChange(fn: (value: unknown) => void) { this.#onChange = fn; }
+  registerOnTouched(fn: () => void) { this.touched = fn; }
+  setDisabledState(disabled: boolean) { this.#element.disabled = disabled; }
+}
+```
+
+## Pages from a server
+
+A control gets its looks when its script has run. Until then its text shows without them, except for
+what is closed at first, such as menus and tooltips: `@winonweb/tokens/index.css` hides that. To keep
+the place of the controls empty instead:
+
+```css
+win-button:not(:defined), win-text-box:not(:defined) { visibility: hidden; }
+```
+
+## Icons
+
+`icon="&#xE80F;"` takes a character of [Segoe Fluent Icons](https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font), as in WinUI. Only Windows has
+that font. On other systems `@winonweb/tokens` brings a small font of its own, with the icons inside the
+controls and about 50 common ones: home, settings, search, save, share, mail and others
+([the list](https://github.com/winuihub/winonweb/blob/main/packages/tokens/scripts/make-icon-font.py)). Windows does not load it.
+
+Any other character is empty outside Windows. Use the `icon` slot for those, with an SVG:
+
+```html
+<win-navigation-view-item><svg slot="icon" viewBox="0 0 16 16">...</svg>Reports</win-navigation-view-item>
+```
+
+## Controls
+
+| File | Elements |
+| --- | --- |
+| `auto-suggest-box.js` | `<win-auto-suggest-box>`, `<win-auto-suggest-box-item>` |
+| `breadcrumb-bar.js` | `<win-breadcrumb-bar>`, `<win-breadcrumb-bar-item>` |
+| `button.js` | `<win-button>` |
+| `checkbox.js` | `<win-checkbox>` |
+| `command-bar.js` | `<win-command-bar>`, `<win-app-bar-button>`, `<win-app-bar-toggle-button>`, `<win-app-bar-separator>` |
+| `combo-box.js` | `<win-combo-box>`, `<win-combo-box-item>` |
+| `content-dialog.js` | `<win-content-dialog>` |
+| `calendar-date-picker.js` | `<win-calendar-date-picker>` |
+| `calendar-view.js` | `<win-calendar-view>` |
+| `date-picker.js` | `<win-date-picker>` |
+| `drop-down-button.js` | `<win-drop-down-button>` |
+| `expander.js` | `<win-expander>` |
+| `flyout.js` | `<win-flyout>` |
+| `hyperlink-button.js` | `<win-hyperlink-button>` |
+| `info-badge.js` | `<win-info-badge>` |
+| `info-bar.js` | `<win-info-bar>` |
+| `list-view.js` | `<win-list-view>`, `<win-list-view-group>`, `<win-list-view-item>` |
+| `menu-flyout.js` | `<win-menu-flyout>`, `<win-menu-flyout-item>`, `<win-menu-flyout-separator>`, `<win-menu-flyout-sub-item>` |
+| `navigation-view.js` | `<win-navigation-view>`, `<win-navigation-view-item>`, `<win-navigation-view-item-header>`, `<win-navigation-view-item-separator>` |
+| `number-box.js` | `<win-number-box>` |
+| `password-box.js` | `<win-password-box>` |
+| `progress-bar.js` | `<win-progress-bar>` |
+| `progress-ring.js` | `<win-progress-ring>` |
+| `radio-button.js` | `<win-radio-button>`, `<win-radio-group>` |
+| `rating-control.js` | `<win-rating-control>` |
+| `segmented.js` | `<win-segmented>`, `<win-segmented-item>` |
+| `selector-bar.js` | `<win-selector-bar>`, `<win-selector-bar-item>` |
+| `settings-card.js` | `<win-settings-card>` |
+| `settings-expander.js` | `<win-settings-expander>` |
+| `slider.js` | `<win-slider>` |
+| `split-button.js` | `<win-split-button>` |
+| `tab-view.js` | `<win-tab-view>`, `<win-tab-view-item>` |
+| `teaching-tip.js` | `<win-teaching-tip>` |
+| `text-box.js` | `<win-text-box>` |
+| `time-picker.js` | `<win-time-picker>` |
+| `toggle-button.js` | `<win-toggle-button>` |
+| `toggle-split-button.js` | `<win-toggle-split-button>` |
+| `toggle-switch.js` | `<win-toggle-switch>` |
+| `tooltip.js` | `<win-tooltip>` |
+
+## License
+
+MIT. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) has the licenses of WinUI, the Windows Community
+Toolkit, Fluent UI System Icons and Lit.

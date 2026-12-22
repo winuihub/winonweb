@@ -1,0 +1,73 @@
+# Releasing
+
+The four packages have one version. What the numbers mean is in [todo.md](../todo.md#versioning).
+
+A release goes to three places, in this order:
+
+1. **npm**: `@winonweb/tokens`, `components`, `react` and `vue`. A version with a hyphen (`0.1.0-beta.1`)
+   gets the tag `beta`, others get `latest`.
+2. **cdn.winuihub.com**: files for pages without a build, one folder for each version on npm. The folders are
+   made from the published packages, so a version's files never change.
+3. **GitHub**: a tag and a release, `v0.1.0-beta.1`, with the changelog's text.
+
+The gallery is part of the site winuihub.com, at `/winonweb/`. That site has its own repository.
+
+## Before every release
+
+```sh
+npm run set-version 0.1.0-beta.2   # then date the version in CHANGELOG.md
+npm ci
+npm run build
+npm run check:controls
+npm run check:bundle
+npm run check:packages
+npm run check:a11y
+node scripts/publish.mjs           # shows what would be published, and publishes nothing
+```
+
+The tests have to pass on GitHub for the commit that is released. Try the packed files in the apps of the
+reference store too (`tools/framework_apps`), and in a plain React and Vue app: that is where missing files
+and wrong types show.
+
+## The first release, by hand
+
+npm accepts a release from GitHub only for a package that exists, so the first one is published from a
+computer. After the checks above:
+
+```sh
+npm login
+node scripts/publish.mjs --yes
+npm run cdn:build
+npm run cdn:deploy                 # asks to sign in to Cloudflare, if this computer is not
+```
+
+`publish.mjs` skips what npm has already. If it stops halfway, run it again.
+
+Then remove "Nothing is on npm yet" from the README, and make the GitHub release.
+
+## Later releases, from GitHub
+
+`.github/workflows/release.yml` does it when a GitHub release is published: it runs all tests, waits for an
+approval, publishes to npm, and updates the CDN. It does nothing until it is set up, once:
+
+1. GitHub, Settings, Environments: `npm`, with yourself as a required reviewer, and `cdn`.
+2. In the environment `cdn`, the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token needs
+   Workers Scripts: Edit for the account, and Workers Routes: Edit for the zone winuihub.com.
+3. npm, for each of the four packages, Settings, Trusted publisher: GitHub Actions, `winuihub`, `winonweb`,
+   `release.yml`, the environment `npm`, and "npm publish" ticked under the allowed actions. npm drops a
+   setup that is not used within two days, so do this just before a release.
+4. GitHub, Settings, Variables: `RELEASES` = `on`.
+
+No npm token is stored anywhere.
+
+## The CDN
+
+`cdn/wrangler.jsonc` describes the Cloudflare Worker `winuihub-cdn`. It has files only, and no script.
+
+| Address | Kept by browsers |
+| --- | --- |
+| `/winonweb/0.1.0-beta.1/winonweb.js` | a year: it never changes |
+| `/winonweb/beta/`, `/winonweb/latest/` | ten minutes: they follow npm's tags |
+
+To try it here with the version that was just built: `npm run cdn:build -- --local`, then `npm run cdn:dev`.
+Run `npm run cdn:build` again before `cdn:deploy`, so that only published versions go online.

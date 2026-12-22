@@ -1,0 +1,20 @@
+# Changelog
+
+The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
+released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
+
+## 0.1.0-beta.1 (not released yet)
+
+The first beta. Names and APIs may still change.
+
+- **Tokens**: WinUI 3's colors, type, shape, elevation and motion as CSS custom properties, in light,
+  dark and high contrast, with any accent color. Also as typed JavaScript and as JSON.
+- **39 controls** as web components, in HTML or any framework: 36 of WinUI 3, and Segmented,
+  SettingsCard and SettingsExpander of the Windows Community Toolkit.
+- **React and Vue packages** with XAML's names, typed properties and events, and `v-model` in Vue.
+- **Server rendering** works in Next.js, Nuxt and Angular, each tried with all or most of the controls.
+- **Accessibility**: every control is checked with axe in light, dark and high contrast, also with its menu,
+  list or dialog open. Not yet tried with a real screen reader.
+- **Icons on every system**: WinUI's own on Windows, and Microsoft's Fluent UI System Icons elsewhere.
+- **One script and one stylesheet** with every control, for pages without a build, at
+  `https://cdn.winuihub.com/winonweb/`.

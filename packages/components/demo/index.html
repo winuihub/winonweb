@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WinOnWeb components demo</title>
+    <link rel="stylesheet" href="../../tokens/dist/css/index.css" />
+    <style>
+      body {
+        padding: var(--win-space-24);
+      }
+      h1 {
+        font: var(--win-type-title);
+        margin: 0 0 var(--win-space-8);
+      }
+      .intro {
+        margin: 0 0 var(--win-space-24);
+        color: var(--win-text-fill-color-secondary);
+        max-width: 80ch;
+      }
+      .themes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(560px, 1fr));
+        gap: var(--win-space-16);
+      }
+      /* The WinUI Gallery sample area: SolidBackgroundFillColorBase (#F3F3F3 / #202020). */
+      .theme {
+        background: var(--win-solid-background-fill-color-base);
+        color: var(--win-text-fill-color-primary);
+        border: 1px solid var(--win-card-stroke-color-default);
+        border-radius: var(--win-corner-radius-overlay);
+        padding: var(--win-space-20) var(--win-space-24);
+      }
+      h2 {
+        font: var(--win-type-subtitle);
+        margin: 0 0 var(--win-space-16);
+      }
+      h3 {
+        font: var(--win-type-body-strong);
+        margin: var(--win-space-24) 0 var(--win-space-8);
+      }
+      table {
+        border-collapse: collapse;
+      }
+      th {
+        font: var(--win-type-caption);
+        color: var(--win-text-fill-color-secondary);
+        text-align: left;
+        padding: 0 var(--win-space-16) var(--win-space-4) 0;
+      }
+      td {
+        padding: var(--win-space-4) var(--win-space-16) var(--win-space-4) 0;
+        vertical-align: middle;
+      }
+      td win-checkbox,
+      td win-toggle-switch {
+        min-width: 0;
+      }
+      .icon {
+        font-family: var(--win-font-family-icons);
+      }
+      /* WinUI FontIcon at its default size: a 20px glyph in a 20px box. */
+      .font-icon {
+        display: block;
+        width: 20px;
+        height: 20px;
+        font-size: 20px;
+        line-height: 20px;
+      }
+      /* The Gallery's SplitButton samples: Padding 0 around a 32px swatch, and Padding 5. */
+      .swatch-split::part(primary) {
+        padding: 0;
+      }
+      .swatch {
+        display: block;
+        width: 32px;
+        height: 32px;
+        border-radius: 4px 0 0 4px;
+        background: green;
+      }
+      .padded-split::part(primary) {
+        padding: 5px;
+      }
+      /* The Gallery's Flyout sample: a BaseTextBlockStyle line, Margin 0,0,0,12 (11 under
+         CSS's 20px line, which is 1 taller than WinUI's natural 19), then a button. */
+      .flyout-text {
+        margin: 0 0 11px;
+        font: var(--win-type-body-strong);
+      }
+      .flyout-actions {
+        margin-top: var(--win-space-12);
+        justify-content: flex-end;
+      }
+      .tip-hero {
+        height: 160px;
+        background: linear-gradient(#3b3a5a, #a0566b 60%, #f08a4b);
+      }
+      .expanders {
+        align-items: flex-start;
+      }
+      .expander-row {
+        width: 100%;
+        margin-top: var(--win-space-12);
+      }
+      .expander-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--win-space-12) 0;
+      }
+      .expander-head small {
+        font: var(--win-type-caption);
+        color: var(--win-text-fill-color-secondary);
+      }
+      .expander-head win-toggle-switch {
+        min-width: 0;
+      }
+      .expander-body {
+        display: grid;
+        gap: var(--win-space-4);
+      }
+      .settings {
+        display: grid;
+        gap: var(--win-space-4);
+        margin-top: var(--win-space-12);
+      }
+      /* An info bar as the items header: BorderThickness 0, CornerRadius 0. */
+      .flat-bar::part(base) {
+        min-height: 48px;
+        border: 0;
+        border-radius: 0;
+      }
+      .nav-demo {
+        height: 440px;
+        margin-top: var(--win-space-12);
+        border: 1px solid var(--win-card-stroke-color-default);
+        border-radius: var(--win-corner-radius-overlay);
+        overflow: hidden;
+      }
+      .nav-page {
+        margin: var(--win-space-12) 24px;
+      }
+      .view-text {
+        margin: var(--win-space-8) var(--win-space-12) var(--win-space-16);
+      }
+      .tab-demo {
+        height: 120px;
+        margin-top: var(--win-space-12);
+      }
+      .tab-page {
+        margin: var(--win-space-12);
+      }
+      .tip-text {
+        margin: 16px 0 0;
+      }
+      form {
+        display: grid;
+        gap: var(--win-space-12);
+        justify-items: start;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--win-space-8) var(--win-space-24);
+      }
+      .stack {
+        display: grid;
+        gap: var(--win-space-16);
+        max-width: 320px;
+      }
+      .context-area {
+        padding: var(--win-space-16) var(--win-space-24);
+        border: var(--win-stroke-width-default) dashed var(--win-control-stroke-color-default);
+        border-radius: var(--win-corner-radius-control);
+        color: var(--win-text-fill-color-secondary);
+      }
+      output {
+        font: var(--win-type-caption);
+        font-family: var(--win-font-family-mono);
+        color: var(--win-text-fill-color-secondary);
+        white-space: pre;
+      }
+    </style>
+    <script type="module" src="../src/index.ts"></script>
+  </head>
+  <body>
+    <h1>WinOnWeb components</h1>
+    <p class="intro">
+      Every control in every state, light and dark side by side. Hover and press the live
+      controls; the "pressed" column holds the pressed visual with the controls'
+      <code>:state(pressed)</code> custom state (demo only).
+    </p>
+
+    <div class="themes">
+      <template id="panel">
+        <section class="theme">
+          <h2></h2>
+
+          <h3>Button</h3>
+          <table>
+            <tr><th></th><th>Rest</th><th>Pressed</th><th>Disabled</th><th>With icon</th></tr>
+            <tr>
+              <th>Standard</th>
+              <td><win-button>Standard</win-button></td>
+              <td><win-button data-pressed>Standard</win-button></td>
+              <td><win-button disabled>Standard</win-button></td>
+              <td><win-button><span slot="icon" class="icon">&#xE715;</span>Email</win-button></td>
+            </tr>
+            <tr>
+              <th>Accent</th>
+              <td><win-button appearance="accent">Accent</win-button></td>
+              <td><win-button appearance="accent" data-pressed>Accent</win-button></td>
+              <td><win-button appearance="accent" disabled>Accent</win-button></td>
+              <td><win-button appearance="accent"><span slot="icon" class="icon">&#xE74E;</span>Save</win-button></td>
+            </tr>
+            <tr>
+              <th>Subtle</th>
+              <td><win-button appearance="subtle">Subtle</win-button></td>
+              <td><win-button appearance="subtle" data-pressed>Subtle</win-button></td>
+              <td><win-button appearance="subtle" disabled>Subtle</win-button></td>
+              <td><win-button appearance="subtle" aria-label="Settings"><span slot="icon" class="icon">&#xE713;</span></win-button></td>
+            </tr>
+          </table>
+
+          <h3>CheckBox</h3>
+          <table>
+            <tr><th></th><th>Rest</th><th>Pressed</th><th>Disabled</th></tr>
+            <tr>
+              <th>Unchecked</th>
+              <td><win-checkbox>Label</win-checkbox></td>
+              <td><win-checkbox data-pressed>Label</win-checkbox></td>
+              <td><win-checkbox disabled>Label</win-checkbox></td>
+            </tr>
+            <tr>
+              <th>Checked</th>
+              <td><win-checkbox checked>Label</win-checkbox></td>
+              <td><win-checkbox checked data-pressed>Label</win-checkbox></td>
+              <td><win-checkbox checked disabled>Label</win-checkbox></td>
+            </tr>
+            <tr>
+              <th>Indeterminate</th>
+              <td><win-checkbox indeterminate>Label</win-checkbox></td>
+              <td><win-checkbox indeterminate data-pressed>Label</win-checkbox></td>
+              <td><win-checkbox indeterminate disabled>Label</win-checkbox></td>
+            </tr>
+          </table>
+          <p><win-checkbox three-state>Three-state: click to cycle checked, indeterminate, unchecked</win-checkbox></p>
+
+          <h3>ToggleSwitch</h3>
+          <table>
+            <tr><th></th><th>Rest</th><th>Pressed</th><th>Disabled</th></tr>
+            <tr>
+              <th>Off</th>
+              <td><win-toggle-switch></win-toggle-switch></td>
+              <td><win-toggle-switch data-pressed></win-toggle-switch></td>
+              <td><win-toggle-switch disabled></win-toggle-switch></td>
+            </tr>
+            <tr>
+              <th>On</th>
+              <td><win-toggle-switch checked></win-toggle-switch></td>
+              <td><win-toggle-switch checked data-pressed></win-toggle-switch></td>
+              <td><win-toggle-switch checked disabled></win-toggle-switch></td>
+            </tr>
+          </table>
+          <p><win-toggle-switch header="Toggle work" on-content="Working" off-content="Do work"></win-toggle-switch></p>
+
+          <h3>HyperlinkButton</h3>
+          <table>
+            <tr><th>Rest</th><th>Pressed</th><th>Disabled</th></tr>
+            <tr>
+              <td><win-hyperlink-button href="#top">Microsoft home page</win-hyperlink-button></td>
+              <td><win-hyperlink-button href="#top" data-pressed>Pressed</win-hyperlink-button></td>
+              <td><win-hyperlink-button href="#top" disabled>Disabled</win-hyperlink-button></td>
+            </tr>
+          </table>
+
+          <h3>ToggleButton</h3>
+          <table>
+            <tr><th></th><th>Rest</th><th>Pressed</th><th>Disabled</th></tr>
+            <tr>
+              <th>Off</th>
+              <td><win-toggle-button>ToggleButton</win-toggle-button></td>
+              <td><win-toggle-button data-pressed>ToggleButton</win-toggle-button></td>
+              <td><win-toggle-button disabled>ToggleButton</win-toggle-button></td>
+            </tr>
+            <tr>
+              <th>On</th>
+              <td><win-toggle-button checked>ToggleButton</win-toggle-button></td>
+              <td><win-toggle-button checked data-pressed>ToggleButton</win-toggle-button></td>
+              <td><win-toggle-button checked disabled>ToggleButton</win-toggle-button></td>
+            </tr>
+          </table>
+
+          <h3>RadioButtons</h3>
+          <div class="row">
+            <win-radio-group header="Options">
+              <win-radio-button name="opt" value="1" checked>Option 1</win-radio-button>
+              <win-radio-button name="opt" value="2">Option 2</win-radio-button>
+              <win-radio-button name="opt" value="3">Option 3</win-radio-button>
+            </win-radio-group>
+            <win-radio-group header="Disabled" disabled>
+              <win-radio-button name="dis" checked>Selected</win-radio-button>
+              <win-radio-button name="dis">Not selected</win-radio-button>
+            </win-radio-group>
+          </div>
+
+          <h3>TextBox</h3>
+          <div class="row">
+            <win-text-box header="Enter your name:" placeholder="Name"></win-text-box>
+            <win-text-box header="Disabled" value="Read me" disabled></win-text-box>
+          </div>
+
+          <h3>AutoSuggestBox</h3>
+          <div class="row">
+            <win-auto-suggest-box class="suggest" header="Control:" placeholder="Type a control name" query-icon="&#xE721;" style="width: 300px"></win-auto-suggest-box>
+            <win-auto-suggest-box class="suggest" header="Without an icon:" value="Box" style="width: 200px"></win-auto-suggest-box>
+            <win-auto-suggest-box header="Disabled" value="Button" query-icon="&#xE721;" disabled style="width: 200px"></win-auto-suggest-box>
+          </div>
+          <p class="suggest-result">Nothing searched yet</p>
+
+          <h3>PasswordBox</h3>
+          <div class="row">
+            <win-password-box header="Password" placeholder="Enter your password" style="width: 300px"></win-password-box>
+            <win-password-box header="Revealed" reveal-mode="visible" value="Ada Lovelace" style="width: 250px"></win-password-box>
+            <win-password-box header="Disabled" value="secret" disabled style="width: 200px"></win-password-box>
+          </div>
+
+          <h3>NumberBox</h3>
+          <div class="row">
+            <win-number-box header="Enter an expression:" placeholder="1 + 2^2" accepts-expression></win-number-box>
+            <win-number-box header="Enter an integer:" value="10" spin-buttons="inline" large-change="100"></win-number-box>
+            <win-number-box header="Compact:" value="10" spin-buttons="compact" large-change="100"></win-number-box>
+            <win-number-box class="dollars" header="Enter a dollar amount:" placeholder="0.00" step="0.25"></win-number-box>
+            <win-number-box header="Disabled" value="5" spin-buttons="inline" disabled></win-number-box>
+          </div>
+
+          <h3>ComboBox</h3>
+          <div class="row">
+            <win-combo-box header="Colors" placeholder="Pick a color" style="width: 200px">
+              <win-combo-box-item>Blue</win-combo-box-item>
+              <win-combo-box-item>Green</win-combo-box-item>
+              <win-combo-box-item>Red</win-combo-box-item>
+              <win-combo-box-item>Yellow</win-combo-box-item>
+            </win-combo-box>
+            <win-combo-box header="Font" style="width: 200px">
+              <win-combo-box-item>Arial</win-combo-box-item>
+              <win-combo-box-item>Comic Sans MS</win-combo-box-item>
+              <win-combo-box-item selected>Courier New</win-combo-box-item>
+              <win-combo-box-item>Segoe UI</win-combo-box-item>
+              <win-combo-box-item>Times New Roman</win-combo-box-item>
+            </win-combo-box>
+            <win-combo-box header="Disabled" disabled style="width: 200px">
+              <win-combo-box-item selected>Unavailable</win-combo-box-item>
+            </win-combo-box>
+          </div>
+
+          <h3>DatePicker</h3>
+          <div class="row">
+            <win-date-picker header="Pick a date"></win-date-picker>
+            <win-date-picker header="Date of birth" value="1990-05-21"></win-date-picker>
+            <win-date-picker header="Month and year" value="2026-03-14" no-day></win-date-picker>
+            <win-date-picker header="Disabled" value="2026-03-14" disabled></win-date-picker>
+          </div>
+
+          <h3>TimePicker</h3>
+          <div class="row">
+            <win-time-picker header="Pick a time"></win-time-picker>
+            <win-time-picker header="Alarm" value="07:30" minute-increment="15"></win-time-picker>
+            <win-time-picker header="24-hour clock" value="13:45" clock-identifier="24HourClock"></win-time-picker>
+            <win-time-picker header="Disabled" value="13:45" disabled></win-time-picker>
+          </div>
+
+          <h3>CalendarView</h3>
+          <div class="row">
+            <win-calendar-view label="Delivery"></win-calendar-view>
+            <win-calendar-view label="Days off" selection-mode="multiple" value="2026-12-09,2026-12-10,2026-12-24"></win-calendar-view>
+            <win-calendar-view label="Disabled" value="2026-12-09" disabled></win-calendar-view>
+          </div>
+
+          <h3>CalendarDatePicker</h3>
+          <div class="row">
+            <win-calendar-date-picker header="Pick a date"></win-calendar-date-picker>
+            <win-calendar-date-picker header="Due date" value="2026-03-14"></win-calendar-date-picker>
+            <win-calendar-date-picker header="Long date" value="2026-03-14" date-style="long"></win-calendar-date-picker>
+            <win-calendar-date-picker header="Disabled" value="2026-03-14" disabled></win-calendar-date-picker>
+          </div>
+
+          <h3>RatingControl</h3>
+          <div class="row">
+            <win-rating-control label="Empty"></win-rating-control>
+            <win-rating-control label="Rated" value="3"></win-rating-control>
+            <win-rating-control label="Average" placeholder-value="3.5" caption="(1,024)"></win-rating-control>
+            <win-rating-control label="Disabled" value="3" disabled></win-rating-control>
+          </div>
+
+          <h3>Slider</h3>
+          <div class="row">
+            <win-slider header="Volume" value="40"></win-slider>
+            <win-slider header="Ticks" value="60" tick-frequency="20" tick-placement="outside"></win-slider>
+            <win-slider header="Disabled" value="30" disabled></win-slider>
+            <win-slider orientation="vertical" value="70" aria-label="Vertical"></win-slider>
+          </div>
+
+          <h3>ProgressBar</h3>
+          <div class="stack">
+            <win-progress-bar value="61" label="Determinate"></win-progress-bar>
+            <win-progress-bar value="61" paused label="Paused"></win-progress-bar>
+            <win-progress-bar value="61" error label="Error"></win-progress-bar>
+            <win-progress-bar indeterminate label="Indeterminate"></win-progress-bar>
+            <win-progress-bar indeterminate paused label="Indeterminate, paused"></win-progress-bar>
+          </div>
+
+          <h3>ProgressRing</h3>
+          <div class="row">
+            <win-progress-ring label="Indeterminate" style="width: 60px; height: 60px"></win-progress-ring>
+            <win-progress-ring class="ring-demo" value="61" label="Determinate" style="width: 60px; height: 60px"></win-progress-ring>
+            <win-number-box class="ring-value" header="Progress" value="61" min="0" max="100" spin-buttons="inline"></win-number-box>
+            <win-progress-ring label="Small"></win-progress-ring>
+            <win-progress-ring label="Smallest" style="width: 16px; height: 16px"></win-progress-ring>
+          </div>
+
+          <h3>InfoBar</h3>
+          <div class="stack">
+            <win-info-bar open heading="Title" message="Essential app message for your users to be informed of, acknowledge, or take action on."></win-info-bar>
+            <win-info-bar open severity="success" heading="Success" message="Your changes were saved."></win-info-bar>
+            <win-info-bar open severity="warning" heading="Warning" message="Your storage is almost full." no-close></win-info-bar>
+            <win-info-bar open severity="error" heading="Error" message="We couldn't connect to the server.">
+              <win-button slot="action">Retry</win-button>
+            </win-info-bar>
+            <win-info-bar open heading="Title" message="A long essential app message for your users to be informed of, acknowledge, or take action on. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin dapibus dolor vitae justo rutrum, ut lobortis nibh mattis.">
+              <win-hyperlink-button slot="action" href="#top">Informational link</win-hyperlink-button>
+            </win-info-bar>
+            <div class="row"><win-button class="reopen-infobars">Reopen closed InfoBars</win-button></div>
+          </div>
+
+          <h3>ToolTip</h3>
+          <div class="row">
+            <win-button>Button with a simple ToolTip<win-tooltip>Simple ToolTip</win-tooltip></win-button>
+            <win-button appearance="subtle" aria-label="Save"><span slot="icon" class="icon">&#xE74E;</span><win-tooltip placement="bottom">Save (Ctrl+S)</win-tooltip></win-button>
+            <win-hyperlink-button href="#top">Long tooltip<win-tooltip>A tooltip wraps at 320 pixels. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</win-tooltip></win-hyperlink-button>
+          </div>
+
+          <h3>ContentDialog</h3>
+          <div class="row">
+            <win-button class="open-dialog">Show dialog</win-button>
+            <output class="dialog-result">Result: (none yet)</output>
+            <win-content-dialog heading="Save your work?" primary-button-text="Save" secondary-button-text="Don't Save" close-button-text="Cancel" default-button="primary">
+              <div style="display: flex; flex-direction: column; align-items: flex-start">
+                <span>Lorem ipsum dolor sit amet, adipisicing elit.</span>
+                <win-checkbox>Upload your content to the cloud.</win-checkbox>
+              </div>
+            </win-content-dialog>
+          </div>
+
+          <h3>MenuFlyout</h3>
+          <div class="row">
+            <win-button id="mf-options">Options</win-button>
+            <win-menu-flyout anchor="mf-options" label="Options">
+              <win-menu-flyout-item>Reset</win-menu-flyout-item>
+              <win-menu-flyout-separator></win-menu-flyout-separator>
+              <win-menu-flyout-item type="toggle" checked>Repeat</win-menu-flyout-item>
+              <win-menu-flyout-item type="toggle" checked>Shuffle</win-menu-flyout-item>
+            </win-menu-flyout>
+
+            <win-button id="mf-file">File Options</win-button>
+            <win-menu-flyout anchor="mf-file" label="File options">
+              <win-menu-flyout-item>Open</win-menu-flyout-item>
+              <win-menu-flyout-sub-item text="Send to">
+                <win-menu-flyout-item>Bluetooth</win-menu-flyout-item>
+                <win-menu-flyout-item>Desktop (shortcut)</win-menu-flyout-item>
+                <win-menu-flyout-sub-item text="Compressed file">
+                  <win-menu-flyout-item>Compress and email</win-menu-flyout-item>
+                  <win-menu-flyout-item>Compress to .7z</win-menu-flyout-item>
+                  <win-menu-flyout-item>Compress to .zip</win-menu-flyout-item>
+                </win-menu-flyout-sub-item>
+              </win-menu-flyout-sub-item>
+            </win-menu-flyout>
+
+            <win-button id="mf-sort" appearance="subtle" aria-label="Sort"><span slot="icon" class="icon">&#xE8CB;</span></win-button>
+            <win-menu-flyout anchor="mf-sort" placement="bottom-start" label="Sort">
+              <win-menu-flyout-item type="radio" group="by" checked>By rating</win-menu-flyout-item>
+              <win-menu-flyout-item type="radio" group="by">By match</win-menu-flyout-item>
+              <win-menu-flyout-item type="radio" group="by">By distance</win-menu-flyout-item>
+              <win-menu-flyout-separator></win-menu-flyout-separator>
+              <win-menu-flyout-item type="radio" group="order" checked>Ascending</win-menu-flyout-item>
+              <win-menu-flyout-item type="radio" group="order">Descending</win-menu-flyout-item>
+            </win-menu-flyout>
+          </div>
+          <div class="row">
+            <div id="mf-context" class="context-area" tabindex="0">Right-click here (or press Shift+F10)</div>
+            <win-menu-flyout anchor="mf-context" trigger="contextmenu" label="Edit">
+              <win-menu-flyout-item icon="&#xE8C6;" accelerator="Ctrl+X">Cut</win-menu-flyout-item>
+              <win-menu-flyout-item icon="&#xE8C8;" accelerator="Ctrl+C">Copy</win-menu-flyout-item>
+              <win-menu-flyout-item icon="&#xE77F;" accelerator="Ctrl+V">Paste</win-menu-flyout-item>
+              <win-menu-flyout-separator></win-menu-flyout-separator>
+              <win-menu-flyout-item icon="&#xE74D;" accelerator="Delete" disabled>Delete</win-menu-flyout-item>
+              <win-menu-flyout-item type="toggle" icon="&#xE8D2;">Word wrap</win-menu-flyout-item>
+            </win-menu-flyout>
+            <output class="menu-result">Chosen: (none yet)</output>
+          </div>
+
+          <h3>DropDownButton</h3>
+          <div class="row">
+            <win-drop-down-button>
+              Email
+              <win-menu-flyout slot="flyout" label="Email">
+                <win-menu-flyout-item>Send</win-menu-flyout-item>
+                <win-menu-flyout-item>Reply</win-menu-flyout-item>
+                <win-menu-flyout-item>Reply All</win-menu-flyout-item>
+              </win-menu-flyout>
+            </win-drop-down-button>
+            <win-drop-down-button aria-label="Email">
+              <span class="icon font-icon">&#xE715;</span>
+              <win-menu-flyout slot="flyout" label="Email">
+                <win-menu-flyout-item icon="&#xE725;">Send</win-menu-flyout-item>
+                <win-menu-flyout-item icon="&#xE8CA;">Reply</win-menu-flyout-item>
+                <win-menu-flyout-item icon="&#xE8C2;">Reply All</win-menu-flyout-item>
+              </win-menu-flyout>
+            </win-drop-down-button>
+            <win-drop-down-button disabled>
+              Disabled
+              <win-menu-flyout slot="flyout"><win-menu-flyout-item>Never shown</win-menu-flyout-item></win-menu-flyout>
+            </win-drop-down-button>
+          </div>
+
+          <h3>SplitButton</h3>
+          <div class="row split-row">
+            <win-split-button class="swatch-split" aria-label="Font color">
+              <span class="swatch"></span>
+              <win-menu-flyout slot="flyout" label="Font color">
+                <win-menu-flyout-item>Red</win-menu-flyout-item>
+                <win-menu-flyout-item>Orange</win-menu-flyout-item>
+                <win-menu-flyout-item>Green</win-menu-flyout-item>
+                <win-menu-flyout-item>Blue</win-menu-flyout-item>
+                <win-menu-flyout-item>Gray</win-menu-flyout-item>
+              </win-menu-flyout>
+            </win-split-button>
+            <win-split-button class="padded-split">
+              Choose color
+              <win-menu-flyout slot="flyout" label="Color">
+                <win-menu-flyout-item>Red</win-menu-flyout-item>
+                <win-menu-flyout-item>Green</win-menu-flyout-item>
+                <win-menu-flyout-item>Blue</win-menu-flyout-item>
+              </win-menu-flyout>
+            </win-split-button>
+            <win-split-button>
+              Save
+              <win-menu-flyout slot="flyout" label="Save">
+                <win-menu-flyout-item>Save as</win-menu-flyout-item>
+                <win-menu-flyout-item>Save a copy</win-menu-flyout-item>
+              </win-menu-flyout>
+            </win-split-button>
+            <win-split-button disabled>
+              Disabled
+              <win-menu-flyout slot="flyout"><win-menu-flyout-item>Never shown</win-menu-flyout-item></win-menu-flyout>
+            </win-split-button>
+            <output class="split-result">Primary clicks: 0</output>
+          </div>
+
+          <h3>ToggleSplitButton</h3>
+          <div class="row">
+            <win-toggle-split-button>
+              Bullets
+              <win-menu-flyout slot="flyout" label="Bullets">
+                <win-menu-flyout-item type="radio" checked>Dots</win-menu-flyout-item>
+                <win-menu-flyout-item type="radio">Numbers</win-menu-flyout-item>
+              </win-menu-flyout>
+            </win-toggle-split-button>
+            <win-toggle-split-button checked>
+              Bullets
+              <win-menu-flyout slot="flyout" label="Bullets">
+                <win-menu-flyout-item type="radio" checked>Dots</win-menu-flyout-item>
+                <win-menu-flyout-item type="radio">Numbers</win-menu-flyout-item>
+              </win-menu-flyout>
+            </win-toggle-split-button>
+            <win-toggle-split-button checked disabled>Disabled</win-toggle-split-button>
+          </div>
+
+          <h3>Flyout</h3>
+          <div class="row flyout-row">
+            <win-button id="mf-cart">Empty cart</win-button>
+            <win-flyout anchor="mf-cart" class="cart-flyout">
+              <p class="flyout-text">All items will be removed. Do you want to continue?</p>
+              <win-button class="flyout-confirm">Yes, empty my cart</win-button>
+            </win-flyout>
+            <win-button id="mf-rename">Rename</win-button>
+            <win-flyout anchor="mf-rename" placement="bottom-start" label="Rename">
+              <win-text-box header="New name" value="Report.docx"></win-text-box>
+              <div class="row flyout-actions">
+                <win-button appearance="accent" class="flyout-confirm">Save</win-button>
+              </div>
+            </win-flyout>
+            <output class="flyout-result">Cart: 3 items</output>
+          </div>
+
+          <h3>TeachingTip</h3>
+          <div class="row">
+            <win-button id="mf-tip" class="open-tip">Show TeachingTip</win-button>
+            <win-teaching-tip anchor="mf-tip" heading="This is the title" subtitle="And this is the subtitle">
+              <span slot="icon">&#xE72C;</span>
+            </win-teaching-tip>
+            <win-button class="open-tip">Untargeted</win-button>
+            <win-teaching-tip heading="This is the title" subtitle="And this is the subtitle" action-button-text="Action button" close-button-text="Close button" light-dismiss placement-margin="20"></win-teaching-tip>
+            <win-button id="mf-tip-hero" class="open-tip">With hero content</win-button>
+            <win-teaching-tip anchor="mf-tip-hero" placement="bottom" heading="This is the title" subtitle="And this is the subtitle">
+              <div slot="hero" class="tip-hero"></div>
+              <p class="tip-text">Description can go here</p>
+            </win-teaching-tip>
+          </div>
+
+          <h3>Expander</h3>
+          <div class="row expanders">
+            <win-expander header="This text is in the header">This is in the content</win-expander>
+            <win-expander header="This text is in the header" expanded>This is in the content</win-expander>
+            <win-expander header="Opens upwards" expand-direction="up" expanded>This is in the content</win-expander>
+            <win-expander header="Disabled" disabled>This is in the content</win-expander>
+          </div>
+          <win-expander class="expander-row" horizontal-content-alignment="stretch">
+            <div slot="header" class="expander-head">
+              <span>Notifications<br /><small>Choose what can interrupt you</small></span>
+              <win-toggle-switch aria-label="Notifications" checked></win-toggle-switch>
+            </div>
+            <div class="expander-body">
+              <win-checkbox checked>Play a sound</win-checkbox>
+              <win-checkbox>Show on the lock screen</win-checkbox>
+            </div>
+          </win-expander>
+
+          <h3>NavigationView</h3>
+          <div class="row">
+            <win-combo-box class="nav-mode" aria-label="Pane display mode" style="width: 160px">
+              <win-combo-box-item value="left">Left</win-combo-box-item>
+              <win-combo-box-item value="left-compact" selected>Left compact</win-combo-box-item>
+              <win-combo-box-item value="left-minimal">Left minimal</win-combo-box-item>
+              <win-combo-box-item value="top">Top</win-combo-box-item>
+              <win-combo-box-item value="auto">Auto</win-combo-box-item>
+            </win-combo-box>
+          </div>
+          <div class="nav-demo">
+            <win-navigation-view pane-display-mode="left-compact" pane-title="Contoso" header="Home" label="Demo">
+              <win-navigation-view-item slot="menu" icon="&#xE80F;" selected>Home</win-navigation-view-item>
+              <win-navigation-view-item slot="menu" icon="&#xE77B;">Account
+                <win-navigation-view-item slot="menu" icon="&#xE715;">Mail</win-navigation-view-item>
+                <win-navigation-view-item slot="menu" icon="&#xE787;">Calendar</win-navigation-view-item>
+              </win-navigation-view-item>
+              <win-navigation-view-item-separator slot="menu"></win-navigation-view-item-separator>
+              <win-navigation-view-item-header slot="menu">Documents</win-navigation-view-item-header>
+              <win-navigation-view-item slot="menu" icon="&#xE7C3;" no-select>Document options
+                <win-navigation-view-item slot="menu" icon="&#xE8F4;">Create new</win-navigation-view-item>
+                <win-navigation-view-item slot="menu" icon="&#xE8DA;">Upload file</win-navigation-view-item>
+              </win-navigation-view-item>
+              <win-navigation-view-item slot="footer-menu" icon="&#xE897;">Help</win-navigation-view-item>
+              <div class="nav-page">Pick an item: the header follows, and Back returns.</div>
+            </win-navigation-view>
+          </div>
+
+          <h3>SettingsCard</h3>
+          <div class="settings">
+            <win-settings-card icon="&#xE799;" header="Default card" description="With the header, icon, description and content set">
+              <win-combo-box>
+                <win-combo-box-item selected>Option 1</win-combo-box-item>
+                <win-combo-box-item>Option 2</win-combo-box-item>
+              </win-combo-box>
+            </win-settings-card>
+            <win-settings-card icon="&#xE790;" header="Night light" description="Use warmer colors to help block blue light">
+              <win-toggle-switch></win-toggle-switch>
+            </win-settings-card>
+            <win-settings-card header="Phone">
+              <win-hyperlink-button slot="description">Learn more about Phone Link</win-hyperlink-button>
+              <win-button>Open Phone Link</win-button>
+            </win-settings-card>
+            <win-settings-card icon="&#xE774;" header="Clickable card" description="The whole card is a button" click-enabled></win-settings-card>
+            <win-settings-card icon="&#xE774;" header="Opens a browser" action-icon="&#xE8A7;" action-icon-tooltip="Open in a new window" click-enabled></win-settings-card>
+            <win-settings-card content-alignment="left">
+              <win-checkbox>Content on its own, with content-alignment="left"</win-checkbox>
+            </win-settings-card>
+            <win-settings-card icon="&#xE745;" header="Content below" content-alignment="vertical" horizontal-content-alignment="left">
+              <win-button>One</win-button>
+              <win-button>Two</win-button>
+            </win-settings-card>
+            <win-settings-card icon="&#xE72E;" header="Disabled card" description="Managed by your organization" click-enabled disabled></win-settings-card>
+          </div>
+
+          <h3>SettingsExpander</h3>
+          <div class="settings">
+            <win-settings-expander icon="&#xE91B;" header="Background" description="Open it for related settings" expanded>
+              <win-combo-box>
+                <win-combo-box-item selected>Picture</win-combo-box-item>
+                <win-combo-box-item>Solid color</win-combo-box-item>
+              </win-combo-box>
+              <win-settings-card slot="items" header="Choose a photo">
+                <win-button>Browse photos</win-button>
+              </win-settings-card>
+              <win-settings-card slot="items" header="Related settings" description="An item can be clicked too" click-enabled></win-settings-card>
+              <win-settings-card slot="items" content-alignment="left">
+                <win-checkbox>Show on the lock screen</win-checkbox>
+              </win-settings-card>
+            </win-settings-expander>
+            <win-settings-expander icon="&#xEA37;" header="Devices" description="With an items header and footer">
+              <win-info-bar class="flat-bar" slot="items-header" heading="Two devices are connected" severity="success" no-icon open></win-info-bar>
+              <win-settings-card slot="items" header="Headphones">
+                <win-toggle-switch checked></win-toggle-switch>
+              </win-settings-card>
+              <win-settings-card slot="items" header="Keyboard">
+                <win-toggle-switch checked></win-toggle-switch>
+              </win-settings-card>
+              <win-settings-card slot="items-footer" header="Add a device">
+                <win-button appearance="accent">Add</win-button>
+              </win-settings-card>
+            </win-settings-expander>
+            <win-settings-expander header="Disabled expander" disabled></win-settings-expander>
+          </div>
+
+          <h3>TabView</h3>
+          <win-tab-view class="tab-demo documents" label="Documents">
+              <win-tab-view-item header="Document 0" icon="&#xE8A5;"><div class="tab-page">Document 0</div></win-tab-view-item>
+              <win-tab-view-item header="Document 1" icon="&#xE8A5;"><div class="tab-page">Document 1</div></win-tab-view-item>
+              <win-tab-view-item header="Document 2" icon="&#xE8A5;"><div class="tab-page">Document 2</div></win-tab-view-item>
+            </win-tab-view>
+            <win-tab-view class="tab-demo" label="Sized to content" tab-width-mode="size-to-content" close-button-overlay-mode="pointer-over" no-add-tab-button>
+              <win-tab-view-item header="Home" icon="&#xE80F;" no-close><div class="tab-page">Home</div></win-tab-view-item>
+              <win-tab-view-item header="A document with a long name" icon="&#xE8A5;"><div class="tab-page">A document with a long name</div></win-tab-view-item>
+              <win-tab-view-item header="Settings" icon="&#xE713;"><div class="tab-page">Settings</div></win-tab-view-item>
+              <win-tab-view-item header="Disabled" icon="&#xE72E;" disabled><div class="tab-page">Disabled</div></win-tab-view-item>
+            </win-tab-view>
+            <win-tab-view class="tab-demo" label="Compact" tab-width-mode="compact" selected-index="1">
+              <win-tab-view-item header="Mail" icon="&#xE715;"><div class="tab-page">Mail</div></win-tab-view-item>
+              <win-tab-view-item header="Calendar" icon="&#xE787;"><div class="tab-page">Calendar</div></win-tab-view-item>
+              <win-tab-view-item header="People" icon="&#xE716;"><div class="tab-page">People</div></win-tab-view-item>
+              <win-button slot="tab-strip-footer" style="align-self: end">Share</win-button>
+            </win-tab-view>
+
+          <h3>BreadcrumbBar</h3>
+          <win-breadcrumb-bar aria-label="Path">
+            <win-breadcrumb-bar-item>Home</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Documents</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Design</win-breadcrumb-bar-item>
+          </win-breadcrumb-bar>
+          <win-breadcrumb-bar aria-label="Disabled" disabled>
+            <win-breadcrumb-bar-item>Home</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Documents</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Design</win-breadcrumb-bar-item>
+          </win-breadcrumb-bar>
+          <win-breadcrumb-bar aria-label="With a menu" style="width: 250px">
+            <win-breadcrumb-bar-item>Home</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Documents</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Design</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Northwind</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Images</win-breadcrumb-bar-item>
+            <win-breadcrumb-bar-item>Folder 1</win-breadcrumb-bar-item>
+          </win-breadcrumb-bar>
+          <h3>CommandBar</h3>
+          <win-command-bar aria-label="Document">
+            <win-app-bar-button icon="&#xE710;" label="Add"></win-app-bar-button>
+            <win-app-bar-button icon="&#xE70F;" label="Edit"></win-app-bar-button>
+            <win-app-bar-separator></win-app-bar-separator>
+            <win-app-bar-button icon="&#xE72D;" label="Share"></win-app-bar-button>
+            <win-app-bar-toggle-button icon="&#xE8DD;" label="Bold"></win-app-bar-toggle-button>
+            <win-app-bar-button slot="secondary" icon="&#xE713;" label="Settings" accelerator="Ctrl+I"></win-app-bar-button>
+            <win-app-bar-button slot="secondary" icon="&#xE74D;" label="Delete" accelerator="Del"></win-app-bar-button>
+            <win-app-bar-separator slot="secondary"></win-app-bar-separator>
+            <win-app-bar-toggle-button slot="secondary" icon="&#xE8D2;" label="Word wrap" checked></win-app-bar-toggle-button>
+            <win-app-bar-button slot="secondary" icon="&#xE711;" label="Disabled" disabled></win-app-bar-button>
+          </win-command-bar>
+          <win-command-bar aria-label="Labels on the right" default-label-position="right">
+            <win-app-bar-button icon="&#xE710;" label="Add"></win-app-bar-button>
+            <win-app-bar-button icon="&#xE70F;" label="Edit"></win-app-bar-button>
+            <win-app-bar-separator></win-app-bar-separator>
+            <win-app-bar-button icon="&#xE72D;" label="Share"></win-app-bar-button>
+            <win-app-bar-toggle-button icon="&#xE8DD;" label="Bold" checked></win-app-bar-toggle-button>
+            <win-app-bar-button slot="secondary" label="Settings"></win-app-bar-button>
+          </win-command-bar>
+          <win-command-bar aria-label="Minimal" closed-display-mode="minimal">
+            <win-app-bar-button icon="&#xE710;" label="Add"></win-app-bar-button>
+            <win-app-bar-button slot="secondary" label="Settings"></win-app-bar-button>
+          </win-command-bar>
+          <h3>SelectorBar</h3>
+          <win-selector-bar class="views" aria-label="Files">
+            <win-selector-bar-item icon="&#xE823;" selected>Recent</win-selector-bar-item>
+            <win-selector-bar-item icon="&#xE72D;">Shared</win-selector-bar-item>
+            <win-selector-bar-item icon="&#xE734;">Favorites</win-selector-bar-item>
+            <win-selector-bar-item icon="&#xE7B8;" disabled>Archived</win-selector-bar-item>
+          </win-selector-bar>
+          <p class="view-text">Showing: Recent</p>
+          <win-selector-bar aria-label="Period" selected-index="1">
+            <win-selector-bar-item>Day</win-selector-bar-item>
+            <win-selector-bar-item>Week</win-selector-bar-item>
+            <win-selector-bar-item>Month</win-selector-bar-item>
+          </win-selector-bar>
+          <win-selector-bar aria-label="Layout" selected-index="0">
+            <win-selector-bar-item icon="&#xE8A9;" aria-label="Grid"></win-selector-bar-item>
+            <win-selector-bar-item icon="&#xE8FD;" aria-label="List"></win-selector-bar-item>
+          </win-selector-bar>
+          <win-selector-bar aria-label="Months" selected-index="11" style="max-width: 320px">
+            <win-selector-bar-item>January</win-selector-bar-item>
+            <win-selector-bar-item>February</win-selector-bar-item>
+            <win-selector-bar-item>March</win-selector-bar-item>
+            <win-selector-bar-item>April</win-selector-bar-item>
+            <win-selector-bar-item>May</win-selector-bar-item>
+            <win-selector-bar-item>June</win-selector-bar-item>
+            <win-selector-bar-item>July</win-selector-bar-item>
+            <win-selector-bar-item>August</win-selector-bar-item>
+            <win-selector-bar-item>September</win-selector-bar-item>
+            <win-selector-bar-item>October</win-selector-bar-item>
+            <win-selector-bar-item>November</win-selector-bar-item>
+            <win-selector-bar-item>December</win-selector-bar-item>
+          </win-selector-bar>
+
+          <h3>InfoBadge</h3>
+          <div class="row">
+            <win-info-badge></win-info-badge>
+            <win-info-badge value="5"></win-info-badge>
+            <win-info-badge value="120"></win-info-badge>
+            <win-info-badge icon="&#xE895;" aria-label="Syncing"></win-info-badge>
+            <win-info-badge severity="attention" severity-icon aria-label="Attention"></win-info-badge>
+            <win-info-badge severity="informational" severity-icon aria-label="Information"></win-info-badge>
+            <win-info-badge severity="success" severity-icon aria-label="Done"></win-info-badge>
+            <win-info-badge severity="caution" severity-icon aria-label="Warning"></win-info-badge>
+            <win-info-badge severity="critical" severity-icon aria-label="Failed"></win-info-badge>
+          </div>
+          <h3>ListView</h3>
+          <div class="row" style="align-items: start">
+            <win-list-view aria-label="Single" selected-index="1" style="width: 200px">
+              <win-list-view-item>One</win-list-view-item>
+              <win-list-view-item>Two</win-list-view-item>
+              <win-list-view-item disabled>Disabled</win-list-view-item>
+            </win-list-view>
+            <win-list-view aria-label="Multiple" selection-mode="multiple" style="width: 200px">
+              <win-list-view-item selected>One</win-list-view-item>
+              <win-list-view-item>Two</win-list-view-item>
+              <win-list-view-item selected disabled>Disabled</win-list-view-item>
+            </win-list-view>
+            <win-list-view aria-label="Groups" selection-mode="extended" style="width: 200px; height: 200px">
+              <win-list-view-group header="Fruit">
+                <win-list-view-item>Apple</win-list-view-item>
+                <win-list-view-item selected>Banana</win-list-view-item>
+                <win-list-view-item selected>Cherry</win-list-view-item>
+              </win-list-view-group>
+              <win-list-view-group header="Vegetables">
+                <win-list-view-item>Carrot</win-list-view-item>
+                <win-list-view-item>Leek</win-list-view-item>
+                <win-list-view-item>Onion</win-list-view-item>
+              </win-list-view-group>
+            </win-list-view>
+          </div>
+          <h3>Segmented</h3>
+          <win-segmented aria-label="View" selected-index="0">
+            <win-segmented-item icon="&#xE8FD;">Items</win-segmented-item>
+            <win-segmented-item icon="&#xF0E2;">Layouts</win-segmented-item>
+            <win-segmented-item icon="&#xE8BF;" disabled>Data</win-segmented-item>
+          </win-segmented>
+          <win-segmented aria-label="View" appearance="pivot" selected-index="0">
+            <win-segmented-item icon="&#xE8FD;">Items</win-segmented-item>
+            <win-segmented-item icon="&#xF0E2;">Layouts</win-segmented-item>
+            <win-segmented-item icon="&#xE8BF;" disabled>Data</win-segmented-item>
+          </win-segmented>
+          <win-segmented aria-label="View" appearance="button" selected-index="0">
+            <win-segmented-item icon="&#xE8FD;">Items</win-segmented-item>
+            <win-segmented-item icon="&#xF0E2;">Layouts</win-segmented-item>
+            <win-segmented-item icon="&#xE8BF;" disabled>Data</win-segmented-item>
+          </win-segmented>
+          <win-segmented aria-label="Text style" selection-mode="multiple">
+            <win-segmented-item icon="&#xE8DD;" aria-label="Bold" selected></win-segmented-item>
+            <win-segmented-item icon="&#xE8DB;" aria-label="Italic" selected></win-segmented-item>
+            <win-segmented-item icon="&#xE8DC;" aria-label="Underline"></win-segmented-item>
+          </win-segmented>
+          <win-segmented aria-label="Period" selected-index="1" style="width: 320px">
+            <win-segmented-item>Day</win-segmented-item>
+            <win-segmented-item>Week</win-segmented-item>
+            <win-segmented-item>Month</win-segmented-item>
+          </win-segmented>
+          <win-segmented aria-label="Disabled" selected-index="0" disabled>
+            <win-segmented-item>On</win-segmented-item>
+            <win-segmented-item>Off</win-segmented-item>
+          </win-segmented>
+
+          <h3>Form</h3>
+          <form>
+            <win-checkbox name="updates" value="yes" checked>Send me updates</win-checkbox>
+            <win-toggle-switch name="wifi" header="Wi-Fi"></win-toggle-switch>
+            <win-text-box name="user" header="User name" required></win-text-box>
+            <win-password-box name="password" header="Password" required minlength="4"></win-password-box>
+            <win-number-box name="seats" header="Seats" value="1" min="1" max="50" spin-buttons="inline"></win-number-box>
+            <win-radio-group header="Plan">
+              <win-radio-button name="plan" value="free" checked>Free</win-radio-button>
+              <win-radio-button name="plan" value="pro">Pro</win-radio-button>
+            </win-radio-group>
+            <win-combo-box name="size" header="Size" placeholder="Choose a size" required>
+              <win-combo-box-item value="s">Small</win-combo-box-item>
+              <win-combo-box-item value="m">Medium</win-combo-box-item>
+              <win-combo-box-item value="l">Large</win-combo-box-item>
+            </win-combo-box>
+            <win-slider name="volume" header="Volume" value="50"></win-slider>
+            <win-toggle-button name="bold" value="on">Bold</win-toggle-button>
+            <div class="row">
+              <win-button type="submit" appearance="accent" name="action" value="save">Submit</win-button>
+              <win-button type="reset">Reset</win-button>
+            </div>
+            <output>Submit to see the form data.</output>
+          </form>
+        </section>
+      </template>
+    </div>
+
+    <script type="module">
+      const themes = document.querySelector('.themes');
+      const template = document.getElementById('panel');
+      for (const theme of ['light', 'dark']) {
+        const panel = template.content.firstElementChild.cloneNode(true);
+        panel.dataset.winTheme = theme;
+        panel.querySelector('h2').textContent = theme === 'light' ? 'Light' : 'Dark';
+        // Each panel is a copy: keep the menu anchors' ids unique.
+        for (const el of panel.querySelectorAll('[id^="mf-"]')) el.id += `-${theme}`;
+        for (const el of panel.querySelectorAll('win-menu-flyout[anchor], win-flyout[anchor], win-teaching-tip[anchor]')) el.setAttribute('anchor', `${el.getAttribute('anchor')}-${theme}`);
+        themes.append(panel);
+      }
+
+      await Promise.all(
+        ['win-button', 'win-checkbox', 'win-toggle-switch', 'win-hyperlink-button', 'win-toggle-button'].map((t) =>
+          customElements.whenDefined(t),
+        ),
+      );
+
+      // Demo only: hold the pressed visual through the controls' custom state.
+      for (const el of document.querySelectorAll('[data-pressed]')) {
+        el.internals.states.add('pressed');
+      }
+
+      // The Gallery's dollar sample: two fraction digits, rounded to quarters.
+      await customElements.whenDefined('win-number-box');
+      const { defaultNumberFormatter } = await import('../src/index.ts');
+      const parse = defaultNumberFormatter().parse;
+      for (const box of document.querySelectorAll('win-number-box.dollars')) {
+        box.formatter = { format: (v) => (Math.round(v / 0.25) * 0.25).toFixed(2), parse };
+      }
+
+      // AutoSuggestBox leaves it to the page to find suggestions.
+      const names = [...new Set([...document.querySelectorAll('h3')].map((h) => h.textContent))].sort();
+      for (const box of document.querySelectorAll('win-auto-suggest-box.suggest')) {
+        const find = (text) => names.filter((n) => n.toLowerCase().includes(text.toLowerCase()));
+        box.itemsSource = find(box.value);
+        box.addEventListener('textchanged', (e) => {
+          if (e.detail.reason === 'user-input') box.itemsSource = find(e.detail.text);
+        });
+        box.addEventListener('querysubmitted', (e) => {
+          const { queryText, chosenSuggestion } = e.detail;
+          box.parentElement.nextElementSibling.textContent = chosenSuggestion ? `Chosen: ${chosenSuggestion}` : `Searched for: ${queryText}`;
+        });
+      }
+
+      // The ProgressRing page's pairing: the NumberBox drives the ring.
+      for (const box of document.querySelectorAll('win-number-box.ring-value')) {
+        const ring = box.parentElement.querySelector('.ring-demo');
+        box.addEventListener('change', () => {
+          if (!Number.isNaN(box.value)) ring.value = box.value;
+        });
+      }
+
+      // The tabs are the page's: it adds and removes them when the view asks.
+      for (const view of document.querySelectorAll('win-tab-view')) {
+        view.addEventListener('tabcloserequested', (e) => e.detail.item.remove());
+        let count = view.items.length;
+        view.addEventListener('addtabbuttonclick', () => {
+          const item = document.createElement('win-tab-view-item');
+          item.header = `Document ${count++}`;
+          item.icon = '\uE8A5';
+          item.innerHTML = `<div class="tab-page">${item.header}</div>`;
+          view.append(item);
+          view.selectedItem = item;
+        });
+      }
+
+      for (const bar of document.querySelectorAll('.views')) {
+        bar.addEventListener('selectionchanged', (e) => {
+          bar.nextElementSibling.textContent = `Showing: ${e.detail.item.textContent}`;
+        });
+      }
+
+      for (const button of document.querySelectorAll('.reopen-infobars')) {
+        button.addEventListener('click', () => {
+          for (const bar of button.closest('.stack').querySelectorAll('win-info-bar')) bar.open = true;
+        });
+      }
+
+      for (const button of document.querySelectorAll('.open-dialog')) {
+        const row = button.parentElement;
+        button.addEventListener('click', async () => {
+          const result = await row.querySelector('win-content-dialog').show();
+          row.querySelector('.dialog-result').textContent = `Result: ${result}`;
+        });
+      }
+
+      for (const menu of document.querySelectorAll('win-menu-flyout')) {
+        const out = menu.closest('section').querySelector('.menu-result');
+        menu.addEventListener('click', (e) => {
+          const item = e.target.closest('win-menu-flyout-item');
+          if (item) out.textContent = `Chosen: ${item.label}${item.type !== 'normal' ? ` (${item.checked ? 'on' : 'off'})` : ''}`;
+        });
+      }
+
+      // A split button's `click` is its primary action when the target is the button
+      // itself; a choice in its menu bubbles through it with the item as the target.
+      let primaryClicks = 0;
+      for (const split of document.querySelectorAll('win-split-button')) {
+        const out = document.querySelector('.split-result');
+        split.addEventListener('click', (e) => {
+          const item = e.target.closest?.('win-menu-flyout-item');
+          const swatch = split.querySelector('.swatch');
+          if (item && swatch) swatch.style.background = item.label.toLowerCase();
+          if (e.target === split) out.textContent = `Primary clicks: ${++primaryClicks}`;
+        });
+      }
+
+      // A flyout's own buttons close it; WinUI leaves that to the app (Flyout.Hide).
+      for (const flyout of document.querySelectorAll('win-flyout')) {
+        const confirm = flyout.querySelector('.flyout-confirm');
+        confirm?.addEventListener('click', () => {
+          if (flyout.classList.contains('cart-flyout')) {
+            flyout.closest('.flyout-row').querySelector('.flyout-result').textContent = 'Cart: empty';
+          }
+          flyout.hide();
+        });
+      }
+
+      // A teaching tip opens from script: here, from the button before it.
+      for (const button of document.querySelectorAll('.open-tip')) {
+        button.addEventListener('click', () => {
+          button.nextElementSibling.open = true;
+        });
+      }
+
+      // The page's part of a navigation view: show the page, and keep the way back.
+      for (const nav of document.querySelectorAll('win-navigation-view')) {
+        const history = [];
+        let goingBack = false;
+        nav.addEventListener('selectionchanged', (e) => {
+          const { item, previous } = e.detail;
+          if (!goingBack && previous) history.push(previous);
+          goingBack = false;
+          nav.header = item?.label ?? '';
+          nav.backEnabled = history.length > 0;
+        });
+        nav.addEventListener('backrequested', () => {
+          goingBack = true;
+          nav.selectedItem = history.pop();
+        });
+        const mode = nav.closest('section').querySelector('.nav-mode');
+        mode.addEventListener('change', () => (nav.paneDisplayMode = mode.value));
+      }
+
+      for (const form of document.querySelectorAll('form')) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = [...new FormData(form)].map(([k, v]) => `${k}=${v}`).join('\n');
+          form.querySelector('output').textContent = data || '(no values)';
+        });
+        form.addEventListener('reset', () => {
+          form.querySelector('output').textContent = 'Form reset.';
+        });
+      }
+    </script>
+  </body>
+</html>

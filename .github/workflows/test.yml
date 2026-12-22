@@ -1,0 +1,73 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # release.yml runs the tests first
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Build, types and packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: custom-elements.json is current
+        run: git diff --exit-code packages/components/custom-elements.json
+      - run: npm run check:controls
+      - run: npm run check:bundle
+      - run: npm run check:packages
+      - run: npm test -w @winonweb/tokens
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Icons without Segoe's fonts
+        run: npx vitest run test/icons.test.ts
+        working-directory: packages/components
+        env:
+          WIN_BROWSERS: chromium
+      - name: Accessibility, with axe
+        run: npm run check:a11y
+      - run: npm run typecheck -w @winonweb/components
+      - run: npm run typecheck -w @winonweb/react
+      - run: npm run typecheck -w @winonweb/vue
+      - run: npm run typecheck -w @winonweb/gallery
+
+  browsers:
+    name: ${{ matrix.browser }}
+    # Windows has the Segoe fonts. Sizes in the tests are WinUI's, with its text in them.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      WIN_BROWSERS: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install ${{ matrix.browser }}
+      - run: npm run build
+      - run: npm test -w @winonweb/components
+      - if: ${{ !cancelled() }}
+        run: npm test -w @winonweb/react
+      - if: ${{ !cancelled() }}
+        run: npm test -w @winonweb/vue

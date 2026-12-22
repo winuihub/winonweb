@@ -1,0 +1,213 @@
+import api from 'virtual:api';
+import { html, nothing, type TemplateResult } from 'lit';
+import { repeat } from 'lit/directives/repeat.js';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import type { ApiEntry } from './api-types.js';
+import { highlight } from './code.js';
+import { categories, controls } from './controls/index.js';
+import './example.js';
+import { currentTheme } from './settings.js';
+import { glyph, type Category, type Control } from './types.js';
+
+const card = (c: Control): TemplateResult => html`
+  <a class="card win-focus-ring" href="#/${c.id}">
+    <span class="card-icon glyph" aria-hidden="true">${glyph(c.glyph)}</span>
+    <span class="card-text">
+      <span class="card-name">${c.name}${c.isNew ? html`<span class="badge">New</span>` : nothing}</span>
+      <span class="card-summary">${c.summary}</span>
+    </span>
+  </a>
+`;
+
+const cards = (list: Control[]): TemplateResult => html`<div class="cards">${repeat(list, (c) => c.id, card)}</div>`;
+
+// --- Home ----------------------------------------------------------------------------------
+
+const START: Array<[name: string, js: string, html: string]> = [
+  ['HTML, Angular and others', `import '@winonweb/tokens/index.css';\nimport '@winonweb/components';`, '<win-button appearance="accent">Save</win-button>'],
+  ['React', `import '@winonweb/tokens/index.css';\nimport { Button } from '@winonweb/react';`, '<Button appearance="accent">Save</Button>'],
+  ['Vue', `import '@winonweb/tokens/index.css';\nimport { Button } from '@winonweb/vue';`, '<Button appearance="accent">Save</Button>'],
+];
+
+export const homePage = (): TemplateResult => html`
+  <header class="page-head home-head">
+    <h1>WinOnWeb</h1>
+    <p>
+      ${controls.length} controls that look and behave as WinUI 3 does, down to the pixel. They are standard web components: use
+      them in React, Vue, Angular or plain HTML. This is not a Microsoft product.
+    </p>
+  </header>
+  <section class="start">
+    <h2>Get started</h2>
+    <p>Import the tokens once, then the controls.</p>
+    ${START.map(
+      ([name, js, markup]) => html`<h3>${name}</h3>
+        <pre class="source-code" tabindex="0" role="group" aria-label="Getting started: ${name}"><code>${unsafeHTML(
+          `${highlight(js, 'JavaScript')}\n\n${highlight(markup, 'HTML')}`,
+        )}</code></pre>`,
+    )}
+  </section>
+  <section>
+    <h2>New</h2>
+    ${cards(controls.filter((c) => c.isNew))}
+  </section>
+  ${categories.map((c) => html`<section><h2>${c.name}</h2>${cards(c.controls)}</section>`)}
+`;
+
+// --- Lists ---------------------------------------------------------------------------------
+
+export const categoryPage = (category: Category): TemplateResult => html`
+  <header class="page-head"><h1>${category.name}</h1></header>
+  ${cards(category.controls)}
+`;
+
+const words = (text: string): string[] => text.toLowerCase().split(/\s+/).filter(Boolean);
+
+/** The controls that have all the words, those with a name that starts with them first. */
+export function search(query: string): Control[] {
+  const wanted = words(query);
+  const typed = wanted.join('');
+  const rank = (c: Control): number => {
+    const name = c.name.toLowerCase();
+    return name.startsWith(typed) ? 0 : name.includes(typed) ? 1 : 2;
+  };
+  return controls
+    .filter((c) => {
+      const text = [c.name, c.summary, c.keywords, ...c.tags].join(' ').toLowerCase();
+      return wanted.every((w) => text.includes(w)) || c.name.toLowerCase().includes(typed);
+    })
+    .sort((a, b) => rank(a) - rank(b));
+}
+
+export function searchPage(query: string): TemplateResult {
+  const found = search(query);
+  return html`
+    <header class="page-head">
+      <h1>Results for "${query.trim()}"</h1>
+      <p role="status">${found.length === 1 ? '1 control' : `${found.length || 'No'} controls`}</p>
+    </header>
+    ${cards(found)}
+  `;
+}
+
+export const notFoundPage = (): TemplateResult => html`
+  <header class="page-head">
+    <h1>There is no such page</h1>
+    <p>It may have been renamed. Search for it, or start from <a href="#/">all controls</a>.</p>
+  </header>
+`;
+
+// --- A control -----------------------------------------------------------------------------
+
+export type Tab = 'examples' | 'api';
+
+/** The theme of the examples, when it is not the page's. */
+let exampleTheme: '' | 'light' | 'dark' = '';
+
+export function controlPage(control: Control, tab: Tab, refresh: () => void): TemplateResult {
+  const dark = (exampleTheme || currentTheme()) === 'dark';
+  const category = categories.find((c) => c.controls.includes(control))!;
+  return html`
+    <header class="page-head">
+      <win-breadcrumb-bar class="page-path" aria-label="Path">
+        <win-breadcrumb-bar-item href="#/">Home</win-breadcrumb-bar-item>
+        <win-breadcrumb-bar-item href="#/category/${category.id}">${category.name}</win-breadcrumb-bar-item>
+        <win-breadcrumb-bar-item>${control.name}</win-breadcrumb-bar-item>
+      </win-breadcrumb-bar>
+      <h1>${control.name}</h1>
+      <p>${prose(control.about)}</p>
+    </header>
+    <div class="page-bar">
+      <win-selector-bar
+        aria-label=${control.name}
+        .selectedIndex=${tab === 'api' ? 1 : 0}
+        @selectionchanged=${(e: CustomEvent) => {
+          const value = e.detail.item?.value;
+          if (value) location.hash = value === 'api' ? `#/${control.id}/api` : `#/${control.id}`;
+        }}
+      >
+        <win-selector-bar-item value="examples">Examples</win-selector-bar-item>
+        <win-selector-bar-item value="api">API</win-selector-bar-item>
+      </win-selector-bar>
+      ${tab === 'examples'
+        ? html`<win-button
+            appearance="subtle"
+            @click=${() => {
+              const next = dark ? 'light' : 'dark';
+              exampleTheme = next === currentTheme() ? '' : next;
+              refresh();
+            }}
+            ><span slot="icon" class="glyph">${glyph(dark ? 0xe706 : 0xe708)}</span>${dark ? 'Show in light' : 'Show in dark'}</win-button
+          >`
+        : nothing}
+    </div>
+    ${tab === 'examples'
+      ? repeat(
+          control.examples,
+          (e) => `${control.id}/${e.title}`,
+          (e) => html`<gallery-example .example=${e} theme=${exampleTheme}></gallery-example>`,
+        )
+      : control.tags.map(apiSection)}
+  `;
+}
+
+/** Text with `code` in backticks, as the manifest has it. */
+const prose = (text: string): Array<string | TemplateResult> =>
+  text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? html`<code>${part}</code>` : part));
+
+/** An element's description: paragraphs, and code between ``` fences. */
+const description = (text: string): TemplateResult[] =>
+  text.split(/```(\w+)\n([\s\S]*?)\n```/).flatMap((part, i, all) => {
+    if (i % 3 === 1) return [];
+    if (i % 3 === 2) {
+      const code = highlight(part, all[i - 1] === 'html' ? 'HTML' : 'JavaScript');
+      return [html`<pre class="source-code" tabindex="0" role="group" aria-label="Example"><code>${unsafeHTML(code)}</code></pre>`];
+    }
+    return part
+      .split(/\n{2,}/)
+      .filter((t) => t.trim())
+      .map((t) => html`<p>${prose(t.trim())}</p>`);
+  });
+
+function apiSection(tag: string): TemplateResult | typeof nothing {
+  const element = api[tag];
+  if (!element) return nothing;
+  return html`
+    <section class="api">
+      <h2><code>&lt;${tag}&gt;</code></h2>
+      <p>In React and Vue: <code>&lt;${element.component}&gt;</code></p>
+      ${description(element.summary)}
+      ${apiTable('Properties', element.properties)} ${apiTable('Methods', element.methods)}
+      ${apiTable('Events', element.events)}
+      ${apiTable('Slots', element.slots.map((s) => ({ ...s, name: s.name || '(default)' })))}
+      ${apiTable('CSS parts', element.parts)} ${apiTable('CSS states', element.states)}
+    </section>
+  `;
+}
+
+function apiTable(title: string, entries: ApiEntry[]): TemplateResult | typeof nothing {
+  if (!entries.length) return nothing;
+  return html`
+    <h3>${title}</h3>
+    <table class="api-table">
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Description</th></tr>
+      </thead>
+      <tbody>
+        ${entries.map(
+          (e) => html`<tr>
+            <td>
+              <code class="api-name">${e.name}</code>
+              ${e.attribute && e.attribute !== e.name ? html`<span class="api-note">attribute <code>${e.attribute}</code></span>` : nothing}
+              ${e.readonly ? html`<span class="api-note">read-only</span>` : nothing}
+            </td>
+            <td>
+              ${e.text ? html`<p>${prose(e.text)}</p>` : nothing}
+              ${e.type ? html`<p class="api-type"><code>${e.type}</code>${e.default ? html`<span>default <code>${e.default}</code></span>` : nothing}</p>` : nothing}
+            </td>
+          </tr>`,
+        )}
+      </tbody>
+    </table>
+  `;
+}

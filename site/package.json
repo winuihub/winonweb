@@ -1,0 +1,9 @@
+{
+  "name": "@winonweb/site",
+  "private": true,
+  "description": "Showcase and docs for WinOnWeb, styled with its own tokens.",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../scripts/serve.mjs"
+  }
+}

@@ -1,0 +1,140 @@
+/*
+ * Base styles: opt-in page defaults, the WinUI type ramp as classes, and surface
+ * (material) classes. Everything is in the `win.base` cascade layer, so any unlayered
+ * app CSS wins without specificity fights. Requires tokens.css.
+ */
+@layer win.base {
+  :where(html) {
+    font: var(--win-type-body);
+    color: var(--win-text-fill-color-primary);
+    background-color: var(--win-mica-background-fill-color);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-color: var(--win-control-strong-fill-color-default) transparent;
+  }
+
+  :where(body) {
+    margin: 0;
+  }
+
+  :where(code, kbd, pre, samp) {
+    font-family: var(--win-font-family-mono);
+  }
+
+  ::selection {
+    background-color: var(--win-accent-fill-color-selected-text-background);
+    color: var(--win-text-on-accent-fill-color-selected-text);
+  }
+
+  /* Inline hyperlink (WinUI Hyperlink): accent text, underlined. */
+  :where(a:any-link) {
+    color: var(--win-accent-text-fill-color-primary);
+    text-underline-offset: 0.15em;
+  }
+  :where(a:any-link:hover) {
+    color: var(--win-accent-text-fill-color-secondary);
+  }
+  :where(a:any-link:active) {
+    color: var(--win-accent-text-fill-color-tertiary);
+  }
+
+  /*
+   * Focus: a 2px ring 1px outside the element (WinUI's outer focus stroke). Outline
+   * never collides with an element's own box-shadow and survives forced colors. For
+   * the exact two-tone WinUI visual, use .win-focus-ring: it adds the 1px inner stroke
+   * as a shadow inside the outline, blending with what lies under it as WinUI's does.
+   */
+  :where(:focus-visible) {
+    outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer);
+    outline-offset: var(--win-focus-stroke-width-inner);
+  }
+  .win-focus-ring:focus-visible {
+    outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer);
+    outline-offset: var(--win-focus-stroke-width-inner);
+    box-shadow: var(--win-focus-ring);
+  }
+
+  /*
+   * Before the controls' script has run, as on a page from a server: what is closed at first
+   * would show as loose text.
+   */
+  :is(win-tooltip, win-menu-flyout, win-flyout, win-teaching-tip, win-content-dialog,
+    win-combo-box-item, win-auto-suggest-box-item):not(:defined) {
+    display: none;
+  }
+
+  /* --- Type ramp (CaptionTextBlockStyle ... DisplayTextBlockStyle) --- */
+  .win-caption { font: var(--win-type-caption); }
+  .win-body { font: var(--win-type-body); }
+  .win-body-strong { font: var(--win-type-body-strong); }
+  .win-body-large { font: var(--win-type-body-large); }
+  .win-body-large-strong { font: var(--win-type-body-large-strong); }
+  .win-subtitle { font: var(--win-type-subtitle); }
+  .win-title { font: var(--win-type-title); }
+  .win-title-large { font: var(--win-type-title-large); }
+  .win-display { font: var(--win-type-display); }
+
+  :where(.win-caption, .win-body, .win-body-strong, .win-body-large, .win-body-large-strong,
+    .win-subtitle, .win-title, .win-title-large, .win-display) {
+    margin: 0;
+  }
+
+  /* --- Text colors --- */
+  .win-text-primary { color: var(--win-text-fill-color-primary); }
+  .win-text-secondary { color: var(--win-text-fill-color-secondary); }
+  .win-text-tertiary { color: var(--win-text-fill-color-tertiary); }
+  .win-text-disabled { color: var(--win-text-fill-color-disabled); }
+  .win-text-accent { color: var(--win-accent-text-fill-color-primary); }
+
+  /* --- Surfaces --- */
+
+  /* Window background. WinUI's Mica falls back to this solid color; so does the web. */
+  .win-mica {
+    background-color: var(--win-mica-background-fill-color);
+  }
+
+  /* Content layer over Mica (NavigationView content area). */
+  .win-layer {
+    background-color: var(--win-layer-fill-color-default);
+    background-clip: padding-box;
+    border: var(--win-stroke-width-default) solid var(--win-card-stroke-color-default);
+  }
+
+  .win-card {
+    background-color: var(--win-card-background-fill-color-default);
+    background-clip: padding-box;
+    border: var(--win-stroke-width-default) solid var(--win-card-stroke-color-default);
+    border-radius: var(--win-corner-radius-overlay);
+  }
+
+  /* Acrylic: blurred see-through surface; opaque fallback without backdrop-filter or
+     when the user asks for less transparency (Windows "Transparency effects" off). */
+  .win-acrylic {
+    background-color: var(--win-acrylic-background-fill-color-default-fallback);
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .win-acrylic {
+      background-color: var(--win-acrylic-background-fill-color-default);
+      -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
+      backdrop-filter: var(--win-acrylic-backdrop-filter);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .win-acrylic {
+      background-color: var(--win-acrylic-background-fill-color-default-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* Dim layer behind dialogs. */
+  .win-smoke {
+    background-color: var(--win-smoke-fill-color-default);
+  }
+
+  .win-divider {
+    border: 0;
+    border-block-start: var(--win-stroke-width-default) solid var(--win-divider-stroke-color-default);
+    margin: 0;
+  }
+}

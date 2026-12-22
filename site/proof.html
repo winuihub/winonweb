@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery Comparison</title>
+  <meta name="description" content="Fixed-layout fixture for pixel comparison against the WinUI Gallery.">
+  <link rel="stylesheet" href="../packages/tokens/dist/css/index.css">
+  <link rel="stylesheet" href="./site.css">
+  <style>
+    /* Fixed geometry so captures line up run to run. */
+    html, body { height: auto; overflow: visible; background: var(--win-solid-background-fill-color-base); }
+    body { display: block; padding: 16px; }
+    .proof-grid { grid-template-columns: 1fr 1fr; width: 1000px; }
+  </style>
+</head>
+<body>
+  <div class="proof-grid">
+    <div class="proof-pane" data-win-theme="light"></div>
+    <div class="proof-pane" data-win-theme="dark"></div>
+  </div>
+  <template id="proof-template">
+    <div class="proof-row">
+      <button class="proof-button" type="button">Standard XAML button</button>
+      <button class="proof-button" type="button" disabled>Disabled</button>
+    </div>
+    <div class="proof-row">
+      <button class="proof-button accent" type="button">Accent style button</button>
+      <button class="proof-button subtle" type="button">Subtle style button</button>
+    </div>
+    <div class="proof-row">
+      <input class="proof-textbox" type="text" placeholder="Enter your name" aria-label="Name">
+    </div>
+  </template>
+  <script>
+    for (const pane of document.querySelectorAll('.proof-pane')) {
+      pane.append(document.getElementById('proof-template').content.cloneNode(true));
+    }
+    // proof.html?focus: type into and focus the light text box, to match a focused Gallery capture.
+    if (new URLSearchParams(location.search).has('focus')) {
+      const box = document.querySelector('.proof-textbox');
+      box.value = 'Enter your name';
+      box.focus();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: Release
+
+# Publishes to npm, then to the CDN, when a GitHub release is published. Off until the repository
+# has the variable RELEASES set to "on". docs/releasing.md has the steps.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: vars.RELEASES == 'on'
+    uses: ./.github/workflows/test.yml
+
+  npm:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Waits for the approval that this environment asks for.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm's trusted publishing: no token is stored
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false # a release is built from nothing but its own files
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:packages
+      - run: node scripts/publish.mjs --yes
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+
+  cdn:
+    needs: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cdn
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run cdn:build
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+      - run: npm run cdn:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

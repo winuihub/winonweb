@@ -1,0 +1,333 @@
+/* The gallery's own layout. Colors, type and shapes are the design system's tokens. */
+
+html,
+body {
+  height: 100%;
+}
+.shell {
+  height: 100dvh;
+}
+.glyph {
+  font-family: var(--win-font-family-icons);
+}
+code {
+  font-size: 0.93em;
+}
+
+/* --- Page ------------------------------------------------------------------------------ */
+
+.page {
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 32px 36px 56px;
+  container-type: inline-size;
+}
+.page-head {
+  margin-bottom: 20px;
+}
+.page-path {
+  margin-bottom: 8px;
+}
+.page h1 {
+  margin: 0;
+  font: var(--win-type-title);
+}
+.page h2 {
+  margin: 32px 0 12px;
+  font: var(--win-type-subtitle);
+}
+.page-head p {
+  max-width: 76ch;
+  margin: 8px 0 0;
+  color: var(--win-text-fill-color-secondary);
+}
+.home-head h1 {
+  font: var(--win-type-title-large);
+}
+.home-head p {
+  font: var(--win-type-body-large);
+}
+.page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* The items' own padding is 12: their text lines up with the page's. */
+  margin-inline-start: -12px;
+  margin-bottom: 8px;
+}
+
+/* --- Cards ----------------------------------------------------------------------------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.card {
+  box-sizing: border-box;
+  display: flex;
+  gap: 16px;
+  min-height: 92px;
+  padding: 16px;
+  border: 1px solid var(--win-card-stroke-color-default);
+  border-radius: var(--win-corner-radius-control);
+  background: var(--win-card-background-fill-color-default) padding-box;
+  color: var(--win-text-fill-color-primary);
+  text-decoration: none;
+}
+.card:hover {
+  background-color: var(--win-control-fill-color-secondary);
+  color: var(--win-text-fill-color-primary);
+}
+.card:active {
+  background-color: var(--win-control-fill-color-tertiary);
+  color: var(--win-text-fill-color-secondary);
+}
+.card-icon {
+  flex: none;
+  width: 24px;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--win-accent-text-fill-color-primary);
+}
+.card-text {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+.card-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--win-type-body-strong);
+}
+.card-summary {
+  color: var(--win-text-fill-color-secondary);
+  font: var(--win-type-caption);
+}
+.badge {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--win-accent-fill-color-default);
+  color: var(--win-text-on-accent-fill-color-primary);
+  font: var(--win-type-caption);
+}
+
+/* --- Example ------------------------------------------------------------------------------ */
+
+gallery-example {
+  display: block;
+  margin-bottom: 28px;
+}
+.page .example-title {
+  margin: 20px 0 12px;
+  font: var(--win-type-body-strong);
+}
+.example-frame {
+  display: flex;
+  border: 1px solid var(--win-card-stroke-color-default);
+  border-bottom: 0;
+  border-radius: var(--win-corner-radius-overlay) var(--win-corner-radius-overlay) 0 0;
+  background: var(--win-solid-background-fill-color-base) padding-box;
+  color: var(--win-text-fill-color-primary);
+}
+.example-stage {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+}
+.sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+/* Controls that take the room they get. */
+.sample > :is(win-tab-view, win-navigation-view, win-info-bar, win-settings-card, win-settings-expander, win-command-bar, form) {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.sample > output {
+  color: var(--win-text-fill-color-secondary);
+}
+.example-options {
+  box-sizing: border-box;
+  flex: none;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 232px;
+  padding: 16px;
+  border-inline-start: 1px solid var(--win-divider-stroke-color-default);
+}
+.example-options > :is(win-combo-box, win-number-box, win-text-box) {
+  width: 100%;
+  min-width: 0;
+}
+@container (max-width: 640px) {
+  .example-frame {
+    flex-direction: column;
+  }
+  .example-options {
+    width: auto;
+    border-inline-start: 0;
+    border-top: 1px solid var(--win-divider-stroke-color-default);
+  }
+}
+
+/* --- Code --------------------------------------------------------------------------------- */
+
+.example-source {
+  width: 100%;
+  --win-expander-content-padding: 0;
+}
+.example-source::part(header) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.source-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-inline: 4px 8px;
+}
+.source-language {
+  padding-inline-start: 12px;
+  font: var(--win-type-body-strong);
+}
+.source-code {
+  margin: 0;
+  padding: 4px 16px 16px;
+  overflow: auto;
+  font: 13px/20px var(--win-font-family-mono);
+  tab-size: 2;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.start .source-code,
+.api .source-code {
+  padding: 16px;
+  border: 1px solid var(--win-card-stroke-color-default);
+  border-radius: var(--win-corner-radius-control);
+  background: var(--win-card-background-fill-color-default) padding-box;
+}
+.tok-tag {
+  color: var(--win-accent-text-fill-color-primary);
+}
+.tok-string {
+  color: var(--win-system-fill-color-success);
+}
+.tok-comment {
+  color: var(--win-text-fill-color-secondary);
+}
+
+/* --- API ------------------------------------------------------------------------------------ */
+
+.api h2 {
+  margin-bottom: 4px;
+}
+.api > p,
+.api > pre {
+  margin: 0 0 12px;
+}
+.api > p {
+  color: var(--win-text-fill-color-secondary);
+}
+.api h3 {
+  margin: 24px 0 8px;
+  font: var(--win-type-body-strong);
+}
+.api-table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid var(--win-card-stroke-color-default);
+  border-radius: var(--win-corner-radius-control);
+  border-spacing: 0;
+  background: var(--win-card-background-fill-color-default) padding-box;
+}
+.api-table th {
+  padding: 8px 16px;
+  color: var(--win-text-fill-color-secondary);
+  font: var(--win-type-caption);
+  text-align: start;
+}
+.api-table th:first-child {
+  width: 34%;
+}
+.api-table td {
+  padding: 10px 16px;
+  border-top: 1px solid var(--win-divider-stroke-color-default);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.api-table p {
+  margin: 0 0 4px;
+}
+.api-table p:last-child {
+  margin: 0;
+}
+.api-name {
+  font-weight: var(--win-font-weight-semibold);
+}
+.api-note {
+  display: block;
+  color: var(--win-text-fill-color-secondary);
+  font: var(--win-type-caption);
+}
+.api-type {
+  color: var(--win-text-fill-color-secondary);
+}
+.api-type span {
+  margin-inline-start: 12px;
+}
+
+/* --- Settings --------------------------------------------------------------------------------- */
+
+.settings {
+  display: grid;
+  gap: 4px;
+}
+.page .settings h2 {
+  margin: 20px 0 4px;
+  font: var(--win-type-body-strong);
+}
+.page .settings h2:first-child {
+  margin-top: 0;
+}
+.accents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.accent {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--win-control-stroke-color-default);
+  border-radius: 50%;
+}
+.accent[aria-pressed='true'] {
+  outline: 2px solid var(--win-text-fill-color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 16px 40px;
+  }
+}
+.page.under-button {
+  padding-top: 52px;
+}
+@media (forced-colors: active) {
+  .badge {
+    border: 1px solid;
+  }
+  .accent {
+    forced-color-adjust: none;
+  }
+}

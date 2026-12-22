@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.wrangler/
+cdn/local-build
+.DS_Store
+Thumbs.db
+*.log

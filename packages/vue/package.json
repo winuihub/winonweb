@@ -1,0 +1,65 @@
+{
+  "name": "@winonweb/vue",
+  "version": "0.1.0-beta.1",
+  "description": "WinOnWeb's controls as Vue components, with WinUI 3's names, v-model and slots: Button, ListView, NavigationView and the others.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winuihub/winonweb.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/winuihub/winonweb/issues",
+  "keywords": [
+    "winui",
+    "fluent",
+    "fluent-design",
+    "windows-11",
+    "design-system",
+    "vue",
+    "components"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*.js": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@winonweb/components": "0.1.0-beta.1"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tokens-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve.mjs"],
+      "port": 4173
+    },
+    {
+      "name": "components-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "@winonweb/components"],
+      "port": 5174
+    },
+    {
+      "name": "gallery",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "@winonweb/gallery"],
+      "port": 5175
+    },
+    {
+      "name": "cdn",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "cdn:dev"],
+      "port": 8787
+    }
+  ]
+}

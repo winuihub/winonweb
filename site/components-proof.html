@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components Gallery Comparison</title>
+  <meta name="description" content="Fixed-layout fixture of the built web components, for pixel comparison against the WinUI Gallery.">
+  <!-- The built components import bare 'lit'; map it to node_modules so no bundler is needed. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "lit": "/node_modules/lit/index.js",
+        "lit/": "/node_modules/lit/",
+        "lit-html": "/node_modules/lit-html/lit-html.js",
+        "lit-html/": "/node_modules/lit-html/",
+        "lit-element/": "/node_modules/lit-element/",
+        "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+        "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../packages/tokens/dist/css/index.css">
+  <script type="module" src="../packages/components/dist/index.js"></script>
+  <style>
+    /* Same geometry as proof.html, so captures line up with it and with the Gallery crops. */
+    *, ::before, ::after { box-sizing: border-box; }
+    html { background: var(--win-solid-background-fill-color-base); }
+    body { margin: 0; padding: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 1000px; }
+    .pane {
+      display: grid;
+      gap: 16px;
+      padding: 24px;
+      border-radius: var(--win-corner-radius-overlay);
+      border: 1px solid var(--win-card-stroke-color-default);
+      background: var(--win-solid-background-fill-color-base);
+      color: var(--win-text-fill-color-primary);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    /*
+     * Gallery replicas: each .cell is one WinUI Gallery crop (ref/winui3/controls/<Control>/
+     * screenshots), same size in DIP, with the control at the offset it has in that crop, so
+     * a 2x capture of a cell diffs pixel for pixel against the Gallery's 2x capture. Cells sit
+     * at fixed page coordinates: x 16 (light) or 520 (dark), y 600 + the cell's top.
+     *
+     * Capture with a real device scale factor (msedge --force-device-scale-factor=2), not
+     * an emulated one: emulation lays out in CSS pixels and rounds the Gallery's half-DIP
+     * offsets (a control at 12.5) to whole pixels.
+     */
+    .cells { position: absolute; top: 600px; width: 400px; height: 2117px; }
+    win-progress-ring.frozen::part(arc) { animation-delay: var(--t); animation-play-state: paused; }
+    .cells.light { left: 16px; }
+    .cells.dark { left: 520px; }
+    /* Cells wider than a column (InfoBar): stacked, light above dark, both at x 16. */
+    .cells.wide { left: 16px; width: 800px; height: 690px; }
+    .cells.wide.light { top: 2740px; }
+    .cells.wide.dark { top: 3440px; }
+    .cell { position: absolute; left: 0; overflow: hidden; background: var(--win-solid-background-fill-color-base); color: var(--win-text-fill-color-primary); }
+    .cell > * { position: absolute; }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="pane" data-win-theme="light"></div>
+    <div class="pane" data-win-theme="dark"></div>
+  </div>
+  <template id="t">
+    <div class="row">
+      <win-button>Standard XAML button</win-button>
+      <win-button disabled>Disabled</win-button>
+    </div>
+    <div class="row">
+      <win-button appearance="accent">Accent style button</win-button>
+      <win-button appearance="subtle">Subtle style button</win-button>
+    </div>
+    <div class="row">
+      <win-checkbox>Two-state CheckBox</win-checkbox>
+      <win-checkbox checked>Checked</win-checkbox>
+      <win-toggle-switch checked></win-toggle-switch>
+    </div>
+  </template>
+  <div class="cells light" data-win-theme="light"></div>
+  <div class="cells dark" data-win-theme="dark"></div>
+  <div class="cells wide light" data-win-theme="light"></div>
+  <div class="cells wide dark" data-win-theme="dark"></div>
+  <template id="cells">
+    <div class="cell" data-cell="hyperlinkbutton" style="top: 0; width: 300px; height: 64px">
+      <win-hyperlink-button href="#" style="left: 12.5px; top: 16.5px">Microsoft home page</win-hyperlink-button>
+    </div>
+    <div class="cell" data-cell="hyperlinkbutton-disabled" style="top: 80px; width: 300px; height: 64px">
+      <win-hyperlink-button href="#" disabled style="left: 12.5px; top: 16.5px">Microsoft home page</win-hyperlink-button>
+    </div>
+    <div class="cell" data-cell="togglebutton-unchecked" style="top: 160px; width: 300px; height: 70px">
+      <win-toggle-button style="left: 12.5px; top: 16.5px">ToggleButton</win-toggle-button>
+    </div>
+    <div class="cell" data-cell="togglebutton-checked" style="top: 246px; width: 300px; height: 70px">
+      <win-toggle-button checked style="left: 12.5px; top: 16.5px">ToggleButton</win-toggle-button>
+    </div>
+    <div class="cell" data-cell="togglebutton-checked-disabled" style="top: 332px; width: 300px; height: 70px">
+      <win-toggle-button checked disabled style="left: 12.5px; top: 16.5px">ToggleButton</win-toggle-button>
+    </div>
+    <div class="cell" data-cell="radiobutton-checked-unchecked" style="top: 418px; width: 400px; height: 110px">
+      <win-radio-group max-columns="3" aria-label="Background" style="left: 12.5px; top: 8px">
+        <win-radio-button checked>Green</win-radio-button>
+        <win-radio-button>Yellow</win-radio-button>
+        <win-radio-button>White</win-radio-button>
+      </win-radio-group>
+      <win-radio-group max-columns="3" header="Border" style="left: 12.5px; top: 40px">
+        <win-radio-button>Green</win-radio-button>
+        <win-radio-button checked>Yellow</win-radio-button>
+        <win-radio-button>White</win-radio-button>
+      </win-radio-group>
+    </div>
+    <div class="cell" data-cell="textbox-header-placeholder" style="top: 544px; width: 200px; height: 74px">
+      <win-text-box header="Enter your name:" placeholder="Name" style="left: 12.5px; top: 7.5px; width: 105px"></win-text-box>
+    </div>
+    <div class="cell" data-cell="textbox-with-text" style="top: 634px; width: 200px; height: 48px">
+      <!-- WinUI sizes this box to its text: 84 DIP of text in a 102 DIP box. Chromium measures
+           the same run at 84.45, so 103 keeps it from ellipsizing. -->
+      <win-text-box value="Ada Lovelace" aria-label="Name" style="left: 12.5px; top: 8.5px; width: 103px"></win-text-box>
+    </div>
+    <div class="cell" data-cell="combobox-closed-placeholder" style="top: 698px; width: 300px; height: 80px">
+      <win-combo-box header="Colors" placeholder="Pick a color" style="left: 12.5px; top: 8.5px; width: 200px">
+        <win-combo-box-item>Blue</win-combo-box-item>
+        <win-combo-box-item>Green</win-combo-box-item>
+      </win-combo-box>
+    </div>
+    <div class="cell" data-cell="slider-value-800-of-500-1000" style="top: 794px; width: 230px; height: 75px">
+      <win-slider header="Control header" min="500" max="1000" value="800" style="left: 12.5px; top: 12px; width: 200px"></win-slider>
+    </div>
+    <div class="cell" data-cell="slider-ticks-min" style="top: 885px; width: 320px; height: 60px">
+      <win-slider tick-frequency="20" tick-placement="outside" value="0" aria-label="Ticks" style="left: 12.5px; top: 8.5px; width: 290px"></win-slider>
+    </div>
+    <div class="cell" data-cell="progressbar-determinate-61" style="top: 961px; width: 160px; height: 44px">
+      <win-progress-bar value="61" style="left: 12.5px; top: 19.5px; width: 130px"></win-progress-bar>
+    </div>
+    <div class="cell" data-cell="progressbar-paused" style="top: 1021px; width: 150px; height: 24px">
+      <win-progress-bar indeterminate paused style="left: 10.5px; top: 11px; width: 130px"></win-progress-bar>
+    </div>
+    <div class="cell" data-cell="progressbar-error" style="top: 1061px; width: 150px; height: 24px">
+      <win-progress-bar indeterminate error style="left: 10.5px; top: 11px; width: 130px"></win-progress-bar>
+    </div>
+    <!-- NumberBox: the Gallery boxes sit at (12.5, 39), header 27 above; widths from the
+         box borders in the crops (UIA: 132, 102, 124, 137). -->
+    <div class="cell" data-cell="numberbox-spin-inline" style="top: 1101px; width: 300px; height: 80px">
+      <win-number-box header="Enter an integer:" value="10" spin-buttons="inline" style="left: 12.5px; top: 12px; width: 132px"></win-number-box>
+    </div>
+    <div class="cell" data-cell="numberbox-spin-compact" style="top: 1197px; width: 300px; height: 80px">
+      <win-number-box header="Enter an integer:" value="10" spin-buttons="compact" style="left: 12.5px; top: 12px; width: 102px"></win-number-box>
+    </div>
+    <div class="cell" data-cell="numberbox-placeholder" style="top: 1293px; width: 300px; height: 80px">
+      <win-number-box header="Enter an expression:" placeholder="1 + 2^2" accepts-expression style="left: 12.5px; top: 12px; width: 123.5px"></win-number-box>
+    </div>
+    <div class="cell" data-cell="numberbox-formatted-placeholder" style="top: 1389px; width: 300px; height: 80px">
+      <win-number-box header="Enter a dollar amount:" placeholder="0.00" style="left: 12.5px; top: 12px; width: 137px"></win-number-box>
+    </div>
+    <!-- PasswordBox: boxes at x 12.5 and half-DIP tops (box borders in the crops). -->
+    <div class="cell" data-cell="passwordbox-header-placeholder" style="top: 1485px; width: 330px; height: 80px">
+      <win-password-box header="Password" placeholder="Enter your password" style="left: 12.5px; top: 11.5px; width: 300px"></win-password-box>
+    </div>
+    <div class="cell" data-cell="passwordbox-filled" style="top: 1581px; width: 330px; height: 64px">
+      <win-password-box value="Ada Lovelace" aria-label="Password" style="left: 12.5px; top: 16.5px; width: 300px"></win-password-box>
+    </div>
+    <div class="cell" data-cell="passwordbox-revealed" style="top: 1661px; width: 266px; height: 56px">
+      <win-password-box reveal-mode="visible" value="Ada Lovelace" aria-label="Password" style="left: 12.5px; top: 11.5px; width: 250px"></win-password-box>
+    </div>
+    <!-- ProgressRing: 60x60 at (12.5, 12): the Gallery ring's centre is 0.5 DIP right of 42. The indeterminate frames are paused at the times
+         solved from the Gallery frames' arcs (ring_phase.py): 0.9565, 1.0764 and 1.4367 s. -->
+    <div class="cell" data-cell="progressring-determinate-61" style="top: 1733px; width: 84px; height: 84px">
+      <win-progress-ring value="61" style="left: 12.5px; top: 12px; width: 60px; height: 60px"></win-progress-ring>
+    </div>
+    <div class="cell" data-cell="progressring-indeterminate-frame-a" style="top: 1833px; width: 84px; height: 84px">
+      <win-progress-ring class="frozen" style="left: 12.5px; top: 12px; width: 60px; height: 60px; --t: -0.9565s"></win-progress-ring>
+    </div>
+    <div class="cell" data-cell="progressring-indeterminate-frame-b" style="top: 1933px; width: 84px; height: 84px">
+      <win-progress-ring class="frozen" style="left: 12.5px; top: 12px; width: 60px; height: 60px; --t: -1.0764s"></win-progress-ring>
+    </div>
+    <div class="cell" data-cell="progressring-indeterminate-frame" style="top: 2033px; width: 84px; height: 84px">
+      <win-progress-ring class="frozen" style="left: 12.5px; top: 12px; width: 60px; height: 60px; --t: -1.4367s"></win-progress-ring>
+    </div>
+  </template>
+  <!-- InfoBar: the Gallery bars sit at half-DIP offsets in their crops (x 4.5, y 4.5 or 3.5); the short sample sizes to its content. -->
+  <template id="wide-cells">
+    <div class="cell" data-cell="infobar-informational" style="top: 0px; width: 702px; height: 58px">
+      <win-info-bar open severity="informational" heading="Title" message="Essential app message for your users to be informed of, acknowledge, or take action on." style="left: 4.5px; top: 4.5px; width: 694px"></win-info-bar>
+    </div>
+    <div class="cell" data-cell="infobar-success" style="top: 74px; width: 702px; height: 58px">
+      <win-info-bar open severity="success" heading="Title" message="Essential app message for your users to be informed of, acknowledge, or take action on." style="left: 4.5px; top: 4.5px; width: 694px"></win-info-bar>
+    </div>
+    <div class="cell" data-cell="infobar-warning" style="top: 148px; width: 702px; height: 58px">
+      <win-info-bar open severity="warning" heading="Title" message="Essential app message for your users to be informed of, acknowledge, or take action on." style="left: 4.5px; top: 4.5px; width: 694px"></win-info-bar>
+    </div>
+    <div class="cell" data-cell="infobar-error" style="top: 222px; width: 702px; height: 58px">
+      <win-info-bar open severity="error" heading="Title" message="Essential app message for your users to be informed of, acknowledge, or take action on." style="left: 4.5px; top: 4.5px; width: 694px"></win-info-bar>
+    </div>
+    <div class="cell" data-cell="infobar-long-vertical" style="top: 296px; width: 792px; height: 121px">
+      <win-info-bar open heading="Title" message="A long essential app message for your users to be informed of, acknowledge, or take action on. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin dapibus dolor vitae justo rutrum, ut lobortis nibh mattis. Aenean id elit commodo, semper felis nec." style="left: 4.5px; top: 3.5px; width: 784px"></win-info-bar>
+    </div>
+    <div class="cell" data-cell="infobar-long-action-vertical" style="top: 433px; width: 792px; height: 165px">
+      <win-info-bar open heading="Title" message="A long essential app message for your users to be informed of, acknowledge, or take action on. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin dapibus dolor vitae justo rutrum, ut lobortis nibh mattis. Aenean id elit commodo, semper felis nec." style="left: 4.5px; top: 3.5px; width: 784px"><win-button slot="action">Action</win-button></win-info-bar>
+    </div>
+    <div class="cell" data-cell="infobar-short-action-horizontal" style="top: 614px; width: 430px; height: 58px">
+      <win-info-bar open heading="Title" message="A short essential app message." style="left: 4.5px; top: 3.5px"><win-button slot="action">Action</win-button></win-info-bar>
+    </div>
+  </template>
+  <script>
+    for (const pane of document.querySelectorAll('.pane')) pane.append(document.getElementById('t').content.cloneNode(true));
+    for (const cells of document.querySelectorAll('.cells')) {
+      const id = cells.classList.contains('wide') ? 'wide-cells' : 'cells';
+      cells.append(document.getElementById(id).content.cloneNode(true));
+    }
+  </script>
+</body>
+</html>

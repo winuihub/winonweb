@@ -1,0 +1,102 @@
+/**
+ * cdn/dist: the site https://cdn.winuihub.com. Each version of @winonweb/components on npm has a folder,
+ * with the files of its dist/cdn: winonweb/0.1.0-beta.1/winonweb.js. They come from the published package,
+ * so a version's folder never changes. npm's tags (beta, latest) are folders too, which do change.
+ *
+ *   npm run cdn:build             # from npm
+ *   npm run cdn:build -- --local  # and the version built here, to try it. `cdn:deploy` refuses that one.
+ */
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const NAME = '@winonweb/components';
+const FILES = ['winonweb.js', 'winonweb.css', 'winonweb-icons.woff2', 'LICENSE', 'THIRD-PARTY-NOTICES.md'];
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = `${root}cdn/dist`;
+
+const local = process.argv.includes('--local');
+if (process.argv.includes('--check')) {
+  if (!existsSync(`${dist}/index.html`)) throw new Error('No cdn/dist: run `npm run cdn:build` first');
+  if (existsSync(`${root}cdn/local-build`)) throw new Error('cdn/dist has a version that is not on npm: run `npm run cdn:build` first');
+  process.exit();
+}
+rmSync(`${root}cdn/local-build`, { force: true });
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(`${dist}/winonweb`, { recursive: true });
+
+const response = await fetch(`https://registry.npmjs.org/${NAME.replace('/', '%2f')}`);
+if (!response.ok && response.status !== 404) throw new Error(`npm answered ${response.status}`);
+const published = response.ok ? await response.json() : { versions: {}, 'dist-tags': {} };
+
+const versions = [];
+for (const [version, { dist: file }] of Object.entries(published.versions)) {
+  const bytes = Buffer.from(await (await fetch(file.tarball)).arrayBuffer());
+  const [algorithm, hash] = file.integrity.split('-', 2);
+  if (createHash(algorithm).update(bytes).digest('base64') !== hash) throw new Error(`${version}: not the file that npm describes`);
+  const folder = `${dist}/winonweb/${version}`;
+  mkdirSync(folder);
+  // tar reads "C:" as another computer, so it gets the archive as input and works in the folder.
+  execFileSync('tar', ['-xzf', '-', '--strip-components=3', 'package/dist/cdn'], { input: bytes, cwd: folder });
+  versions.push(version);
+}
+
+// On GitHub, the version that was just released. npm can take a moment to show it: then run the job again.
+const released = process.env.RELEASE_TAG?.replace(/^v/, '');
+if (released && !versions.includes(released)) throw new Error(`npm does not show ${released} yet`);
+
+const tags = { ...published['dist-tags'] };
+if (local) {
+  writeFileSync(`${root}cdn/local-build`, '');
+  const { version } = JSON.parse(readFileSync(`${root}packages/components/package.json`, 'utf8'));
+  cpSync(`${root}packages/components/dist/cdn`, `${dist}/winonweb/${version}`, { recursive: true });
+  if (!versions.includes(version)) versions.push(version);
+  tags.beta = version;
+}
+
+for (const version of versions) {
+  const found = readdirSync(`${dist}/winonweb/${version}`);
+  const missing = FILES.filter((f) => !found.includes(f));
+  if (missing.length) throw new Error(`${version}: without ${missing.join(', ')}`);
+}
+for (const [tag, version] of Object.entries(tags)) {
+  if (existsSync(`${dist}/winonweb/${version}`)) cpSync(`${dist}/winonweb/${version}`, `${dist}/winonweb/${tag}`, { recursive: true });
+}
+
+// A version's folder is kept for a year. A tag's may change, so it is asked for again after ten minutes.
+const majors = [...new Set(versions.map((v) => v.split('.')[0]))];
+writeFileSync(
+  `${dist}/_headers`,
+  [
+    ['/*', 'Access-Control-Allow-Origin: *', 'Cross-Origin-Resource-Policy: cross-origin', 'X-Content-Type-Options: nosniff'],
+    ...majors.map((n) => [`/winonweb/${n}.*`, 'Cache-Control: public, max-age=31536000, immutable']),
+    ...Object.keys(tags).map((tag) => [`/winonweb/${tag}/*`, 'Cache-Control: public, max-age=600']),
+  ]
+    .map(([path, ...headers]) => [path, ...headers.map((h) => `  ${h}`)].join('\n'))
+    .join('\n') + '\n',
+);
+
+const newest = versions.at(-1);
+const example = (version) => `&lt;link rel="stylesheet" href="https://cdn.winuihub.com/winonweb/${version}/winonweb.css"&gt;
+&lt;script type="module" src="https://cdn.winuihub.com/winonweb/${version}/winonweb.js"&gt;&lt;/script&gt;`;
+writeFileSync(
+  `${dist}/index.html`,
+  `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>WinOnWeb files</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 44rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  pre { overflow: auto; padding: 1rem; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 4px; }
+</style>
+<h1>WinOnWeb files</h1>
+<p>WinOnWeb is controls for the web that look and behave as WinUI 3's do. These files are for pages without a build.</p>
+${newest ? `<pre>${example(newest)}</pre>\n<p>Versions: ${[...versions].reverse().join(', ')}.</p>` : '<p>Nothing is released yet.</p>'}
+</html>
+`,
+);
+
+console.log(`cdn/dist: ${versions.length ? versions.join(', ') : 'no versions on npm yet'}${Object.entries(tags).map(([t, v]) => `; ${t} is ${v}`).join('')}${local ? '\nWith the version built here, only to try it.' : ''}`);

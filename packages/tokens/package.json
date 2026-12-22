@@ -1,0 +1,56 @@
+{
+  "name": "@winonweb/tokens",
+  "version": "0.1.0-beta.1",
+  "description": "WinUI 3 design tokens for the web: CSS custom properties (light, dark, high contrast), typed JS and DTCG JSON.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winuihub/winonweb.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": "https://github.com/winuihub/winonweb/issues",
+  "keywords": [
+    "winui",
+    "fluent",
+    "fluent-design",
+    "windows-11",
+    "design-system",
+    "design-tokens",
+    "css-custom-properties"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/css/tokens.css",
+    "./base.css": "./dist/css/base.css",
+    "./index.css": "./dist/css/index.css",
+    ".": {
+      "types": "./dist/js/tokens.d.ts",
+      "default": "./dist/js/tokens.mjs"
+    },
+    "./accent": {
+      "types": "./dist/js/accent.d.ts",
+      "default": "./dist/js/accent.mjs"
+    },
+    "./tokens.light.json": "./dist/json/tokens.light.json",
+    "./tokens.dark.json": "./dist/json/tokens.dark.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test \"test/**/*.test.mjs\"",
+    "sync:winui": "node scripts/sync-winui.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

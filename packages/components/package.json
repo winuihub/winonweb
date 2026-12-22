@@ -1,0 +1,269 @@
+{
+  "name": "@winonweb/components",
+  "version": "0.1.0-beta.1",
+  "description": "WinUI 3 (Windows 11 Fluent) controls as framework-agnostic web components, built with Lit.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winuihub/winonweb.git",
+    "directory": "packages/components"
+  },
+  "bugs": "https://github.com/winuihub/winonweb/issues",
+  "keywords": [
+    "winui",
+    "fluent",
+    "fluent-design",
+    "windows-11",
+    "design-system",
+    "web-components",
+    "custom-elements",
+    "lit"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": [
+    "./src/*.ts",
+    "./dist/index.js",
+    "./dist/button.js",
+    "./dist/checkbox.js",
+    "./dist/toggle-switch.js",
+    "./dist/hyperlink-button.js",
+    "./dist/toggle-button.js",
+    "./dist/radio-button.js",
+    "./dist/text-box.js",
+    "./dist/slider.js",
+    "./dist/progress-bar.js",
+    "./dist/combo-box.js",
+    "./dist/password-box.js",
+    "./dist/number-box.js",
+    "./dist/progress-ring.js",
+    "./dist/tooltip.js",
+    "./dist/info-bar.js",
+    "./dist/content-dialog.js",
+    "./dist/menu-flyout.js",
+    "./dist/drop-down-button.js",
+    "./dist/split-button.js",
+    "./dist/flyout.js",
+    "./dist/teaching-tip.js",
+    "./dist/expander.js",
+    "./dist/navigation-view.js",
+    "./dist/settings-card.js",
+    "./dist/settings-expander.js",
+    "./dist/tab-view.js",
+    "./dist/selector-bar.js",
+    "./dist/auto-suggest-box.js",
+    "./dist/segmented.js",
+    "./dist/info-badge.js",
+    "./dist/toggle-split-button.js",
+    "./dist/list-view.js",
+    "./dist/breadcrumb-bar.js",
+    "./dist/date-picker.js",
+    "./dist/time-picker.js",
+    "./dist/rating-control.js",
+    "./dist/calendar-view.js",
+    "./dist/calendar-date-picker.js",
+    "./dist/command-bar.js"
+  ],
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "customElements": "custom-elements.json",
+  "unpkg": "./dist/cdn/winonweb.js",
+  "jsdelivr": "./dist/cdn/winonweb.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./button.js": {
+      "types": "./dist/types/button.d.ts",
+      "default": "./dist/button.js"
+    },
+    "./checkbox.js": {
+      "types": "./dist/types/checkbox.d.ts",
+      "default": "./dist/checkbox.js"
+    },
+    "./toggle-switch.js": {
+      "types": "./dist/types/toggle-switch.d.ts",
+      "default": "./dist/toggle-switch.js"
+    },
+    "./hyperlink-button.js": {
+      "types": "./dist/types/hyperlink-button.d.ts",
+      "default": "./dist/hyperlink-button.js"
+    },
+    "./toggle-button.js": {
+      "types": "./dist/types/toggle-button.d.ts",
+      "default": "./dist/toggle-button.js"
+    },
+    "./radio-button.js": {
+      "types": "./dist/types/radio-button.d.ts",
+      "default": "./dist/radio-button.js"
+    },
+    "./text-box.js": {
+      "types": "./dist/types/text-box.d.ts",
+      "default": "./dist/text-box.js"
+    },
+    "./slider.js": {
+      "types": "./dist/types/slider.d.ts",
+      "default": "./dist/slider.js"
+    },
+    "./progress-bar.js": {
+      "types": "./dist/types/progress-bar.d.ts",
+      "default": "./dist/progress-bar.js"
+    },
+    "./combo-box.js": {
+      "types": "./dist/types/combo-box.d.ts",
+      "default": "./dist/combo-box.js"
+    },
+    "./password-box.js": {
+      "types": "./dist/types/password-box.d.ts",
+      "default": "./dist/password-box.js"
+    },
+    "./number-box.js": {
+      "types": "./dist/types/number-box.d.ts",
+      "default": "./dist/number-box.js"
+    },
+    "./progress-ring.js": {
+      "types": "./dist/types/progress-ring.d.ts",
+      "default": "./dist/progress-ring.js"
+    },
+    "./tooltip.js": {
+      "types": "./dist/types/tooltip.d.ts",
+      "default": "./dist/tooltip.js"
+    },
+    "./info-bar.js": {
+      "types": "./dist/types/info-bar.d.ts",
+      "default": "./dist/info-bar.js"
+    },
+    "./content-dialog.js": {
+      "types": "./dist/types/content-dialog.d.ts",
+      "default": "./dist/content-dialog.js"
+    },
+    "./menu-flyout.js": {
+      "types": "./dist/types/menu-flyout.d.ts",
+      "default": "./dist/menu-flyout.js"
+    },
+    "./drop-down-button.js": {
+      "types": "./dist/types/drop-down-button.d.ts",
+      "default": "./dist/drop-down-button.js"
+    },
+    "./split-button.js": {
+      "types": "./dist/types/split-button.d.ts",
+      "default": "./dist/split-button.js"
+    },
+    "./flyout.js": {
+      "types": "./dist/types/flyout.d.ts",
+      "default": "./dist/flyout.js"
+    },
+    "./teaching-tip.js": {
+      "types": "./dist/types/teaching-tip.d.ts",
+      "default": "./dist/teaching-tip.js"
+    },
+    "./expander.js": {
+      "types": "./dist/types/expander.d.ts",
+      "default": "./dist/expander.js"
+    },
+    "./navigation-view.js": {
+      "types": "./dist/types/navigation-view.d.ts",
+      "default": "./dist/navigation-view.js"
+    },
+    "./settings-card.js": {
+      "types": "./dist/types/settings-card.d.ts",
+      "default": "./dist/settings-card.js"
+    },
+    "./settings-expander.js": {
+      "types": "./dist/types/settings-expander.d.ts",
+      "default": "./dist/settings-expander.js"
+    },
+    "./tab-view.js": {
+      "types": "./dist/types/tab-view.d.ts",
+      "default": "./dist/tab-view.js"
+    },
+    "./selector-bar.js": {
+      "types": "./dist/types/selector-bar.d.ts",
+      "default": "./dist/selector-bar.js"
+    },
+    "./auto-suggest-box.js": {
+      "types": "./dist/types/auto-suggest-box.d.ts",
+      "default": "./dist/auto-suggest-box.js"
+    },
+    "./segmented.js": {
+      "types": "./dist/types/segmented.d.ts",
+      "default": "./dist/segmented.js"
+    },
+    "./info-badge.js": {
+      "types": "./dist/types/info-badge.d.ts",
+      "default": "./dist/info-badge.js"
+    },
+    "./toggle-split-button.js": {
+      "types": "./dist/types/toggle-split-button.d.ts",
+      "default": "./dist/toggle-split-button.js"
+    },
+    "./list-view.js": {
+      "types": "./dist/types/list-view.d.ts",
+      "default": "./dist/list-view.js"
+    },
+    "./breadcrumb-bar.js": {
+      "types": "./dist/types/breadcrumb-bar.d.ts",
+      "default": "./dist/breadcrumb-bar.js"
+    },
+    "./date-picker.js": {
+      "types": "./dist/types/date-picker.d.ts",
+      "default": "./dist/date-picker.js"
+    },
+    "./time-picker.js": {
+      "types": "./dist/types/time-picker.d.ts",
+      "default": "./dist/time-picker.js"
+    },
+    "./rating-control.js": {
+      "types": "./dist/types/rating-control.d.ts",
+      "default": "./dist/rating-control.js"
+    },
+    "./calendar-view.js": {
+      "types": "./dist/types/calendar-view.d.ts",
+      "default": "./dist/calendar-view.js"
+    },
+    "./calendar-date-picker.js": {
+      "types": "./dist/types/calendar-date-picker.d.ts",
+      "default": "./dist/calendar-date-picker.js"
+    },
+    "./command-bar.js": {
+      "types": "./dist/types/command-bar.d.ts",
+      "default": "./dist/command-bar.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-cdn.mjs && tsc -p tsconfig.build.json && npm run analyze",
+    "analyze": "cem analyze --litelement --globs \"src/**/*.ts\" --exclude \"src/**/*.test.ts\" && node scripts/sort-manifest.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@winonweb/tokens": "0.1.0-beta.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@types/node": "^22.20.7",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

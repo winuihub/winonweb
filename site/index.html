@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinOnWeb</title>
+  <meta name="description" content="WinUI 3 design tokens for the web: colors, type, geometry, elevation, materials and motion, straight from WinUI.">
+  <link rel="stylesheet" href="../packages/tokens/dist/css/index.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="titlebar">
+    <svg class="app-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="1" y="1" width="6.5" height="6.5" rx="1" fill="var(--win-accent-fill-color-default)"/>
+      <rect x="8.5" y="1" width="6.5" height="6.5" rx="1" fill="var(--win-accent-fill-color-tertiary)"/>
+      <rect x="1" y="8.5" width="6.5" height="6.5" rx="1" fill="var(--win-accent-fill-color-tertiary)"/>
+      <rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1" fill="var(--win-accent-fill-color-default)"/>
+    </svg>
+    <span class="win-caption">WinOnWeb</span>
+    <span class="titlebar-badge win-caption">tokens preview</span>
+  </header>
+
+  <div class="shell">
+    <nav class="pane" aria-label="Sections">
+      <a class="nav-item" href="#overview" aria-current="page">Overview</a>
+      <div class="nav-header win-body-strong">Foundations</div>
+      <a class="nav-item" href="#color">Color</a>
+      <a class="nav-item" href="#typography">Typography</a>
+      <a class="nav-item" href="#geometry">Geometry</a>
+      <a class="nav-item" href="#elevation">Elevation</a>
+      <a class="nav-item" href="#materials">Materials</a>
+      <a class="nav-item" href="#motion">Motion</a>
+      <a class="nav-item" href="#spacing">Spacing</a>
+      <a class="nav-item" href="#control">Control metrics</a>
+      <div class="nav-header win-body-strong">Fidelity</div>
+      <a class="nav-item" href="#proof">Gallery comparison</a>
+    </nav>
+
+    <main class="content win-layer">
+      <div class="page">
+        <div class="toolbar" role="group" aria-label="Preview settings">
+          <div class="toolbar-group">
+            <span class="win-caption win-text-secondary" id="theme-label">Theme</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="theme-label">
+              <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+              <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+              <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <span class="win-caption win-text-secondary" id="accent-label">Accent</span>
+            <div class="accents" role="group" aria-labelledby="accent-label">
+              <div class="accent-swatches" id="accent-swatches"></div>
+              <label class="accent-custom" title="Custom accent">
+                <input type="color" id="accent-custom" value="#0078d4" aria-label="Custom accent color">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <section id="overview" aria-labelledby="overview-h">
+          <h1 id="overview-h" class="win-title-large">WinOnWeb</h1>
+          <p class="win-body-large win-text-secondary lede">
+            WinUI 3 for the web, starting with its design tokens. Every color, size and curve below comes
+            from WinUI's own <code>generic.xaml</code>, named after its resource key, and works in any
+            framework as plain CSS custom properties.
+          </p>
+          <div class="stat-row" id="stats"></div>
+          <div class="grid-2">
+            <div class="win-card panel">
+              <h3 class="win-body-strong">Use it</h3>
+<pre class="code"><code>&lt;link rel="stylesheet" href="@winonweb/tokens/index.css"&gt;
+
+.my-button {
+  font: var(--win-type-body);
+  background: var(--win-control-fill-color-default);
+  border-radius: var(--win-corner-radius-control);
+}</code></pre>
+            </div>
+            <div class="win-card panel">
+              <h3 class="win-body-strong">Theme any element</h3>
+<pre class="code"><code>&lt;html data-win-theme="dark"&gt;      &lt;!-- or follow the OS --&gt;
+&lt;aside data-win-theme="light"&gt;   &lt;!-- scoped, like RequestedTheme --&gt;
+
+import { applyAccent } from '@winonweb/tokens/accent';
+applyAccent('#e81123');</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="color" aria-labelledby="color-h">
+          <h2 id="color-h" class="win-subtitle">Color</h2>
+          <p class="win-text-secondary">
+            Each token shows the light and dark value side by side over that theme's base. Click a name to copy it.
+            Swatches follow the accent you pick; the hex values of accent-derived tokens are for the default Windows accent.
+          </p>
+          <input class="search" id="color-filter" type="search" placeholder="Filter by name or WinUI key" aria-label="Filter colors">
+          <div id="color-groups"></div>
+        </section>
+
+        <section id="typography" aria-labelledby="typography-h">
+          <h2 id="typography-h" class="win-subtitle">Typography</h2>
+          <p class="win-text-secondary">Segoe UI Variable in three optical sizes: Small, Text and Display. Other platforms fall back to their UI font.</p>
+          <div class="win-card ramp" id="type-ramp"></div>
+        </section>
+
+        <section id="geometry" aria-labelledby="geometry-h">
+          <h2 id="geometry-h" class="win-subtitle">Geometry</h2>
+          <div class="tiles" id="radius-tiles"></div>
+          <h3 class="win-body-strong">Focus visual</h3>
+          <p class="win-text-secondary">Tab through these. The two-tone ring (2px outer, 1px inner) reads on any background.</p>
+          <div class="focus-demo">
+            <button class="focus-tile win-focus-ring" type="button">Card</button>
+            <button class="focus-tile accent win-focus-ring" type="button">Accent</button>
+            <button class="focus-tile image win-focus-ring" type="button">On image</button>
+          </div>
+        </section>
+
+        <section id="elevation" aria-labelledby="elevation-h">
+          <h2 id="elevation-h" class="win-subtitle">Elevation</h2>
+          <div class="elevation-stage" id="elevation-stage"></div>
+        </section>
+
+        <section id="materials" aria-labelledby="materials-h">
+          <h2 id="materials-h" class="win-subtitle">Materials</h2>
+          <p class="win-text-secondary">
+            Acrylic blurs whatever is behind it. Mica needs the desktop wallpaper, which a page cannot see, so on the web it
+            is WinUI's own Mica fallback: the solid base color.
+          </p>
+          <div class="wallpaper">
+            <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+            <div class="material win-mica"><span class="win-body-strong">Mica</span><span class="win-caption">mica-background-fill-color</span></div>
+            <div class="material win-acrylic"><span class="win-body-strong">Acrylic</span><span class="win-caption">acrylic-background-fill-color-default</span></div>
+            <div class="material accent-acrylic"><span class="win-body-strong">Accent acrylic</span><span class="win-caption">accent-acrylic-background-fill-color-default</span></div>
+            <div class="material win-card"><span class="win-body-strong">Card</span><span class="win-caption">card-background-fill-color-default</span></div>
+          </div>
+        </section>
+
+        <section id="motion" aria-labelledby="motion-h">
+          <h2 id="motion-h" class="win-subtitle">Motion</h2>
+          <p class="win-text-secondary">Durations drop to 0ms when the OS asks for reduced motion.</p>
+          <div class="win-card panel" id="motion-durations"></div>
+          <div class="curves" id="motion-easings"></div>
+        </section>
+
+        <section id="spacing" aria-labelledby="spacing-h">
+          <h2 id="spacing-h" class="win-subtitle">Spacing</h2>
+          <div class="win-card panel" id="spacing-scale"></div>
+        </section>
+
+        <section id="control" aria-labelledby="control-h">
+          <h2 id="control-h" class="win-subtitle">Control metrics</h2>
+          <div class="win-card panel" id="control-metrics"></div>
+        </section>
+
+        <section id="proof" aria-labelledby="proof-h">
+          <h2 id="proof-h" class="win-subtitle">Gallery comparison</h2>
+          <p class="win-text-secondary">
+            Plain HTML styled only with tokens, laid out like the WinUI Gallery's Button and TextBox pages, to compare
+            against the real thing. (The real controls are coming as web components.)
+          </p>
+          <div class="proof-grid">
+            <div class="proof-pane" data-win-theme="light"></div>
+            <div class="proof-pane" data-win-theme="dark"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <template id="proof-template">
+    <div class="proof-row">
+      <button class="proof-button" type="button">Standard XAML button</button>
+      <button class="proof-button" type="button" disabled>Disabled</button>
+    </div>
+    <div class="proof-row">
+      <button class="proof-button accent" type="button">Accent style button</button>
+      <button class="proof-button subtle" type="button">Subtle style button</button>
+    </div>
+    <div class="proof-row">
+      <input class="proof-textbox" type="text" placeholder="Enter your name" aria-label="Name">
+    </div>
+  </template>
+</body>
+</html>

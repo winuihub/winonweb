@@ -1,0 +1,33 @@
+{
+  "name": "winonweb-monorepo",
+  "private": true,
+  "description": "Controls for the web that look and behave as WinUI 3's do: design tokens, web components, and React and Vue packages.",
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "site",
+    "gallery"
+  ],
+  "scripts": {
+    "build": "npm run build -w @winonweb/tokens && npm run build -w @winonweb/components && npm run build -w @winonweb/react && npm run build -w @winonweb/vue && npm run build -w @winonweb/gallery",
+    "test": "npm test --workspaces --if-present",
+    "dev": "node scripts/serve.mjs",
+    "check:controls": "node scripts/check-controls.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:packages": "node scripts/check-packages.mjs",
+    "set-version": "node scripts/set-version.mjs",
+    "cdn:build": "node scripts/cdn.mjs",
+    "cdn:dev": "npx --yes wrangler@4.169.1 dev --config cdn/wrangler.jsonc --port 8787",
+    "cdn:deploy": "node scripts/cdn.mjs --check && npx --yes wrangler@4.169.1 deploy --config cdn/wrangler.jsonc",
+    "gallery": "npm run dev -w @winonweb/gallery",
+    "sync:winui": "npm run sync:winui -w @winonweb/tokens --"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  }
+}

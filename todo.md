@@ -1,0 +1,165 @@
+# To do
+
+What comes next, in order within each section. Update this file in the same commit as the
+work: tick an item when it lands, and add any gap found on the way. What is already done is
+described in the [README](README.md#roadmap).
+
+A control is done when it has:
+
+- its spec and Gallery captures in the reference store (`../../ref/winui3`)
+- a match with the Gallery in size, position and colour, in light and dark
+- high contrast, keyboard and screen-reader support
+- tests passing in Chromium, Firefox and WebKit
+- a demo, a page in the gallery (`gallery/src/controls`), a README entry and an updated
+  `custom-elements.json`
+
+## First release: 0.1.0-beta.1
+
+Proposed before NavigationView, so that feedback on the API comes while it is cheap to
+change. See [Versioning](#versioning) for the numbers.
+
+To decide:
+
+- [x] Name: WinOnWeb, with the scope `@winonweb` and the prefix `win-`. The organization
+      `winonweb` on npm is ours since December 2026.
+- [x] Home: `winuihub/winonweb` on GitHub, public
+- [x] License: MIT
+
+For the owner of the repo:
+
+- [x] Web addresses: `cdn.winuihub.com` for the CDN files, and `winuihub.com/winonweb/` for the gallery
+- [x] npm: register the `@winonweb` name
+
+To do:
+
+- [x] `LICENSE` file, with the notices of WinUI, the Windows Community Toolkit and Lit
+- [x] README for `packages/components`
+- [x] Exact versions between the packages (`npm run set-version`)
+- [x] Changelog, and the `repository` field in each `package.json`
+- [x] One script and one stylesheet for CDNs
+- [x] Icons on systems without Segoe Fluent Icons (all but Windows): a font from Fluent UI System Icons
+- [ ] Look at the gallery on a real Mac, iPhone and Android phone
+- [x] React and Vue packages
+- [x] Install the packed files in small React (18) and Vue apps
+- [x] The same in Angular, and in Next.js and Nuxt. The apps are in the reference store
+      (`tools/framework_apps`): try them again before a release.
+- [x] GitHub Actions: run the tests on every push
+- [x] GitHub Actions: publish to npm once a release is approved, then to the CDN. Switched off until it is
+      set up: [docs/releasing.md](docs/releasing.md).
+- [x] `cdn.winuihub.com` is online, with a start page. The files follow the first npm release.
+- [ ] The gallery at `winuihub.com/winonweb/` (in the site's own repo)
+- [ ] Publish the first beta by hand, under npm's `beta` tag
+
+## Next: WinUI controls
+
+- [x] ComboBox: editable
+
+## Later: WinUI controls
+
+- [ ] SplitMenuFlyoutItem
+- [ ] TreeView
+
+## Windows Community Toolkit controls
+
+Popular ones, in order of their package's NuGet downloads (December 2026, WinUI 3
+packages). Downloads count packages, not controls, so this is a guide and not a ranking.
+
+- [ ] DataGrid (651k). Only in the 7.x toolkit, last released as 7.1.2. Can build on ListView.
+- [ ] MarkdownTextBlock (553k). The 7.x control; its rewrite is in Toolkit Labs.
+- [ ] GridSplitter (387k), with ContentSizer and PropertySizer from the same package
+- [ ] ColorPicker and ColorPickerButton (127k)
+- [ ] TokenizingTextBox (127k). Builds on AutoSuggestBox.
+- [ ] RangeSelector (103k). Extends our Slider.
+- [ ] ImageCropper (56k)
+
+Left out because CSS already does the job: the Primitives package (667k; WrapPanel,
+DockPanel, UniformGrid, StaggeredPanel and similar), HeaderedControls (122k) and
+LayoutTransformControl (93k).
+
+## Known gaps in finished controls
+
+- [ ] MenuFlyout, ComboBox and NumberBox popups: let the shadow show through the border, as
+      Flyout and TeachingTip do
+- [ ] ComboBox: the chevron is the font's U+E70D; WinUI's AnimatedIcon draws it narrower and
+      heavier (capture app, ecb_a0_rest), in both modes
+- [ ] Editable ComboBox: a touch does not open the list as it does in WinUI, and the list does not
+      move for an input method's candidate window
+- [ ] Flyouts, ComboBox, CommandBar and the date and time pickers: opened by script in the same moment
+      as the page scrolls (`scrollIntoView()`, then `open`), they close at once, because the scroll is
+      reported after. They could close only when their anchor has moved.
+- [ ] InfoBar: the close button's focus ring has too tight a corner
+- [ ] ContentDialog: calibrate the shadow against the Gallery
+- [ ] ContentDialog: check the title's optical size (36 now; NavigationView's header suggests 15)
+- [ ] Acrylic: the fill is about 2 colour levels off the Gallery's
+- [ ] NavigationView: items as real links (`href`), so that they open in a new tab
+- [ ] NavigationView: an open overlay pane does not keep Tab inside it
+- [ ] TabView: reorder by touch (a touch scrolls the strip now), move tabs between views, tear
+      a tab out, and a colour per tab (WinUI's Background and Foreground on TabViewItem)
+- [ ] BreadcrumbBar: the focus ring in its menu follows the template, but no capture shows it
+- [ ] CommandBar: WinUI's tooltips ("See more" and "See less" on the "..." button, and a command's
+      shortcut, "Add (Ctrl+N)")
+- [ ] CommandBar: commands come back as soon as they fit; WinUI waits until there is a little more
+      room (its restore threshold)
+- [ ] CommandBar: a bar with no room under it opens upwards in WinUI (CompactOpenUp); here only the
+      menu goes above
+- [ ] CommandBar: AppBarButton's own Flyout, AppBarElementContainer, and access keys
+- [ ] ListView: virtualization (every item is in the page now), dragging to reorder, swiping,
+      and loading more items at the end
+- [ ] ListView: text in items with their own layout, in the header and in the footer is one device
+      pixel higher than WinUI's at 2x
+- [ ] SelectorBar, Segmented, ListView and AutoSuggestBox: WinUI's thin scroll bar over a bar or list that
+      scrolls
+- [ ] Segmented: Ctrl+click or Ctrl+Space to deselect the only selected item, as a ListView can
+- [ ] CheckBox (and probably RadioButton): the lines of a wrapped label are 20 apart, WinUI's 18.6
+- [ ] CalendarView: it turns by a page, where WinUI scrolls on between months, and nothing in it
+      moves (WinUI animates the turn and the change of view)
+- [ ] CalendarView: only the Gregorian calendar (CalendarIdentifier); no density bars, no
+      NumberOfWeeksInView and no DayOfWeekFormat. CalendarDatePicker has four date styles, not
+      WinUI's DateFormat patterns
+- [ ] DatePicker: only the Gregorian calendar (WinUI's CalendarIdentifier), and no min or max date
+      within a year
+- [ ] DatePicker and TimePicker: the flyout's open animation and the speed of a spun column are
+      guessed, and their up and down buttons are an acrylic of our own
+
+Taken from WinUI's templates and source, not yet compared with the running Gallery:
+
+- [ ] Hover and pressed states of the controls built before SettingsCard, other than SplitButton
+      and DropDownButton. The capture app made for SettingsCard can show them
+      (`tools/capture_app` in the reference store).
+- [ ] Open, close and other running animations, ListView's check boxes and indicator among them
+- [ ] Expander: disabled state and focus ring
+- [ ] NavigationView: the minimal pane, separators and the two-list split
+- [ ] TabView: a tab on its way during a drag
+- [ ] TeachingTip and Flyout: the other placements, and the flip when there is no room
+- [ ] MenuFlyout: the narrow padding used for mouse, pen and keyboard
+- [ ] TextBox, PasswordBox and NumberBox: focused in dark
+- [ ] CommandBar: high contrast and the open and close animations
+- [ ] Editable ComboBox: high contrast, the list opening above the box, and the open animation
+
+## Project
+
+- [ ] Gallery: an automated check that uses it as a person would, in three browsers. The script
+      used so far is `tools/compare/gallery_use.mjs` in the reference store.
+- [ ] Tests: a DropDownButton test stalled once in WebKit, in about 36 runs. Cause unknown.
+- [ ] Angular type declarations from the manifest
+- [x] Docs site: the gallery, with a page for each control
+- [ ] Gallery: more examples on the nineteen pages that have only one
+- [ ] Gallery: the tokens (color, type, icons) as a section of its own, in place of `site`
+- [ ] Visual regression tests against the Gallery captures
+- [x] axe accessibility checks: `npm run check:a11y`, also on GitHub
+- [ ] An hour with Narrator and [the checklist](docs/screen-reader.md), by a person. Then NVDA and VoiceOver.
+- [ ] Keyboard and screen-reader tests for every control
+
+## Versioning
+
+Semantic versioning. Tokens, components, React and Vue always release together with the same number.
+
+| Version | Meaning |
+| --- | --- |
+| `0.1.0-beta.x` | The first 39 controls. Names and APIs may still change. Installed with `@beta`. |
+| `0.1.0` | Beta feedback fixed |
+| `0.2.0`, `0.3.0`, ... | New controls. Breaking changes allowed, and listed in the changelog. |
+| `1.0.0` | Stable API: breaking changes only in major versions |
+
+Breaking: renaming or removing a tag, property, event, slot, CSS part or `--win-*` token.
+Small visual corrections towards WinUI are fixes.
