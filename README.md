@@ -19,8 +19,9 @@ ones in Windows 11 apps, for React, Vue, Angular or plain HTML.
 
 - **You make a desktop app with web technology**, in Electron, Tauri or WebView2, and it should feel at home on
   Windows.
+- **You design WinUI apps** and want to try a screen quickly with web tools, then hand it to a coding agent or a
+  developer to build in native WinUI. [How that works](#from-a-web-prototype-to-native-winui)
 - **You have a WinUI app** and want its web version, settings page or companion site to match.
-- **You know XAML** and want its names: `NavigationView`, `InfoBar`, `ContentDialog`.
 
 For the look of Microsoft 365 on the web, use Microsoft's own [Fluent UI](https://github.com/microsoft/fluentui).
 WinOnWeb follows the native Windows controls instead.
@@ -113,19 +114,34 @@ the page, so a very long list can get slow. [What comes next](todo.md)
 
 ## If you know WinUI
 
-The names are XAML's. Properties start with a small letter, content goes inside, and events are the web's.
+The controls have XAML's names. Properties mostly do too, with a small first letter. Where the web needs another
+name, the API in the gallery usually says which one is WinUI's.
 
 | XAML | React |
 | --- | --- |
 | `<Button Style="{StaticResource AccentButtonStyle}" Content="Save" />` | `<Button appearance="accent">Save</Button>` |
 | `<ToggleSwitch Header="Wi-Fi" IsOn="True" />` | `<ToggleSwitch header="Wi-Fi" checked />` |
+| `<InfoBar Title="Saved" IsOpen="True" />` | `<InfoBar heading="Saved" open />` |
 | `<ListView SelectionChanged="..." />` | `<ListView onSelectionChanged={...} />` |
 
-The same in HTML is `<win-button>`, `<win-toggle-switch>` and `<win-list-view>`.
+The same in HTML is `<win-button>`, `<win-toggle-switch>`, `<win-info-bar>` and `<win-list-view>`.
 
 **How close is it?** Colors and sizes come from WinUI's own resources, and each control was compared with the
 real one pixel by pixel. What is left is mostly how browsers smooth text. [What was compared, and what
 differs](docs/fidelity.md)
+
+### From a web prototype to native WinUI
+
+A screen made with these controls is a precise brief: each one stands for the WinUI control of the same name, at
+the same size and in the same colors. Give the agent or developer:
+
+1. **The prototype's code**, and a screenshot in light and dark.
+2. **`node_modules/@winonweb/components/custom-elements.json`**. It describes every property and event, with
+   WinUI's name for most of those that differ.
+3. **What to do with the rest.** For example: "Build this in WinUI 3. Use the control of the same name for each one,
+   theme resources for the `--win-*` colors, and Grid and StackPanel for the CSS layout."
+
+It is a brief, not a converter: layout, data binding and app code are written anew in WinUI.
 
 ## Browsers and testing
 
