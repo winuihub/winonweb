@@ -33,10 +33,15 @@ const ask = async () => {
 };
 let published = await ask();
 
-// On GitHub, the version that was just released. npm takes some minutes to show a new one.
+// On GitHub, the version that was just released. npm takes some minutes to show a new one, and some more to
+// have its file.
 const released = process.env.RELEASE_TAG?.replace(/^v/, '');
-for (let i = 0; released && !published.versions[released]; i++) {
-  if (i === 30) throw new Error(`npm does not show ${released} after 15 minutes: run this again later`);
+const ready = async () => {
+  const file = published.versions[released]?.dist.tarball;
+  return !!file && (await fetch(file, { method: 'HEAD' })).ok;
+};
+for (let i = 0; released && !(await ready()); i++) {
+  if (i === 30) throw new Error(`npm does not have ${released} after 15 minutes: run this again later`);
   await new Promise((done) => setTimeout(done, 30_000));
   published = await ask();
 }
@@ -44,7 +49,9 @@ for (let i = 0; released && !published.versions[released]; i++) {
 const versions = [];
 for (const [version, { dist: file, stub }] of Object.entries(published.versions)) {
   if (stub) continue; // 0.0.0-stage: npm's own, from before the first release
-  const bytes = Buffer.from(await (await fetch(file.tarball)).arrayBuffer());
+  const response = await fetch(file.tarball);
+  if (!response.ok) throw new Error(`${version}: npm lists it, but answered ${response.status} for its file. Run this again in some minutes`);
+  const bytes = Buffer.from(await response.arrayBuffer());
   const [algorithm, hash] = file.integrity.split('-', 2);
   if (createHash(algorithm).update(bytes).digest('base64') !== hash) throw new Error(`${version}: not the file that npm describes`);
   const folder = `${dist}/winonweb/${version}`;
@@ -73,12 +80,13 @@ for (const [tag, version] of Object.entries(tags)) {
 }
 
 // A version's folder is kept for a year. A tag's may change, so it is asked for again after ten minutes.
-const majors = [...new Set(versions.map((v) => v.split('.')[0]))];
+// A rule for each version, and none for all of `0.*`: that would also keep the "not found" of a version that is
+// not online yet for a year. Cloudflare reads 100 rules, so beyond 90 versions the oldest go without.
 writeFileSync(
   `${dist}/_headers`,
   [
     ['/*', 'Access-Control-Allow-Origin: *', 'Cross-Origin-Resource-Policy: cross-origin', 'X-Content-Type-Options: nosniff'],
-    ...majors.map((n) => [`/winonweb/${n}.*`, 'Cache-Control: public, max-age=31536000, immutable']),
+    ...versions.slice(-90).map((v) => [`/winonweb/${v}/*`, 'Cache-Control: public, max-age=31536000, immutable']),
     ...Object.keys(tags).map((tag) => [`/winonweb/${tag}/*`, 'Cache-Control: public, max-age=600']),
   ]
     .map(([path, ...headers]) => [path, ...headers.map((h) => `  ${h}`)].join('\n'))
