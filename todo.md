@@ -47,7 +47,7 @@ To do:
 - [x] GitHub Actions: publish to npm once a release is approved, then to the CDN. Switched off until it is
       set up: [docs/releasing.md](docs/releasing.md).
 - [x] `cdn.winuihub.com` is online, with the files of each version on npm
-- [ ] The gallery at `winuihub.com/winonweb/` (in the site's own repo)
+- [x] The gallery at `winuihub.com/winonweb/` (in the site's own repo)
 - [x] Publish the first beta by hand, under npm's `beta` tag
 - [ ] Set up releases from GitHub, just before the next one ([docs/releasing.md](docs/releasing.md))
 

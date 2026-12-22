@@ -3,6 +3,8 @@
 Controls for the web that look and behave as WinUI 3's do, in any browser, on any platform and with
 any framework.
 
+**[See every control in the gallery](https://winuihub.com/winonweb/)**, with live examples, code and API.
+
 Not affiliated with Microsoft. WinUI, Windows and Fluent are Microsoft's names, used here to say what
 the controls are compared with.
 
@@ -15,7 +17,7 @@ and are checked pixel-for-pixel against the WinUI Gallery, not eyeballed from sc
 | [`@winonweb/components`](packages/components) | 0.1, thirty-nine controls | Button, HyperlinkButton, ToggleButton, CheckBox, RadioButton, ToggleSwitch, TextBox, PasswordBox, NumberBox, AutoSuggestBox, ComboBox, CalendarView, CalendarDatePicker, DatePicker, TimePicker, RatingControl, Slider, ProgressBar, ProgressRing, ToolTip, InfoBadge, InfoBar, ContentDialog, MenuFlyout, CommandBar, DropDownButton, SplitButton, ToggleSplitButton, Flyout, TeachingTip, Expander, NavigationView, TabView, SelectorBar, BreadcrumbBar, ListView, and the Community Toolkit's Segmented, SettingsCard and SettingsExpander as standard web components (Lit) |
 | [`@winonweb/react`](packages/react) | 0.1 | The controls as typed React components: `<Button>`, `<ListView>` |
 | [`@winonweb/vue`](packages/vue) | 0.1 | The controls as typed Vue components, with `v-model` and slots |
-| [`gallery`](gallery) | dev only | Every control with live examples, options, code and API, like the WinUI Gallery; built with the components |
+| [`gallery`](gallery) | [online](https://winuihub.com/winonweb/) | Every control with live examples, options, code and API, like the WinUI Gallery; built with the components |
 | [`site`](site) | dev only | Showcase of the tokens, styled only with them |
 
 ## Quick start

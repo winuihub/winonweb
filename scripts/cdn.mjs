@@ -101,7 +101,7 @@ writeFileSync(
   pre { overflow: auto; padding: 1rem; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 4px; }
 </style>
 <h1>WinOnWeb files</h1>
-<p>WinOnWeb is controls for the web that look and behave as WinUI 3's do. These files are for pages without a build.</p>
+<p><a href="https://winuihub.com/winonweb/">WinOnWeb</a> is controls for the web that look and behave as WinUI 3's do. These files are for pages without a build.</p>
 ${newest ? `<pre>${example(newest)}</pre>\n<p>Versions: ${[...versions].reverse().join(', ')}.</p>` : '<p>Nothing is released yet.</p>'}
 </html>
 `,

@@ -9,6 +9,7 @@
     "url": "git+https://github.com/winuihub/winonweb.git",
     "directory": "packages/react"
   },
+  "homepage": "https://winuihub.com/winonweb/",
   "bugs": "https://github.com/winuihub/winonweb/issues",
   "keywords": [
     "winui",

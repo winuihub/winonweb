@@ -10,7 +10,8 @@ A release goes to three places, in this order:
    made from the published packages, so a version's files never change.
 3. **GitHub**: a tag and a release, `v0.1.0-beta.1`, with the changelog's text.
 
-The gallery is part of the site winuihub.com, at `/winonweb/`. That site has its own repository.
+The gallery is part of the site winuihub.com, at `/winonweb/`. That site has its own repository, and takes a
+build of `gallery/dist`: update it there after each release.
 
 ## Before every release
 
