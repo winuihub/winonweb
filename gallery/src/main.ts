@@ -11,7 +11,7 @@ import '@winonweb/components';
 import { html, nothing, render, type TemplateResult } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { categories, controls } from './controls/index.js';
-import { categoryPage, controlPage, homePage, notFoundPage, search, searchPage } from './pages.js';
+import { categoryPage, controlPage, homePage, notFoundPage, pageFoot, search, searchPage } from './pages.js';
 import { restoreAccent, settingsPage } from './settings.js';
 import { glyph, type Category, type Control } from './types.js';
 
@@ -77,7 +77,7 @@ const route = (): string => location.hash.replace(/^#\/?/, '');
 function page(path: string): { title: string; content: TemplateResult; item: WinNavigationViewItem | null } {
   const [id, rest] = path.split('/');
   const item = items.find((i) => i.value === path) ?? items.find((i) => i.value === id) ?? null;
-  if (!id) return { title: '', content: homePage(), item };
+  if (!id) return { title: '', content: homePage(show), item };
   if (id === 'settings') return { title: 'Settings', content: settingsPage(show), item: view.settingsItem };
   const category = id === 'category' && categories.find((c) => c.id === rest);
   if (category) return { title: category.name, content: categoryPage(category), item };
@@ -91,7 +91,7 @@ function show(): void {
   const { title, content, item } = page(route());
   const searching = query.trim() !== '';
   document.title = searching ? `Search - ${SITE}` : title ? `${title} - ${SITE}` : SITE;
-  render(searching ? searchPage(query) : html`${keyed(route().split('/api')[0], content)}`, main);
+  render(html`${searching ? searchPage(query) : keyed(route().split('/api')[0], content)}${pageFoot()}`, main);
   if (searching || view.selectedItem === item) return;
   const parent = item?.parentElement;
   if (parent && parent !== view) (parent as WinNavigationViewItem).expanded = true;

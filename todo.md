@@ -51,6 +51,13 @@ To do:
 - [x] Publish the first beta by hand, under npm's `beta` tag
 - [ ] Set up releases from GitHub, just before the next one ([docs/releasing.md](docs/releasing.md))
 
+## Next: the gallery
+
+- [ ] A real page for each control (`/winonweb/navigation-view/`), because search engines take all `#/` addresses
+      for one page. Each needs its own title, description, share tags and readable text, made by the build from
+      `gallery/src/controls`, and a `sitemap.xml`. The old `#/` addresses have to go on working. Then change the
+      links in README.md, once winuihub.com has the new build.
+
 ## Next: WinUI controls
 
 - [x] ComboBox: editable

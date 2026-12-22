@@ -48,6 +48,31 @@ code {
 .home-head p {
   font: var(--win-type-body-large);
 }
+.home-links,
+.page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.page-foot {
+  margin-top: 40px;
+  padding-top: 12px;
+  border-top: 1px solid var(--win-divider-stroke-color-default);
+}
+/* The items' own padding is 12: their text lines up with the page's. */
+.home-links > :first-child,
+.page-foot > :first-child,
+.start win-selector-bar {
+  margin-inline-start: -12px;
+}
+.start win-selector-bar {
+  max-width: calc(100% + 12px);
+  margin-bottom: 8px;
+}
+.start pre + pre {
+  margin-top: 8px;
+}
 .page-bar {
   display: flex;
   align-items: center;

@@ -23,13 +23,76 @@ const cards = (list: Control[]): TemplateResult => html`<div class="cards">${rep
 
 // --- Home ----------------------------------------------------------------------------------
 
-const START: Array<[name: string, js: string, html: string]> = [
-  ['HTML, Angular and others', `import '@winonweb/tokens/index.css';\nimport '@winonweb/components';`, '<win-button appearance="accent">Save</win-button>'],
-  ['React', `import '@winonweb/tokens/index.css';\nimport { Button } from '@winonweb/react';`, '<Button appearance="accent">Save</Button>'],
-  ['Vue', `import '@winonweb/tokens/index.css';\nimport { Button } from '@winonweb/vue';`, '<Button appearance="accent">Save</Button>'],
+/** How to start, for each way to use the controls: what to run, and what to write. */
+const START: Array<{ name: string; run?: string; js?: string; html: string }> = [
+  {
+    name: 'React',
+    run: 'npm install @winonweb/react @winonweb/tokens',
+    js: `import '@winonweb/tokens/index.css'; // once, in the app\nimport { Button } from '@winonweb/react';`,
+    html: '<Button appearance="accent">Save</Button>',
+  },
+  {
+    name: 'Vue',
+    run: 'npm install @winonweb/vue @winonweb/tokens',
+    js: `import '@winonweb/tokens/index.css'; // once, in the app\nimport { Button } from '@winonweb/vue';`,
+    html: '<Button appearance="accent">Save</Button>',
+  },
+  {
+    name: 'Angular, Svelte and others',
+    run: 'npm install @winonweb/components @winonweb/tokens',
+    js: `import '@winonweb/tokens/index.css'; // once, in the app\nimport '@winonweb/components/button.js';`,
+    html: '<win-button appearance="accent">Save</win-button>',
+  },
+  {
+    name: 'Without a build',
+    html: `<link rel="stylesheet" href="https://cdn.winuihub.com/winonweb/beta/winonweb.css">
+<script type="module" src="https://cdn.winuihub.com/winonweb/beta/winonweb.js"></script>
+
+<win-button appearance="accent">Save</win-button>`,
+  },
 ];
 
-export const homePage = (): TemplateResult => html`
+const block = (label: string, code: string): TemplateResult =>
+  html`<pre class="source-code" tabindex="0" role="group" aria-label=${label}><code>${unsafeHTML(code)}</code></pre>`;
+
+/** Where to go from the gallery, at the end of every page. */
+const LINKS: Array<[text: string, href: string]> = [
+  ['GitHub', 'https://github.com/winuihub/winonweb'],
+  ['npm', 'https://www.npmjs.com/org/winonweb'],
+  ['Changelog', 'https://github.com/winuihub/winonweb/blob/main/CHANGELOG.md'],
+  ['Report a problem', 'https://github.com/winuihub/winonweb/issues'],
+  ['WinUI Hub', 'https://winuihub.com/'],
+];
+
+export const pageFoot = (): TemplateResult => html`
+  <footer class="page-foot">
+    ${LINKS.map(([text, href]) => html`<win-hyperlink-button href=${href}>${text}</win-hyperlink-button>`)}
+  </footer>
+`;
+
+/** Which of them is on show. */
+let start = START[0];
+
+const startSection = (refresh: () => void): TemplateResult => html`
+  <section class="start">
+    <h2>Get started</h2>
+    <win-selector-bar
+      aria-label="What you use"
+      .selectedIndex=${START.indexOf(start)}
+      @selectionchanged=${(e: CustomEvent) => {
+        const next = START.find((s) => s.name === e.detail.item?.value);
+        if (!next || next === start) return;
+        start = next;
+        refresh();
+      }}
+      >${START.map(({ name }) => html`<win-selector-bar-item value=${name}>${name}</win-selector-bar-item>`)}</win-selector-bar
+    >
+    ${start.run ? block('Install', start.run) : nothing}
+    ${block('Example', [start.js && highlight(start.js, 'JavaScript'), highlight(start.html, 'HTML')].filter(Boolean).join('\n\n'))}
+  </section>
+`;
+
+export const homePage = (refresh: () => void): TemplateResult => html`
   <header class="page-head home-head">
     <h1>WinOnWeb</h1>
     <p>
@@ -37,16 +100,12 @@ export const homePage = (): TemplateResult => html`
       them in React, Vue, Angular or plain HTML. This is not a Microsoft product.
     </p>
   </header>
-  <section class="start">
-    <h2>Get started</h2>
-    <p>Import the tokens once, then the controls.</p>
-    ${START.map(
-      ([name, js, markup]) => html`<h3>${name}</h3>
-        <pre class="source-code" tabindex="0" role="group" aria-label="Getting started: ${name}"><code>${unsafeHTML(
-          `${highlight(js, 'JavaScript')}\n\n${highlight(markup, 'HTML')}`,
-        )}</code></pre>`,
-    )}
-  </section>
+  <div class="home-links">
+    <win-hyperlink-button href="https://github.com/winuihub/winonweb">GitHub</win-hyperlink-button>
+    <win-hyperlink-button href="https://www.npmjs.com/org/winonweb">npm</win-hyperlink-button>
+    <win-hyperlink-button href="https://winuihub.com/">WinUI Hub</win-hyperlink-button>
+  </div>
+  ${startSection(refresh)}
   <section>
     <h2>New</h2>
     ${cards(controls.filter((c) => c.isNew))}
