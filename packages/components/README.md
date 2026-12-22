@@ -46,7 +46,7 @@ Every control in one script, and the tokens in one stylesheet:
 <win-button appearance="accent">Save</win-button>
 ```
 
-For a page that should not change by itself, write the exact version in place of `beta`: `0.1.0-beta.1`.
+For a page that should not change by itself, write the exact version in place of `beta`: `0.1.0-beta.2`.
 jsDelivr and unpkg have the same files, and you can copy the folder `dist/cdn` to a server of your own.
 
 ## Using the controls

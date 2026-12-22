@@ -3,6 +3,16 @@
 The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
 released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
 
+## 0.1.0-beta.2 (December 22, 2026)
+
+New pages on npm. The controls and the tokens are the same as in beta.1.
+
+- **READMEs** that start with what each package is, how to install it and which controls it has, with
+  examples that were tried.
+- **Corrected**: the size of all controls together (132 kB gzipped), and the list of what `v-model` binds
+  in Vue.
+- **npm's `latest`** is the newest beta until there is a stable version, so that a plain `npm install` gets it.
+
 ## 0.1.0-beta.1 (December 22, 2026)
 
 The first beta. Names and APIs may still change.

@@ -5,7 +5,8 @@ The four packages have one version. What the numbers mean is in [todo.md](../tod
 A release goes to three places, in this order:
 
 1. **npm**: `@winonweb/tokens`, `components`, `react` and `vue`. A version with a hyphen (`0.1.0-beta.1`)
-   gets the tag `beta`, others get `latest`.
+   gets the tag `beta`, others get `latest`. Until there is a stable version, `latest` moves to the new beta
+   too, because npm's pages and a plain `npm install` follow it.
 2. **cdn.winuihub.com**: files for pages without a build, one folder for each version on npm. The folders are
    made from the published packages, so a version's files never change.
 3. **GitHub**: a tag and a release, `v0.1.0-beta.1`, with the changelog's text.
@@ -16,7 +17,7 @@ build of `gallery/dist`: update it there after each release.
 ## Before every release
 
 ```sh
-npm run set-version 0.1.0-beta.2   # then date the version in CHANGELOG.md
+npm run set-version 0.1.0-beta.3   # then CHANGELOG.md, and the exact version in packages/components/README.md
 npm ci
 npm run build
 npm run check:controls
@@ -30,10 +31,9 @@ The tests have to pass on GitHub for the commit that is released. Try the packed
 reference store too (`tools/framework_apps`), and in a plain React and Vue app: that is where missing files
 and wrong types show.
 
-## The first release, by hand
+## A release by hand
 
-npm accepts a release from GitHub only for a package that exists, so the first one is published from a
-computer. After the checks above:
+This is the way until releases from GitHub are set up. After the checks above:
 
 ```sh
 npm login
@@ -46,7 +46,7 @@ npm run cdn:deploy                 # asks to sign in to Cloudflare, if this comp
 version that it accepted. A new package has only the version `0.0.0-stage` until then, which is npm's own.
 Wait for all four before `cdn:build`.
 
-Then make the GitHub release. All this was done for `0.1.0-beta.1`.
+Then make the GitHub release.
 
 ## Later releases, from GitHub
 
@@ -61,7 +61,8 @@ approval, publishes to npm, and updates the CDN. It does nothing until it is set
    setup that is not used within two days, so do this just before a release.
 4. GitHub, Settings, Variables: `RELEASES` = `on`.
 
-No npm token is stored anywhere.
+No npm token is stored anywhere. GitHub can publish but not move a tag: while there is no stable version, run
+the `npm dist-tag` commands that `publish.mjs` prints there on a computer.
 
 ## The CDN
 
