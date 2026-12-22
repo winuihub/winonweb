@@ -51,12 +51,36 @@ test('accent-derived tokens follow WinUI brush definitions', () => {
   assert.equal(D('system-fill-color-attention'), '#4cc2ff');
 });
 
+test('every token that depends on the theme is declared wherever a theme is set', () => {
+  // A build that rewrites light-dark() settles a token where it is declared: on :root alone, a
+  // theme on a part of the page would change nothing there.
+  const rules = [...dist('css/tokens.css').split('@supports not')[0].matchAll(/([^{}]*)\{([^{}]*)\}/g)];
+  const themes = rules.filter(([, selector]) => selector.includes('[data-win-theme],')).map(([, , body]) => body).join('')
+    + rules.filter(([, selector]) => selector.trim().endsWith('[data-win-theme]')).map(([, , body]) => body).join('');
+  for (const t of model.tokens) {
+    assert.equal(themes.includes(` --win-${t.name}: `), model.followsTheme(t), t.name);
+  }
+  for (const name of ['solid-background-fill-color-base', 'accent-fill-color-default', 'elevation-flyout']) assert.ok(model.followsTheme(tok(name)), name);
+  for (const name of ['accent-base', 'type-body', 'corner-radius-control']) assert.ok(!model.followsTheme(tok(name)), name);
+});
+
 test('elevation borders put the second stroke on the WinUI edge per theme', () => {
   assert.equal(L('control-elevation-border-color-bottom'), L('control-stroke-color-secondary'));
   assert.equal(L('control-elevation-border-color-top'), L('control-stroke-color-default'));
   assert.equal(D('control-elevation-border-color-top'), D('control-stroke-color-secondary'));
   assert.equal(D('control-elevation-border-color-bottom'), D('control-stroke-color-default'));
   assert.equal(L('text-control-elevation-border-color-bottom'), '#00000072');
+  for (const T of [L, D]) {
+    assert.equal(T('circle-elevation-border-color-top'), T('control-stroke-color-default'));
+    assert.equal(T('circle-elevation-border-color-bottom'), T('control-stroke-color-secondary'));
+  }
+});
+
+test('each of WinUI\'s gradient borders has a class', () => {
+  const css = dist('css/base.css');
+  for (const name of ['control', 'accent-control', 'text-control', 'circle']) {
+    assert.match(css, new RegExp(`\\.win-${name}-elevation-border \\{`), name);
+  }
 });
 
 test('type ramp matches WinUI (size / line height)', () => {

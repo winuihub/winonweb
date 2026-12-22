@@ -30,8 +30,14 @@ export interface Control {
   summary: string;
   /** What it is for, at the top of its page. */
   about: string;
-  /** The elements on its API page. */
+  /** The elements on its API page. Without any, it has none. */
   tags: string[];
+  /** The groups of theme resources to list on a page about design. */
+  resources?: string[];
+  /** Whether to list the controls that have names to restyle by. */
+  restylable?: boolean;
+  /** Whether to list the icons. */
+  icons?: boolean;
   /** More words to find it by. */
   keywords?: string;
   isNew?: boolean;

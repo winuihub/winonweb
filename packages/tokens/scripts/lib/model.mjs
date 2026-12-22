@@ -51,6 +51,8 @@ export function createModel(defs) {
     byName,
     /** True when the token's value is built from other tokens. */
     hasRefs: (t) => refsIn([t.value, t.light, t.dark]).size > 0,
+    /** True when the token, or one that it is built from, has a value for each theme. */
+    followsTheme: (t) => !!t.themed || [...refsIn([t.value])].some((name) => model.followsTheme(byName.get(name))),
     /** Raw (possibly referencing) value for a theme. */
     raw: (t, theme) => (t.themed ? t[theme] : t.value),
     /** Fully resolved value for a theme: no refs left, alphas applied. */

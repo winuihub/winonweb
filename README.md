@@ -105,9 +105,13 @@ the page, so a very long list can get slow. [What comes next](todo.md)
 
 - **Light, dark and high contrast.** They follow the system, or `<html data-win-theme="dark">`.
 - **Any accent color**, with one function: [`applyAccent('#e81123')`](packages/tokens/README.md#accent-color).
+- **WinUI's design for your own parts of an app**: its [colors](https://winuihub.com/winonweb/#/color),
+  [border brushes](https://winuihub.com/winonweb/#/borders), type, materials and shadows, found by their XAML names.
+- **Restyling with WinUI's names**: `ButtonBackgroundPointerOver` is `--win-button-background-pointer-over`.
+  [Which controls](https://winuihub.com/winonweb/#/restyling)
 - **WinUI's keyboard behavior**: arrow keys, Home and End, Escape, and focus that goes back to where it was.
 - **Real form fields.** Input controls take part in `<form>`, validation and reset.
-- **Small builds.** Only what you import: Button is 9 kB gzipped, ten common controls 39 kB, all of them 132 kB.
+- **Small builds.** Only what you import: Button is 9 kB gzipped, ten common controls 40 kB, all of them 135 kB.
 - **TypeScript types** for every property and event.
 - **Server rendering** in Next.js, Nuxt and Angular.
 - **Icons on every system**: WinUI's own on Windows, and Microsoft's Fluent UI System Icons elsewhere.

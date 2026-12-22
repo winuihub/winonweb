@@ -1,4 +1,5 @@
 import { applyAccent, DEFAULT_ACCENT } from '@winonweb/tokens/accent';
+import { applyTheme, savedTheme, type Theme } from '@winonweb/tokens/theme';
 import { html, type TemplateResult } from 'lit';
 import { glyph } from './types.js';
 
@@ -19,24 +20,8 @@ const store = {
   },
 };
 
-export type Theme = 'system' | 'light' | 'dark';
-
-const savedTheme = (): Theme => {
-  const value = store.get('theme');
-  return value === 'light' || value === 'dark' ? value : 'system';
-};
-
-function setTheme(theme: Theme): void {
-  if (theme === 'system') delete document.documentElement.dataset.winTheme;
-  else document.documentElement.dataset.winTheme = theme;
-  store.set('theme', theme);
-}
-
-/** The theme in effect. */
-export const currentTheme = (): 'light' | 'dark' => {
-  const theme = document.documentElement.dataset.winTheme;
-  return theme === 'light' || theme === 'dark' ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
+/** The same key as in the script of index.html. */
+const THEME = { key: 'gallery-theme' };
 
 /** Some of the accent colors that Windows offers. */
 const ACCENTS: Array<[name: string, color: string]> = [
@@ -62,7 +47,7 @@ export function restoreAccent(): void {
 }
 
 export function settingsPage(refresh: () => void): TemplateResult {
-  const theme = savedTheme();
+  const theme = savedTheme(THEME);
   const accent = savedAccent();
   return html`
     <header class="page-head"><h1>Settings</h1></header>
@@ -72,7 +57,7 @@ export function settingsPage(refresh: () => void): TemplateResult {
         <win-combo-box
           aria-label="App theme"
           @change=${(e: Event) => {
-            setTheme((e.target as HTMLSelectElement).value as Theme);
+            applyTheme((e.target as HTMLSelectElement).value as Theme, THEME);
             refresh();
           }}
         >

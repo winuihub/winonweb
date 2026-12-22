@@ -72,6 +72,38 @@ const style = { background: cssVars.accentFillColorDefault }; // 'var(--win-acce
 | High contrast | Automatic under `forced-colors: active` |
 | Reduced motion | Automatic: durations become `0ms` |
 
+An element with `data-win-theme` has its own set of the color tokens. Your own value for one on `:root` does not
+reach into it: set it there too.
+
+### Let people choose
+
+A settings page with light, dark and "use system setting", remembered for the next visit:
+
+```js
+import { applyTheme, savedTheme, actualTheme, onThemeChange } from '@winonweb/tokens/theme';
+
+select.value = savedTheme();                    // 'light', 'dark' or 'system'
+select.onchange = () => applyTheme(select.value);
+
+actualTheme();                                  // 'light' or 'dark', as it is now
+const stop = onThemeChange((theme) => { /* redraw a chart */ });
+```
+
+So that the wrong theme does not flash while the page loads, put this in its `<head>`:
+
+```html
+<script>
+  try {
+    const theme = localStorage.getItem('win-theme');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.winTheme = theme;
+  } catch {}
+</script>
+```
+
+A page from a server can write the same script with `themeScript()`. In Next.js, in `app/layout.tsx`:
+`<script dangerouslySetInnerHTML={{ __html: themeScript() }} />`, with `suppressHydrationWarning` on `<html>`.
+In Nuxt: `useHead({ script: [{ innerHTML: themeScript() }] })`.
+
 ### Accent color
 
 ```js
@@ -116,7 +148,24 @@ The full list is in `dist/js/tokens.d.ts`, and in `dist/json` with the light and
 
 Base styles (`base.css`, in `@layer win.base`) add type classes (`.win-body` ...
 `.win-display`), surfaces (`.win-mica`, `.win-layer`, `.win-card`, `.win-acrylic`,
-`.win-smoke`), link and selection colors, and the focus visual.
+`.win-smoke`), borders, link and selection colors, and the focus visual.
+
+[The gallery](https://winuihub.com/winonweb/#/color) shows every token in light and dark. Find one by its CSS or its
+WinUI name, and copy it for CSS or for XAML.
+
+### Borders
+
+WinUI's controls have a border with another color on one edge, from a gradient brush. No CSS color can be that, so
+each of these brushes is a class:
+
+| Class | WinUI | For |
+|---|---|---|
+| `.win-control-elevation-border` | `ControlElevationBorderBrush` | a raised control |
+| `.win-accent-control-elevation-border` | `AccentControlElevationBorderBrush` | something with an accent fill |
+| `.win-text-control-elevation-border` | `TextControlElevationBorderBrush`, and `...FocusedBrush` with the focus in it | a text field |
+| `.win-circle-elevation-border` | `CircleElevationBorderBrush` | something round |
+
+They set the border and where the fill ends. The fill, as `background-color`, and the corners are yours.
 
 ## Outputs
 
@@ -125,6 +174,7 @@ Base styles (`base.css`, in `@layer win.base`) add type classes (`.win-body` ...
 | `tokens.css` / `base.css` / `index.css` | The stylesheets (`@layer win.tokens`, `win.base`) |
 | `.` (`dist/js/tokens.mjs`) | `cssVars`, `cssNames`, resolved `light` / `dark` values, `winui` keys, `meta` |
 | `./accent` | `accentPalette`, `applyAccent`, `clearAccent`, `systemAccentColor`, `DEFAULT_ACCENT` |
+| `./theme` | `applyTheme`, `savedTheme`, `actualTheme`, `onThemeChange`, `themeScript`, `THEME_KEY` |
 | `./tokens.light.json`, `./tokens.dark.json` | W3C DTCG format, with aliases and the CSS variable and WinUI key under `$extensions` |
 
 ## Browser support
@@ -158,6 +208,7 @@ Things the Gallery measurements showed, which are easy to get wrong:
 - **Elevation edges.** Raised controls have a 1px bottom edge that differs from the other
   three sides: `--win-control-elevation-border-color{,-top,-bottom}`, and the same for
   `accent-control-` and `text-control-` (which adds `-focused-bottom`, a 2px accent line).
+  [The classes](#borders) put them together.
 - **Focus.** WinUI's focus visual is two strokes that do not overlap. Draw the 2px outer
   one as `outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer);
   outline-offset: var(--win-focus-stroke-width-inner)` and the 1px inner one as

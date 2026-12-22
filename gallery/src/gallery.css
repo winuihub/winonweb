@@ -7,6 +7,10 @@ body {
 .shell {
   height: 100dvh;
 }
+.site-name {
+  font: var(--win-type-body-strong);
+  white-space: nowrap;
+}
 .glyph {
   font-family: var(--win-font-family-icons);
 }
@@ -308,6 +312,163 @@ gallery-example {
 }
 .api-type span {
   margin-inline-start: 12px;
+}
+
+/* --- Theme resources and icons --------------------------------------------------------------- */
+
+.page-head code {
+  white-space: nowrap;
+}
+.resource-section > p {
+  max-width: 76ch;
+  margin: 0 0 12px;
+  color: var(--win-text-fill-color-secondary);
+}
+.page .resource-section h3,
+.page gallery-resources h3 {
+  margin: 24px 0 8px;
+  font: var(--win-type-body-strong);
+}
+gallery-resources {
+  display: block;
+}
+.resource-filter {
+  width: min(100%, 360px);
+}
+.resource-count {
+  min-height: 16px;
+  margin: 4px 0 0;
+  color: var(--win-text-fill-color-secondary);
+  font: var(--win-type-caption);
+}
+.resources {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--win-card-stroke-color-default);
+  border-radius: var(--win-corner-radius-control);
+  background: var(--win-card-background-fill-color-default) padding-box;
+  list-style: none;
+}
+.resources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 8px 8px 16px;
+}
+.resources li + li {
+  border-top: 1px solid var(--win-divider-stroke-color-default);
+}
+.resources .look {
+  display: flex;
+  align-items: center;
+  width: 100px;
+  min-height: 32px;
+}
+.resources .names {
+  flex: 1 1 300px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.resources .values {
+  display: grid;
+  flex: 0 1 220px;
+  min-width: 0;
+  color: var(--win-text-fill-color-secondary);
+  overflow-wrap: anywhere;
+}
+.resources .copies {
+  display: flex;
+  width: 132px;
+}
+.swatch {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 32px;
+  overflow: clip;
+  forced-color-adjust: none;
+}
+.swatch:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.swatch:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.swatch .fill,
+.swatch .line,
+.swatch .box {
+  box-sizing: border-box;
+  width: 32px;
+  height: 20px;
+  border-radius: 2px;
+}
+.swatch .line {
+  border: 2px solid;
+}
+.swatch .box {
+  background: var(--win-control-solid-fill-color-default);
+}
+.corner {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--win-accent-fill-color-default);
+  border-width: 2px 0 0 2px;
+}
+.bar {
+  height: 12px;
+  background: var(--win-accent-fill-color-default);
+}
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 8px;
+}
+.icon-tile {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 8px 8px;
+  border: 1px solid var(--win-card-stroke-color-default);
+  border-radius: var(--win-corner-radius-control);
+  background: var(--win-card-background-fill-color-default) padding-box;
+  color: var(--win-text-fill-color-primary);
+  font: var(--win-type-caption);
+}
+.icon-tile:hover {
+  background-color: var(--win-control-fill-color-secondary);
+}
+.icon-tile .glyph {
+  font-size: 20px;
+  line-height: 28px;
+}
+.icon-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.icon-tile code {
+  color: var(--win-text-fill-color-secondary);
+}
+.icon-tile code[data-copied] {
+  font-size: 0;
+}
+.icon-tile code[data-copied]::after {
+  content: 'Copied';
+  font: var(--win-type-caption);
+}
+/* An example that is one block takes the width of its frame. */
+.ramp,
+.sample > .window,
+.sample > .picture {
+  min-width: 0;
+}
+.ramp p {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* --- Settings --------------------------------------------------------------------------------- */

@@ -2,9 +2,12 @@
  * tokens.css
  *
  * Modern path: every themed color is `light-dark(<light>, <dark>)`, so a subtree follows
- * whatever `color-scheme` it is in. `data-<p>-theme` only sets color-scheme. Tokens built
- * from other tokens are re-declared on `[data-<p>-scope]`, so overriding a primitive
- * (say the accent palette) on an element re-derives everything built from it there.
+ * whatever `color-scheme` it is in, and `data-<p>-theme` sets that. The tokens that depend on
+ * the theme are re-declared on `[data-<p>-theme]` all the same: the builds of many apps (Vite,
+ * Next, Nuxt) rewrite `light-dark()` for older browsers into variables, which are settled where
+ * a token is declared and not where it is used. Tokens built from other tokens are re-declared
+ * on `[data-<p>-scope]`, so overriding a primitive (say the accent palette) on an element
+ * re-derives everything built from it there.
  *
  * Legacy path (no light-dark(): Safari < 17.5, Chrome < 123, Firefox < 120): themed
  * tokens are declared per theme with selectors instead.
@@ -47,9 +50,12 @@ export function emitCss(model, { prefix, banner }) {
   const literal = all.filter((t) => !model.hasRefs(t));
   const derived = all.filter((t) => model.hasRefs(t));
   const themed = all.filter((t) => t.themed);
+  const follows = (t) => model.followsTheme(t);
+  const constant = (t) => !model.followsTheme(t);
   const motion = all.filter((t) => t.reducedMotion !== undefined);
   const hc = all.filter((t) => t.hc !== undefined);
   const theme = (name) => `[data-${prefix}-theme="${name}"]`;
+  const anyTheme = `[data-${prefix}-theme]`;
   const scope = `[data-${prefix}-scope]`;
   const L = `${prefix}.tokens`;
 
@@ -77,10 +83,14 @@ ${faces}
   :root {
     color-scheme: light dark;
   }
-${rule(':root', literal, modern)}
+${rule(':root', literal.filter(constant), modern)}
+
+  /* A value for each theme. */
+${rule(`:root,\n  ${anyTheme}`, literal.filter(follows), modern)}
 
   /* Built from other tokens: re-derived wherever a primitive is overridden. */
-${rule(`:root,\n  ${scope}`, derived, modern)}
+${rule(`:root,\n  ${scope}`, derived.filter(constant), modern)}
+${rule(`:root,\n  ${anyTheme},\n  ${scope}`, derived.filter(follows), modern)}
 
   ${theme('light')} { color-scheme: light; }
   ${theme('dark')} { color-scheme: dark; }
@@ -108,7 +118,7 @@ ${rule(`${theme('dark')},\n    ${theme('dark')} ${scope}`, themed, perTheme('dar
 /* Windows high contrast and other forced-colors modes. */
 @layer ${L} {
   @media (forced-colors: active) {
-${rule(`:root,\n    [data-${prefix}-theme],\n    ${scope}`, hc, (t) => decl(t, t.hc), '    ')}
+${rule(`:root,\n    ${anyTheme},\n    ${scope}`, hc, (t) => decl(t, t.hc), '    ')}
   }
 }
 `.replace(/\n{3,}/g, '\n\n');

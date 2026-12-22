@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 
 /**
  * WinUI NavigationViewItem and its presenters (generic.xaml, WinAppSDK WinUI 2.3.9):
@@ -35,9 +36,9 @@ export const navigationViewItemStyles = css`
   }
 
   .row {
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
-    --_indicator: var(--win-accent-fill-color-default);
+    --_bg: ${brush('navigation-view-item-background', 'subtle-fill-color-transparent')};
+    --_fg: ${brush('navigation-view-item-foreground', 'text-fill-color-primary')};
+    --_indicator: ${brush('navigation-view-selection-indicator-foreground', 'accent-fill-color-default')};
     position: relative;
     display: flex;
     align-items: center;
@@ -255,36 +256,61 @@ export const navigationViewItemStyles = css`
 
   /* --- States --- */
 
+  .top,
+  .overflow {
+    --_fg: ${brush('top-navigation-view-item-foreground', 'text-fill-color-primary')};
+  }
   .selected {
-    --_bg: var(--win-subtle-fill-color-secondary);
+    --_bg: ${brush('navigation-view-item-background-selected', 'subtle-fill-color-secondary')};
+    --_fg: ${brush('navigation-view-item-foreground-selected', 'text-fill-color-primary')};
   }
   .row:hover {
-    --_bg: var(--win-subtle-fill-color-secondary);
+    --_bg: ${brush('navigation-view-item-background-pointer-over', 'subtle-fill-color-secondary')};
+    --_fg: ${brush('navigation-view-item-foreground-pointer-over', 'text-fill-color-primary')};
   }
   .selected:hover {
-    --_bg: var(--win-subtle-fill-color-tertiary);
+    --_bg: ${brush('navigation-view-item-background-selected-pointer-over', 'subtle-fill-color-tertiary')};
+    --_fg: ${brush('navigation-view-item-foreground-selected-pointer-over', 'text-fill-color-primary')};
   }
   .row.pressed {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
+    --_bg: ${brush('navigation-view-item-background-pressed', 'subtle-fill-color-tertiary')};
+    --_fg: ${brush('navigation-view-item-foreground-pressed', 'text-fill-color-secondary')};
   }
   .selected.pressed {
-    --_bg: var(--win-subtle-fill-color-secondary);
+    --_bg: ${brush('navigation-view-item-background-selected-pressed', 'subtle-fill-color-secondary')};
+    --_fg: ${brush('navigation-view-item-foreground-selected-pressed', 'text-fill-color-secondary')};
   }
-  .top.selected,
-  .top.selected:hover,
+  .top:hover {
+    --_bg: ${brush('top-navigation-view-item-background-pointer-over', 'subtle-fill-color-secondary')};
+    --_fg: ${brush('top-navigation-view-item-foreground-pointer-over', 'text-fill-color-primary')};
+  }
+  .top.pressed {
+    --_bg: ${brush('top-navigation-view-item-background-pressed', 'subtle-fill-color-tertiary')};
+    --_fg: ${brush('top-navigation-view-item-foreground-pressed', 'text-fill-color-secondary')};
+  }
+  .top.selected {
+    --_bg: ${brush('top-navigation-view-item-background-selected', 'subtle-fill-color-transparent')};
+    --_fg: ${brush('top-navigation-view-item-foreground-selected', 'text-fill-color-primary')};
+  }
+  .top.selected:hover {
+    --_bg: ${brush('top-navigation-view-item-background-selected-pointer-over', 'subtle-fill-color-transparent')};
+    --_fg: ${brush('top-navigation-view-item-foreground-selected-pointer-over', 'text-fill-color-primary')};
+  }
   .top.selected.pressed {
-    --_bg: var(--win-subtle-fill-color-transparent);
+    --_bg: ${brush('top-navigation-view-item-background-selected-pressed', 'subtle-fill-color-transparent')};
+    --_fg: ${brush('top-navigation-view-item-foreground-selected-pressed', 'text-fill-color-secondary')};
   }
   .row.disabled {
-    --_bg: var(--win-subtle-fill-color-transparent);
+    --_bg: ${brush('navigation-view-item-background-disabled', 'subtle-fill-color-transparent')};
   }
+  /* WinUI's disabled item on the left is the one at rest, at this opacity. */
   .left.disabled {
+    --_fg: ${brush('navigation-view-item-foreground', 'text-fill-color-primary')};
     opacity: 0.3;
   }
   .top.disabled,
   .overflow.disabled {
-    --_fg: var(--win-text-fill-color-disabled);
+    --_fg: ${brush('top-navigation-view-item-foreground-disabled', 'text-fill-color-disabled')};
   }
 
   /* --- Children --- */
@@ -339,7 +365,7 @@ export const navigationViewItemHeaderStyles = css`
     overflow: hidden;
     font-weight: var(--win-font-weight-semibold);
     line-height: var(--win-text-block-line-height, 1.330078);
-    color: var(--win-text-fill-color-secondary);
+    color: ${brush('navigation-view-item-header-foreground', 'text-fill-color-secondary')};
     white-space: nowrap;
   }
   .text {
@@ -385,10 +411,11 @@ export const navigationViewItemSeparatorStyles = css`
     height: 1px;
     margin: 3px 0 4px;
     margin-inline-start: var(--_indent, 0px);
-    background-color: var(--win-divider-stroke-color-default);
+    background-color: ${brush('navigation-view-item-separator-foreground', 'divider-stroke-color-default')};
   }
   :host(:state(top)) {
     align-self: center;
+    background-color: ${brush('top-navigation-view-item-separator-foreground', 'divider-stroke-color-default')};
     width: 1px;
     height: 24px;
     margin: 0;

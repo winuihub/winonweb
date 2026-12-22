@@ -77,6 +77,9 @@ earlier controls taught. `REF` is the reference store, `../../ref/winui3` from t
   `font-variation-settings: 'opsz' 8.25`.
 - **Elevation borders.** The darker edge is at the bottom in light and at the top in dark. For accent
   surfaces it is at the bottom in both.
+- **Names of brushes.** An app can restyle a control by WinUI's keys. Set every brush of every state with `brush()` or
+  `brushes()` (`src/base/brushes.ts`), with the key that the template uses in that state. The build lists them in
+  `custom-elements.json`, and the API page shows them.
 - **Root values win.** A few keys are in `generic.xaml` twice; the one at the root is live. See `REF/README.md`.
 - **Presenters.** Some items (ListViewItem, GridViewItem) are drawn in C++ by a presenter, which does not
   use every brush that its template sets. Compare each state with a capture.

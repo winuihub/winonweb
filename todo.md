@@ -152,11 +152,22 @@ Taken from WinUI's templates and source, not yet compared with the running Galle
 - [ ] Angular type declarations from the manifest
 - [x] Docs site: the gallery, with a page for each control
 - [ ] Gallery: more examples on the nineteen pages that have only one
-- [ ] Gallery: the tokens (color, type, icons) as a section of its own, in place of `site`
+- [x] Gallery: the tokens (color, type, icons) as a section of its own
+- [ ] Remove `site`, which the gallery's section Design replaces
 - [ ] Visual regression tests against the Gallery captures
 - [x] axe accessibility checks: `npm run check:a11y`, also on GitHub
 - [ ] An hour with Narrator and [the checklist](docs/screen-reader.md), by a person. Then NVDA and VoiceOver.
 - [ ] Keyboard and screen-reader tests for every control
+
+## Beyond controls
+
+What else a WinUI app is made of. The colors, border brushes, type, materials, shadows and the remembered theme are done.
+
+- [ ] Restyling names (WinUI's lightweight styling) for the other controls. The buttons, the text boxes and
+      NavigationView have them: `src/base/brushes.ts`.
+- [ ] Motion: page transitions, and lists whose items move. To be measured in the Gallery first.
+- [ ] Icons by name, and more of them outside Windows
+- [ ] A title bar, and WinUI's thin scroll bars for a page's own content
 
 ## Versioning
 

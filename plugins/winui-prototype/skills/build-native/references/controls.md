@@ -1,6 +1,6 @@
 # WinUI's names
 
-For WinOnWeb 0.1.0-beta.2. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.3. Written by a script: do not edit.
 
 What is not listed has the same name in WinUI, in capitals: `pane-title` is `PaneTitle`.
 Values too: `left-compact` is `LeftCompact`. "Inverted" means that the web attribute turns the property off:

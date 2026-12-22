@@ -1,4 +1,5 @@
 import { css, unsafeCSS } from 'lit';
+import { ACCENT_CONTROL_ELEVATION, brush, brushes } from '../base/brushes.js';
 import { splitButtonStyles } from '../split-button/split-button.styles.js';
 
 /** When a half shows hover and press of its own, as in split-button.styles.ts. */
@@ -18,34 +19,29 @@ const perHalf = unsafeCSS(':not(:disabled):not(:state(open)):not(:state(dismissi
  */
 const checkedStyles = css`
   :host([checked]:not(:disabled)) :is(.primary, .secondary) {
-    --_bg: var(--win-accent-fill-color-default);
-    --_fg: var(--win-text-on-accent-fill-color-primary);
-    --_border-top: var(--win-accent-control-elevation-border-color);
-    --_border-side: var(--win-accent-control-elevation-border-color);
-    --_border-bottom: var(--win-accent-control-elevation-border-color-bottom);
-    --_divider: var(--win-control-stroke-color-on-accent-tertiary);
+    ${brushes('split-button', 'checked', 'accent-fill-color-default', 'text-on-accent-fill-color-primary', ACCENT_CONTROL_ELEVATION)}
+    --_divider: ${brush('split-button-border-brush-checked-divider', 'control-stroke-color-on-accent-tertiary')};
   }
 
   :host([checked]${perHalf}) :is(.primary, .secondary):hover {
-    --_bg: var(--win-accent-fill-color-secondary);
-    --_fg: var(--win-text-on-accent-fill-color-primary);
+    --_bg: ${brush('split-button-background-checked-pointer-over', 'accent-fill-color-secondary')};
+    --_fg: ${brush('split-button-foreground-checked-pointer-over', 'text-on-accent-fill-color-primary')};
+    --_border-top: ${brush('split-button-border-brush-checked', 'accent-control-elevation-border-color')};
+    --_border-side: ${brush('split-button-border-brush-checked', 'accent-control-elevation-border-color')};
+    --_border-bottom: ${brush('split-button-border-brush-checked', 'accent-control-elevation-border-color-bottom')};
   }
   :host([checked]${perHalf}) :is(.primary, .secondary):active {
-    --_bg: var(--win-accent-fill-color-tertiary);
-    --_fg: var(--win-text-on-accent-fill-color-secondary);
-    --_border-top: var(--win-accent-control-elevation-border-color);
-    --_border-side: var(--win-accent-control-elevation-border-color);
-    --_border-bottom: var(--win-accent-control-elevation-border-color-bottom);
+    --_bg: ${brush('split-button-background-checked-pressed', 'accent-fill-color-tertiary')};
+    --_fg: ${brush('split-button-foreground-checked-pressed', 'text-on-accent-fill-color-secondary')};
+    --_border-top: ${brush('split-button-border-brush-checked', 'accent-control-elevation-border-color')};
+    --_border-side: ${brush('split-button-border-brush-checked', 'accent-control-elevation-border-color')};
+    --_border-bottom: ${brush('split-button-border-brush-checked', 'accent-control-elevation-border-color-bottom')};
   }
 
   :host([checked]:state(open):not(:disabled)) :is(.primary, .secondary),
   :host([checked]:state(pressed):not(:disabled)) :is(.primary, .secondary),
   :host([checked]:state(touch-pressed):not(:disabled)) :is(.primary, .secondary) {
-    --_bg: var(--win-accent-fill-color-tertiary);
-    --_fg: var(--win-text-on-accent-fill-color-secondary);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
+    ${brushes('split-button', 'checked-pressed', 'accent-fill-color-tertiary', 'text-on-accent-fill-color-secondary', 'control-fill-color-transparent')}
   }
 
   @media (forced-colors: active) {

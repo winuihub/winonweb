@@ -1,4 +1,4 @@
-{"version":"0.1.0-beta.2","elements":{
+{"version":"0.1.0-beta.3","elements":{
 "win-auto-suggest-box-item":{"attributes":["value"],"flags":[],"slots":[],"events":[]},
 "win-auto-suggest-box":{"attributes":["autocomplete","description","disabled","header","inputmode","label","maxlength","minlength","name","open","pattern","placeholder","query-icon","query-label","readonly","required","text-member-path","value"],"flags":["open","readonly","required","disabled"],"slots":["query-icon","header","description"],"events":["input","textchanged","querysubmitted","suggestionchosen","open","close","change"]},
 "win-breadcrumb-bar-item":{"attributes":["disabled","download","href","name","rel","target","value"],"flags":["disabled"],"slots":[],"events":["click"]},
@@ -12,7 +12,7 @@
 "win-app-bar-button":{"attributes":["accelerator","disabled","dynamic-overflow-order","icon","label","label-position","name"],"flags":["disabled"],"slots":["icon"],"events":["click"]},
 "win-app-bar-separator":{"attributes":["dynamic-overflow-order"],"flags":[],"slots":[],"events":[]},
 "win-app-bar-toggle-button":{"attributes":["accelerator","checked","disabled","dynamic-overflow-order","icon","label","label-position","name","value"],"flags":["checked","disabled"],"slots":["icon"],"events":["input","change","click"]},
-"win-command-bar":{"attributes":["closed-display-mode","default-label-position","more-label","no-dynamic-overflow","open","overflow-button-visibility","sticky"],"flags":["open","sticky","no-dynamic-overflow"],"slots":["secondary","content"],"events":["open","close"]},
+"win-command-bar":{"attributes":["closed-display-mode","default-label-position","more-label","no-dynamic-overflow","open","overflow-button-visibility","see-less-label","see-more-label","sticky"],"flags":["open","sticky","no-dynamic-overflow"],"slots":["secondary","content"],"events":["open","close"]},
 "win-content-dialog":{"attributes":["close-button-text","default-button","full-size","heading","open","primary-button-disabled","primary-button-text","secondary-button-disabled","secondary-button-text"],"flags":["open","primary-button-disabled","secondary-button-disabled","full-size","_hasHeadingSlot"],"slots":["heading"],"events":["opened","closed","primarybuttonclick","secondarybuttonclick","closebuttonclick","closing"]},
 "win-date-picker":{"attributes":["day-format","disabled","header","label","max-year","min-year","month-format","name","no-day","no-month","no-year","open","required","value","year-format"],"flags":["no-day","no-month","no-year","open","required","disabled"],"slots":["header"],"events":["input","change","open","close"]},
 "win-drop-down-button":{"attributes":["disabled","name"],"flags":["disabled"],"slots":["flyout"],"events":["click"]},

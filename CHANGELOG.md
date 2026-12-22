@@ -3,11 +3,27 @@
 The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
 released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
 
-## Unreleased
+## 0.1.0-beta.3 (December 23, 2026)
 
+More of WinUI than its controls: border brushes, restyling by WinUI's names and a theme that is remembered. Also a
+plugin for coding agents, and the first fixes to the controls. Nothing is renamed or removed.
+
+- **Border brushes** for elements of your own, as classes: `win-control-elevation-border`,
+  `win-accent-control-elevation-border`, `win-text-control-elevation-border`, with the accent edge while it has the
+  focus, and `win-circle-elevation-border`.
+- **Restyling a control** by WinUI's names (lightweight styling): `ButtonBackgroundPointerOver` is
+  `--win-button-background-pointer-over`, on one control, a part of the page or the whole app. 177 names, for the
+  buttons, the text boxes and NavigationView. Other controls follow.
+- **Light, dark or system, remembered**: `@winonweb/tokens/theme` has `applyTheme`, `savedTheme`, `actualTheme`,
+  `onThemeChange` and `themeScript`, which keeps the wrong theme from flashing while a page loads.
+- **The gallery** has a section Design: color, borders, typography, materials, corners and shadows, spacing, motion,
+  icons and restyling. The search finds every theme resource by its CSS or its XAML name, to copy for either.
 - **A plugin for coding agents**, `winui-prototype`, from this repository: its skill `prototype` turns an idea
   into a clickable page, and `build-native` turns that page into a WinUI 3 app. See the
   [README](README.md#from-a-web-prototype-to-native-winui).
+- **A theme on a part of the page** (`data-win-theme` on any element) works in production builds. Vite, Next and Nuxt
+  rewrite the tokens for older browsers, and it did nothing there, nor in the file for CDNs or in the gallery's
+  "Show in dark". If you set your own value for a color token on `:root`, set it on such an element too.
 - **CommandBar**: WinUI's tooltips. The "..." button says "See more" or "See less" (`see-more-label` and
   `see-less-label`), and a command in the bar with an `accelerator` says it too: "Add (Ctrl+N)". A tooltip of your
   own on a command goes first.
@@ -19,6 +35,8 @@ released together, with the same version. [todo.md](todo.md#versioning) says wha
 - **MenuFlyout, ComboBox and NumberBox**: the shadow shows through the border of the menu, list or popup, as in
   WinUI. The border is now part of its shadow, so `::part(menu)`, `::part(listbox)` and `::part(popup)` have a
   `box-shadow` where they had a `border`.
+- **NavigationView**: text in the slots `pane-header`, `pane-custom-content` and `pane-footer` no longer disappears
+  while the pane is open over the page.
 - **InfoBar and TeachingTip**: the corners of the close button's focus ring are as round as WinUI's.
 
 ## 0.1.0-beta.2 (December 22, 2026)

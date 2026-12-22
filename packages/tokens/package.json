@@ -1,6 +1,6 @@
 {
   "name": "@winonweb/tokens",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "WinUI 3's design tokens as CSS variables: the colors, type, spacing and motion of Windows 11 apps, in light, dark and high contrast.",
   "type": "module",
   "license": "MIT",
@@ -42,6 +42,10 @@
     "./accent": {
       "types": "./dist/js/accent.d.ts",
       "default": "./dist/js/accent.mjs"
+    },
+    "./theme": {
+      "types": "./dist/js/theme.d.ts",
+      "default": "./dist/js/theme.mjs"
     },
     "./tokens.light.json": "./dist/json/tokens.light.json",
     "./tokens.dark.json": "./dist/json/tokens.dark.json",

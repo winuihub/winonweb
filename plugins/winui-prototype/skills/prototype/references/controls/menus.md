@@ -1,6 +1,6 @@
 # Menus and toolbars
 
-For WinOnWeb 0.1.0-beta.2. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.3. Written by a script: do not edit.
 
 ## CommandBar
 
@@ -27,7 +27,7 @@ Use a command bar for the commands of a page or of what is selected in it. The m
 
 - `label`: The text of the command. It is also its accessible name.
 - `icon`: A Segoe Fluent Icons glyph, such as `&#xE710;` for Add. The `icon` slot overrides it.
-- `accelerator`: Shortcut text shown in the "..." menu, such as "Ctrl+N". It is display only.
+- `accelerator`: Shortcut text, such as "Ctrl+N": shown in the "..." menu, and in a tooltip on the bar, "Add (Ctrl+N)", unless the command has a tooltip of its own. It is display only.
 - `label-position`: `collapsed` hides the label in the bar whatever the bar's `default-label-position`. One of `default`, `collapsed`. Default 'default'.
 - `dynamic-overflow-order`: When the bar is too narrow, the order in which commands go into the "..." menu: 1 first, then 2, and so on; commands with the same number go together. Commands without one go last, from the end of the bar.
 - event `click`: The command was chosen, by pointer, Enter or Space. A command bar closes.
@@ -40,7 +40,7 @@ Use a command bar for the commands of a page or of what is selected in it. The m
 - method `toggle()`: Turn it on or off as a click would, and fire input and change.
 - `label`: The text of the command. It is also its accessible name.
 - `icon`: A Segoe Fluent Icons glyph, such as `&#xE710;` for Add. The `icon` slot overrides it.
-- `accelerator`: Shortcut text shown in the "..." menu, such as "Ctrl+N". It is display only.
+- `accelerator`: Shortcut text, such as "Ctrl+N": shown in the "..." menu, and in a tooltip on the bar, "Add (Ctrl+N)", unless the command has a tooltip of its own. It is display only.
 - `label-position`: `collapsed` hides the label in the bar whatever the bar's `default-label-position`. One of `default`, `collapsed`. Default 'default'.
 - `dynamic-overflow-order`: When the bar is too narrow, the order in which commands go into the "..." menu: 1 first, then 2, and so on; commands with the same number go together. Commands without one go last, from the end of the bar.
 - event `input`: The user turned it on or off.
@@ -54,8 +54,8 @@ Use a command bar for the commands of a page or of what is selected in it. The m
 
 ```html
 <win-command-bar aria-label="Document">
-  <win-app-bar-button icon="&#xE710;" label="Add"></win-app-bar-button>
-  <win-app-bar-button icon="&#xE70F;" label="Edit"></win-app-bar-button>
+  <win-app-bar-button icon="&#xE710;" label="Add" accelerator="Ctrl+N"></win-app-bar-button>
+  <win-app-bar-button icon="&#xE70F;" label="Edit" accelerator="Ctrl+E"></win-app-bar-button>
   <win-app-bar-button icon="&#xE72D;" label="Share"></win-app-bar-button>
   <win-app-bar-separator></win-app-bar-separator>
   <win-app-bar-toggle-button icon="&#xE8DD;" label="Bold"></win-app-bar-toggle-button>

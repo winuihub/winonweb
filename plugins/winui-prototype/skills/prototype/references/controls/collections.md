@@ -1,6 +1,6 @@
 # Collections
 
-For WinOnWeb 0.1.0-beta.2. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.3. Written by a script: do not edit.
 
 ## ListView
 

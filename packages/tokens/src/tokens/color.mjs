@@ -114,6 +114,13 @@ if (edges.control.light !== 'bottom' || edges.control.dark !== 'top' || edges.ac
   || edges.accent.dark !== 'bottom' || edges.text.light !== 'bottom' || edges.text.dark !== 'bottom') {
   throw new Error(`WinUI elevation border edges changed: ${JSON.stringify(edges)}; revisit color.mjs`);
 }
+// The circle's goes over the whole height: the first color to the middle, the second from 70%.
+for (const theme of ['light', 'dark']) {
+  const { mappingMode, flippedY, stops } = gradients.CircleElevationBorderBrush[theme];
+  const at = Object.fromEntries(stops.map((s) => [s.color, s.offset]));
+  if (mappingMode !== 'RelativeToBoundingBox' || flippedY || at.ControlStrokeColorDefault !== 0.5 || at.ControlStrokeColorSecondary !== 0.7)
+    throw new Error(`WinUI CircleElevationBorderBrush changed (${theme}); revisit color.mjs and base.css`);
+}
 
 const elevation = (name, winui, value, description) => ({
   name, group: ['color', 'elevation-border'], type: 'color', ...value, winui, description,
@@ -137,6 +144,10 @@ const elevationBorders = [
     { value: ref('control-strong-stroke-color-default') }, 'Text input border: bottom edge (1px).'),
   elevation('text-control-elevation-border-color-focused-bottom', 'TextControlElevationBorderFocusedBrush',
     { value: ref('accent-fill-color-default') }, 'Focused text input: bottom edge (2px).'),
+  elevation('circle-elevation-border-color-top', 'CircleElevationBorderBrush',
+    { value: ref('control-stroke-color-default') }, 'Circle border: upper half. The class win-circle-elevation-border draws the whole.'),
+  elevation('circle-elevation-border-color-bottom', 'CircleElevationBorderBrush',
+    { value: ref('control-stroke-color-secondary') }, 'Circle border: from 70% down.'),
 ];
 
 // --- Shadow colors ------------------------------------------------------------------

@@ -46,7 +46,7 @@ Every control in one script, and the tokens in one stylesheet:
 <win-button appearance="accent">Save</win-button>
 ```
 
-For a page that should not change by itself, write the exact version in place of `beta`: `0.1.0-beta.2`.
+For a page that should not change by itself, write the exact version in place of `beta`: `0.1.0-beta.3`.
 jsDelivr and unpkg have the same files, and you can copy the folder `dist/cdn` to a server of your own.
 
 ## Using the controls
@@ -58,8 +58,29 @@ jsDelivr and unpkg have the same files, and you can copy the folder `dist/cdn` t
 - **Forms**: the input controls have `name` and `value`, take part in validation, and are reset with
   their form.
 - **Theme**: it follows the system. `<html data-win-theme="dark">` sets it. High contrast works by itself.
+  [`@winonweb/tokens/theme`](https://www.npmjs.com/package/@winonweb/tokens#let-people-choose) remembers what someone chose.
 - **Types**: `document.querySelector('win-button')` is a `WinButton`.
-- `custom-elements.json` describes every property, event, slot and CSS part, for editors and tools.
+- `custom-elements.json` describes every property, event, slot, CSS part and CSS property, for editors and tools.
+
+## Restyling a control
+
+WinUI's lightweight styling, with WinUI's names: `ButtonBackgroundPointerOver` is `--win-button-background-pointer-over`.
+Set them on one control, on a part of the page, or on `:root` for the whole app:
+
+```css
+.danger {
+  --win-button-foreground: var(--win-system-fill-color-critical);
+  --win-button-foreground-pointer-over: var(--win-system-fill-color-critical);
+  --win-button-foreground-pressed: var(--win-system-fill-color-critical);
+}
+```
+
+As in WinUI, each state has its own: the color at rest does not change the one under the pointer. For a color per theme
+use `light-dark(#fff, #000)`. High contrast keeps the colors of the system.
+
+The buttons (Button, ToggleButton, HyperlinkButton, DropDownButton, SplitButton, ToggleSplitButton), the text boxes
+(TextBox, PasswordBox, NumberBox, AutoSuggestBox) and NavigationView have such names. Each control's API page in
+[the gallery](https://winuihub.com/winonweb/#/restyling) lists its own. For the others there is `::part()`.
 
 ## Controls
 

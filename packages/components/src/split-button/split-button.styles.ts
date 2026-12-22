@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, brushes, CONTROL_ELEVATION } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -60,10 +61,7 @@ export const splitButtonStyles = css`
     position: relative;
     display: flex;
     align-items: center;
-    --_bg: var(--win-control-fill-color-default);
-    --_border-top: var(--win-control-elevation-border-color-top);
-    --_border-side: var(--win-control-elevation-border-color);
-    --_border-bottom: var(--win-control-elevation-border-color-bottom);
+    ${brushes('split-button', '', 'control-fill-color-default', 'text-fill-color-primary', CONTROL_ELEVATION)}
     --_clip: border-box;
     background-color: var(--_bg);
     background-clip: var(--_clip);
@@ -95,7 +93,6 @@ export const splitButtonStyles = css`
     border-inline-end: var(--win-stroke-width-default) solid transparent;
     border-start-start-radius: var(--win-corner-radius-control);
     border-end-start-radius: var(--win-corner-radius-control);
-    --_fg: var(--win-text-fill-color-primary);
   }
   .primary::after {
     border-inline-end-width: 0;
@@ -109,7 +106,7 @@ export const splitButtonStyles = css`
     bottom: 0;
     inset-inline-end: calc(-1 * var(--win-stroke-width-default));
     width: var(--win-stroke-width-default);
-    background: var(--_divider, var(--win-control-stroke-color-default));
+    background: var(--_divider, ${brush('split-button-border-brush-divider', 'control-stroke-color-default')});
     pointer-events: none;
   }
   /* A ContentPresenter's text does not wrap (TextWrapping NoWrap). */
@@ -132,7 +129,7 @@ export const splitButtonStyles = css`
     padding-inline-end: 12px;
     border-start-end-radius: var(--win-corner-radius-control);
     border-end-end-radius: var(--win-corner-radius-control);
-    --_fg: var(--win-text-fill-color-secondary);
+    --_fg: ${brush('split-button-foreground-secondary', 'text-fill-color-secondary')};
   }
   .secondary::after {
     border-inline-start-width: 0;
@@ -150,26 +147,14 @@ export const splitButtonStyles = css`
 
   /* --- One half under the pointer (not with touch, not while the menu is open) ---- */
 
-  :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .primary:hover {
-    --_bg: var(--win-control-fill-color-secondary);
+  :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):hover {
+    ${brushes('split-button', 'pointer-over', 'control-fill-color-secondary', 'text-fill-color-primary', CONTROL_ELEVATION)}
   }
-  :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .primary:active {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-  }
-  :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .secondary:hover {
-    --_bg: var(--win-control-fill-color-secondary);
-    --_fg: var(--win-text-fill-color-primary);
+  :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):active {
+    ${brushes('split-button', 'pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')}
   }
   :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .secondary:active {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-tertiary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+    --_fg: ${brush('split-button-foreground-secondary-pressed', 'text-fill-color-tertiary')};
   }
 
   /* --- Both halves: FlyoutOpen, TouchPressed -------------------------------------- */
@@ -177,20 +162,12 @@ export const splitButtonStyles = css`
   :host(:state(open):not(:disabled)) :is(.primary, .secondary),
   :host(:state(pressed):not(:disabled)) :is(.primary, .secondary),
   :host(:state(touch-pressed):not(:disabled)) :is(.primary, .secondary) {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-  }
-  :host(:state(open):not(:disabled)) .primary,
-  :host(:state(pressed):not(:disabled)) .primary,
-  :host(:state(touch-pressed):not(:disabled)) .primary {
-    --_fg: var(--win-text-fill-color-secondary);
+    ${brushes('split-button', 'pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')}
   }
   :host(:state(open):not(:disabled)) .secondary,
   :host(:state(pressed):not(:disabled)) .secondary,
   :host(:state(touch-pressed):not(:disabled)) .secondary {
-    --_fg: var(--win-text-fill-color-tertiary);
+    --_fg: ${brush('split-button-foreground-secondary-pressed', 'text-fill-color-tertiary')};
   }
 
   /*
@@ -198,11 +175,7 @@ export const splitButtonStyles = css`
    * ControlFillColorDisabled, so the divider column has no fill under it.
    */
   :host(:disabled) :is(.primary, .secondary) {
-    --_bg: var(--win-control-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+    ${brushes('split-button', 'disabled', 'control-fill-color-disabled', 'text-fill-color-disabled', 'control-stroke-color-default')}
   }
   :host(:disabled) .primary {
     --_clip: padding-box;

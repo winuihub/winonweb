@@ -1,12 +1,13 @@
 import { css } from 'lit';
-import { buttonStyles } from '../button/button.styles.js';
+import { ACCENT_CONTROL_ELEVATION, brushes, CONTROL_ELEVATION } from '../base/brushes.js';
+import { buttonBoxStyles, buttonForcedColors, standardButtonStates } from '../button/button.styles.js';
 
 /**
  * WinUI DefaultToggleButtonStyle (generic.xaml, WinAppSDK WinUI 2.3.9).
  *
- * Unchecked and Indeterminate use the Button brushes (ToggleButton{Background|Foreground|
- * BorderBrush}[PointerOver|Pressed|Disabled] resolve to the same keys), so the standard
- * button rules apply as they are. Checked is the accent button:
+ * Unchecked and Indeterminate look as Button does, each with brushes of its own
+ * (ToggleButton{Background|Foreground|BorderBrush}[Indeterminate][PointerOver|Pressed|
+ * Disabled]). Checked is the accent button:
  *
  *   Checked              AccentFillColorDefault   / TextOnAccentFillColorPrimary   / AccentControlElevationBorder
  *   CheckedPointerOver   AccentFillColorSecondary / TextOnAccentFillColorPrimary   / AccentControlElevationBorder
@@ -19,31 +20,33 @@ import { buttonStyles } from '../button/button.styles.js';
  * outer pixel shows the page).
  */
 const toggleButtonCheckedStyles = css`
+  :host([indeterminate]) {
+    ${brushes('toggle-button', 'indeterminate', 'control-fill-color-default', 'text-fill-color-primary', CONTROL_ELEVATION)}
+  }
+  :host([indeterminate]:hover:not(:disabled)) {
+    ${brushes('toggle-button', 'indeterminate-pointer-over', 'control-fill-color-secondary', 'text-fill-color-primary', CONTROL_ELEVATION)}
+  }
+  :host([indeterminate]:active:not(:disabled)),
+  :host([indeterminate]:state(pressed):not(:disabled)) {
+    ${brushes('toggle-button', 'indeterminate-pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')}
+  }
+  :host([indeterminate]:disabled) {
+    ${brushes('toggle-button', 'indeterminate-disabled', 'control-fill-color-disabled', 'text-fill-color-disabled', 'control-stroke-color-default')}
+  }
+
   :host([checked]:not([indeterminate])) {
-    --_bg: var(--win-accent-fill-color-default);
-    --_fg: var(--win-text-on-accent-fill-color-primary);
-    --_border-top: var(--win-accent-control-elevation-border-color);
-    --_border-side: var(--win-accent-control-elevation-border-color);
-    --_border-bottom: var(--win-accent-control-elevation-border-color-bottom);
+    ${brushes('toggle-button', 'checked', 'accent-fill-color-default', 'text-on-accent-fill-color-primary', ACCENT_CONTROL_ELEVATION)}
     --_clip: border-box;
   }
   :host([checked]:not([indeterminate]):hover:not(:disabled)) {
-    --_bg: var(--win-accent-fill-color-secondary);
+    ${brushes('toggle-button', 'checked-pointer-over', 'accent-fill-color-secondary', 'text-on-accent-fill-color-primary', ACCENT_CONTROL_ELEVATION)}
   }
   :host([checked]:not([indeterminate]):active:not(:disabled)),
   :host([checked]:not([indeterminate]):state(pressed):not(:disabled)) {
-    --_bg: var(--win-accent-fill-color-tertiary);
-    --_fg: var(--win-text-on-accent-fill-color-secondary);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
+    ${brushes('toggle-button', 'checked-pressed', 'accent-fill-color-tertiary', 'text-on-accent-fill-color-secondary', 'control-fill-color-transparent')}
   }
   :host([checked]:not([indeterminate]):disabled) {
-    --_bg: var(--win-accent-fill-color-disabled);
-    --_fg: var(--win-text-on-accent-fill-color-disabled);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
+    ${brushes('toggle-button', 'checked-disabled', 'accent-fill-color-disabled', 'text-on-accent-fill-color-disabled', 'control-fill-color-transparent')}
     --_clip: padding-box;
   }
 
@@ -90,4 +93,9 @@ const toggleButtonCheckedStyles = css`
   }
 `;
 
-export const toggleButtonStyles = [buttonStyles, toggleButtonCheckedStyles];
+export const toggleButtonStyles = [
+  buttonBoxStyles,
+  standardButtonStates('toggle-button'),
+  buttonForcedColors,
+  toggleButtonCheckedStyles,
+];

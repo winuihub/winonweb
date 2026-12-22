@@ -1,6 +1,6 @@
 {
   "name": "@winonweb/vue",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "WinUI 3 controls for Vue, with v-model and slots: the look and behavior of Windows 11 apps. Button, NavigationView, ContentDialog and 36 more.",
   "type": "module",
   "license": "MIT",
@@ -52,7 +52,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@winonweb/components": "0.1.0-beta.2"
+    "@winonweb/components": "0.1.0-beta.3"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

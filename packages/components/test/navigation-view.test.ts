@@ -249,6 +249,25 @@ describe('win-navigation-view', () => {
       expect(shadow(nav, '.head .title').textContent).toBe('App');
     });
 
+    it('shows what the page puts in the pane over the acrylic of an open overlay', async () => {
+      const nav = await view(
+        'pane-display-mode="left-compact"',
+        ['pane-header', 'pane-custom-content', 'pane-footer'].map((s) => `<span slot="${s}">Text</span>`).join(''),
+      );
+      nav.paneOpen = true;
+      await rest(nav);
+      const fill = shadow(nav, '.fill');
+      expect(getComputedStyle(fill).display).toBe('block');
+      // What a press would hit is what is painted on top.
+      fill.style.pointerEvents = 'auto';
+      for (const text of nav.querySelectorAll('span')) {
+        const r = rect(text);
+        const hit = nav.shadowRoot!.elementsFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        expect(hit).toContain(fill);
+        expect(hit.indexOf(shadow(nav, '.pane'))).toBeLessThan(hit.indexOf(fill));
+      }
+    });
+
     it('shares the room between two long lists, with a separator and scrolling', async () => {
       const many = (slot: string, n: number, name: string) =>
         Array.from({ length: n }, (_, i) => `<win-navigation-view-item slot="${slot}">${name} ${i}</win-navigation-view-item>`).join('');

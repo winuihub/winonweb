@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brushes } from '../base/brushes.js';
 import { buttonBoxStyles } from '../button/button.styles.js';
 
 /**
@@ -17,26 +18,19 @@ import { buttonBoxStyles } from '../button/button.styles.js';
 const hyperlinkButtonStateStyles = css`
   :host {
     cursor: pointer;
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-accent-text-fill-color-primary);
-    --_border-top: var(--win-subtle-fill-color-transparent);
-    --_border-side: var(--win-subtle-fill-color-transparent);
-    --_border-bottom: var(--win-subtle-fill-color-transparent);
+    ${brushes('hyperlink-button', '', 'subtle-fill-color-transparent', 'accent-text-fill-color-primary', 'subtle-fill-color-transparent')}
     --_clip: border-box;
   }
   :host(:hover:not(:disabled)) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-    --_fg: var(--win-accent-text-fill-color-secondary);
+    ${brushes('hyperlink-button', 'pointer-over', 'subtle-fill-color-secondary', 'accent-text-fill-color-secondary', 'subtle-fill-color-transparent')}
   }
   :host(:active:not(:disabled)),
   :host(:state(pressed):not(:disabled)) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-accent-text-fill-color-tertiary);
+    ${brushes('hyperlink-button', 'pressed', 'subtle-fill-color-tertiary', 'accent-text-fill-color-tertiary', 'subtle-fill-color-transparent')}
   }
   :host(:disabled) {
     cursor: default;
-    --_bg: var(--win-subtle-fill-color-disabled);
-    --_fg: var(--win-accent-text-fill-color-disabled);
+    ${brushes('hyperlink-button', 'disabled', 'subtle-fill-color-disabled', 'accent-text-fill-color-disabled', 'subtle-fill-color-transparent')}
   }
 
   .link {

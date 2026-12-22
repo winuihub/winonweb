@@ -30,6 +30,7 @@ interface Declaration {
   slots?: Named[];
   cssParts?: Named[];
   cssStates?: Named[];
+  cssProperties?: Named[];
 }
 
 const ID = 'virtual:api';
@@ -104,6 +105,9 @@ function describe(d: Declaration, unions: Map<string, string>): Omit<Api, 'compo
 
   const plain = (list: Named[] = []): ApiEntry[] =>
     list.filter((e) => e.name !== undefined).map((e) => ({ name: e.name!, text: e.description ?? '' }));
+  /** The brushes have WinUI's key for a description (see the components' sort-manifest.mjs). */
+  const key = (p: Named) => /^WinUI (\w+)$/.exec(p.description ?? '')?.[1];
+  const custom = d.cssProperties ?? [];
   return {
     summary: d.summary ?? '',
     properties,
@@ -116,5 +120,7 @@ function describe(d: Declaration, unions: Map<string, string>): Omit<Api, 'compo
     slots: plain(d.slots),
     parts: plain(d.cssParts),
     states: plain(d.cssStates),
+    sizes: plain(custom.filter((p) => !key(p))),
+    brushes: custom.filter(key).map((p) => ({ css: p.name!, winui: key(p)!, value: p.default ?? '' })),
   };
 }

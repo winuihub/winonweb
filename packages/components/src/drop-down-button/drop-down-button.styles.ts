@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, brushes, CONTROL_ELEVATION } from '../base/brushes.js';
 import { buttonBoxStyles } from '../button/button.styles.js';
 
 /**
@@ -20,7 +21,8 @@ import { buttonBoxStyles } from '../button/button.styles.js';
  */
 export const dropDownButtonStyles = css`
   :host {
-    --_chevron: var(--win-text-fill-color-secondary);
+    ${brushes('button', '', 'control-fill-color-default', 'text-fill-color-primary', CONTROL_ELEVATION)}
+    --_chevron: ${brush('drop-down-button-foreground-secondary', 'text-fill-color-secondary')};
   }
 
   /*
@@ -73,25 +75,17 @@ export const dropDownButtonStyles = css`
   /* --- States ------------------------------------------------------------------ */
 
   :host(:hover:not(:disabled):not(:state(open)):not(:state(dismissing))) {
-    --_bg: var(--win-control-fill-color-secondary);
-    --_chevron: var(--win-text-fill-color-tertiary);
+    ${brushes('button', 'pointer-over', 'control-fill-color-secondary', 'text-fill-color-primary', CONTROL_ELEVATION)}
+    --_chevron: ${brush('drop-down-button-foreground-secondary-pointer-over', 'text-fill-color-tertiary')};
   }
   :host(:active:not(:disabled):not(:state(open)):not(:state(dismissing))),
   :host(:state(pressed):not(:disabled)) {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_chevron: var(--win-text-fill-color-tertiary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+    ${brushes('button', 'pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')}
+    --_chevron: ${brush('drop-down-button-foreground-secondary-pressed', 'text-fill-color-tertiary')};
   }
   :host(:disabled) {
-    --_bg: var(--win-control-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_chevron: var(--win-text-fill-color-disabled);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+    ${brushes('button', 'disabled', 'control-fill-color-disabled', 'text-fill-color-disabled', 'control-stroke-color-default')}
+    --_chevron: var(--_fg);
   }
 
   /* High contrast: the Button's system colors; the chevron follows the text. */

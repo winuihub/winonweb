@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -43,12 +44,12 @@ export const textBoxStyles = css`
     -webkit-user-select: auto;
     user-select: auto;
 
-    --_bg: var(--win-control-fill-color-default);
-    --_fg: var(--win-text-fill-color-primary);
-    --_border: var(--win-text-control-elevation-border-color);
-    --_border-bottom: var(--win-text-control-elevation-border-color-bottom);
-    --_placeholder: var(--win-text-fill-color-secondary);
-    --_header: light-dark(#000000, #ffffff);
+    --_bg: ${brush('text-control-background', 'control-fill-color-default')};
+    --_fg: ${brush('text-control-foreground', 'text-fill-color-primary')};
+    --_border: ${brush('text-control-border-brush', 'text-control-elevation-border-color')};
+    --_border-bottom: ${brush('text-control-border-brush', 'text-control-elevation-border-color-bottom')};
+    --_placeholder: ${brush('text-control-placeholder-foreground', 'text-fill-color-secondary')};
+    --_header: var(--win-text-control-header-foreground, light-dark(#000000, #ffffff));
   }
 
   /* TextBoxTopHeaderMargin 0,0,0,8 under WinUI's 19px line: 20px + 7px here, so the box
@@ -118,7 +119,7 @@ export const textBoxStyles = css`
     display: none;
   }
   .input::selection {
-    background-color: var(--win-accent-fill-color-selected-text-background);
+    background-color: ${brush('text-control-selection-highlight-color', 'accent-fill-color-selected-text-background')};
     color: var(--win-text-on-accent-fill-color-selected-text);
   }
   /* The browser's own clear/reveal/spin affordances would double WinUI's. */
@@ -146,7 +147,7 @@ export const textBoxStyles = css`
     padding: 0;
     border: 0;
     background: none;
-    color: var(--win-text-fill-color-secondary);
+    color: ${brush('text-control-button-foreground', 'text-fill-color-secondary')};
     font: inherit;
     cursor: default;
   }
@@ -161,18 +162,19 @@ export const textBoxStyles = css`
     align-items: center;
     justify-content: center;
     border-radius: calc(var(--win-corner-radius-control) - var(--win-stroke-width-default) / 2);
-    background-color: var(--win-subtle-fill-color-transparent);
+    background-color: ${brush('text-control-button-background', 'subtle-fill-color-transparent')};
     font-family: var(--win-font-family-icons);
     font-size: 12px;
     line-height: 1;
   }
   .inner-button:hover .inner-button-visual {
-    background-color: var(--win-subtle-fill-color-secondary);
+    background-color: ${brush('text-control-button-background-pointer-over', 'subtle-fill-color-secondary')};
+    color: ${brush('text-control-button-foreground-pointer-over', 'text-fill-color-secondary')};
   }
   .inner-button:active .inner-button-visual,
   .inner-button.pressed .inner-button-visual {
-    background-color: var(--win-subtle-fill-color-tertiary);
-    color: var(--win-text-fill-color-tertiary);
+    background-color: ${brush('text-control-button-background-pressed', 'subtle-fill-color-tertiary')};
+    color: ${brush('text-control-button-foreground-pressed', 'text-fill-color-tertiary')};
   }
 
   .description {
@@ -184,15 +186,22 @@ export const textBoxStyles = css`
   /* --- States ---------------------------------------------------------------- */
 
   :host(:hover) .base {
-    --_bg: var(--win-control-fill-color-secondary);
+    --_bg: ${brush('text-control-background-pointer-over', 'control-fill-color-secondary')};
+    --_fg: ${brush('text-control-foreground-pointer-over', 'text-fill-color-primary')};
+    --_border: ${brush('text-control-border-brush-pointer-over', 'text-control-elevation-border-color')};
+    --_border-bottom: ${brush('text-control-border-brush-pointer-over', 'text-control-elevation-border-color-bottom')};
+    --_placeholder: ${brush('text-control-placeholder-foreground-pointer-over', 'text-fill-color-secondary')};
   }
   /* Focused: input-active fill and a 2px accent bottom edge drawn inside the box, so
      neither the box nor the text moves (WinUI takes the extra 1px from the content).
      The edge is a flat strip cut off by the box's outline, with the side borders curving
      down to it: a thicker border or an inset shadow would run up the corners. */
   :host(:focus-within) .base {
-    --_bg: var(--win-control-fill-color-input-active);
-    --_border-bottom: var(--win-text-control-elevation-border-color-focused-bottom);
+    --_bg: ${brush('text-control-background-focused', 'control-fill-color-input-active')};
+    --_fg: ${brush('text-control-foreground-focused', 'text-fill-color-primary')};
+    --_border: ${brush('text-control-border-brush-focused', 'text-control-elevation-border-color')};
+    --_border-bottom: ${brush('text-control-border-brush-focused', 'text-control-elevation-border-color-focused-bottom')};
+    --_placeholder: ${brush('text-control-placeholder-foreground-focused', 'text-fill-color-secondary')};
     border-bottom-color: transparent;
     background:
       linear-gradient(var(--_border-bottom), var(--_border-bottom)) 0 100% / 100%
@@ -201,14 +210,14 @@ export const textBoxStyles = css`
   }
   :host(:disabled) {
     cursor: default;
-    --_header: light-dark(#00000066, #ffffff66);
+    --_header: var(--win-text-control-header-foreground-disabled, light-dark(#00000066, #ffffff66));
   }
   :host(:disabled) .base {
-    --_bg: var(--win-control-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_border: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-    --_placeholder: var(--win-text-fill-color-disabled);
+    --_bg: ${brush('text-control-background-disabled', 'control-fill-color-disabled')};
+    --_fg: ${brush('text-control-foreground-disabled', 'text-fill-color-disabled')};
+    --_border: ${brush('text-control-border-brush-disabled', 'control-stroke-color-default')};
+    --_border-bottom: ${brush('text-control-border-brush-disabled', 'control-stroke-color-default')};
+    --_placeholder: ${brush('text-control-placeholder-foreground-disabled', 'text-fill-color-disabled')};
   }
 
   /* High contrast: WinUI's HighContrast TextBox brushes. */

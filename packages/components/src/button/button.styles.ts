@@ -1,4 +1,5 @@
-import { css } from 'lit';
+import { css, type CSSResult } from 'lit';
+import { ACCENT_CONTROL_ELEVATION, brushes, CONTROL_ELEVATION } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -23,19 +24,14 @@ import { strokedRadius } from '../base/styles.js';
  * BrushTransition Duration="0:0:0.083" animates the background only.
  *
  * `buttonBoxStyles` is the surface alone (box, padding, focus visual, icon and label),
- * painted from the `--_bg`, `--_fg`, `--_border-*` and `--_clip` variables. Other
- * ButtonBase controls (HyperlinkButton, ToggleButton) reuse it with their own brushes.
+ * painted from the `--_bg`, `--_fg`, `--_border-*` and `--_clip` variables, which every
+ * control that uses it sets in each of its states with `brushes()`.
  */
 export const buttonBoxStyles = css`
   :host {
     display: inline-block;
     vertical-align: middle;
 
-    --_bg: var(--win-control-fill-color-default);
-    --_fg: var(--win-text-fill-color-primary);
-    --_border-top: var(--win-control-elevation-border-color-top);
-    --_border-side: var(--win-control-elevation-border-color);
-    --_border-bottom: var(--win-control-elevation-border-color-bottom);
     --_clip: padding-box;
   }
 
@@ -90,83 +86,59 @@ export const buttonBoxStyles = css`
   }
 `;
 
-const buttonStateStyles = css`
-  /* --- Standard -------------------------------------------------------------- */
-
+/** DefaultButtonStyle's states. ToggleButton has the same ones, under names of its own. */
+export const standardButtonStates = (control: 'button' | 'toggle-button'): CSSResult => css`
+  :host {
+    ${brushes(control, '', 'control-fill-color-default', 'text-fill-color-primary', CONTROL_ELEVATION)}
+  }
   :host(:hover:not(:disabled)) {
-    --_bg: var(--win-control-fill-color-secondary);
+    ${brushes(control, 'pointer-over', 'control-fill-color-secondary', 'text-fill-color-primary', CONTROL_ELEVATION)}
   }
   :host(:active:not(:disabled)),
   :host(:state(pressed):not(:disabled)) {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+    ${brushes(control, 'pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')}
   }
   :host(:disabled) {
-    --_bg: var(--win-control-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+    ${brushes(control, 'disabled', 'control-fill-color-disabled', 'text-fill-color-disabled', 'control-stroke-color-default')}
   }
+`;
 
+const appearanceStyles = css`
   /* --- Accent ---------------------------------------------------------------- */
 
   :host([appearance='accent']) {
-    --_bg: var(--win-accent-fill-color-default);
-    --_fg: var(--win-text-on-accent-fill-color-primary);
-    --_border-top: var(--win-accent-control-elevation-border-color);
-    --_border-side: var(--win-accent-control-elevation-border-color);
-    --_border-bottom: var(--win-accent-control-elevation-border-color-bottom);
+    ${brushes('accent-button', '', 'accent-fill-color-default', 'text-on-accent-fill-color-primary', ACCENT_CONTROL_ELEVATION)}
     --_clip: border-box;
   }
   :host([appearance='accent']:hover:not(:disabled)) {
-    --_bg: var(--win-accent-fill-color-secondary);
+    ${brushes('accent-button', 'pointer-over', 'accent-fill-color-secondary', 'text-on-accent-fill-color-primary', ACCENT_CONTROL_ELEVATION)}
   }
   :host([appearance='accent']:active:not(:disabled)),
   :host([appearance='accent']:state(pressed):not(:disabled)) {
-    --_bg: var(--win-accent-fill-color-tertiary);
-    --_fg: var(--win-text-on-accent-fill-color-secondary);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
+    ${brushes('accent-button', 'pressed', 'accent-fill-color-tertiary', 'text-on-accent-fill-color-secondary', 'control-fill-color-transparent')}
   }
   :host([appearance='accent']:disabled) {
-    --_bg: var(--win-accent-fill-color-disabled);
-    --_fg: var(--win-text-on-accent-fill-color-disabled);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
+    ${brushes('accent-button', 'disabled', 'accent-fill-color-disabled', 'text-on-accent-fill-color-disabled', 'control-fill-color-transparent')}
   }
 
-  /* --- Subtle: border and fill are the same brush in every state -------------- */
+  /* --- Subtle: border and fill are the same color in every state --------------- */
 
   :host([appearance='subtle']) {
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_border-top: var(--_bg);
-    --_border-side: var(--_bg);
-    --_border-bottom: var(--_bg);
+    ${brushes('subtle-button', '', 'subtle-fill-color-transparent', 'text-fill-color-primary', 'subtle-fill-color-transparent')}
   }
   :host([appearance='subtle']:hover:not(:disabled)) {
-    --_bg: var(--win-subtle-fill-color-secondary);
+    ${brushes('subtle-button', 'pointer-over', 'subtle-fill-color-secondary', 'text-fill-color-primary', 'subtle-fill-color-secondary')}
   }
   :host([appearance='subtle']:active:not(:disabled)),
   :host([appearance='subtle']:state(pressed):not(:disabled)) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_border-top: var(--_bg);
-    --_border-side: var(--_bg);
-    --_border-bottom: var(--_bg);
+    ${brushes('subtle-button', 'pressed', 'subtle-fill-color-tertiary', 'text-fill-color-secondary', 'subtle-fill-color-tertiary')}
   }
   :host([appearance='subtle']:disabled) {
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_border-top: var(--_bg);
-    --_border-side: var(--_bg);
-    --_border-bottom: var(--_bg);
+    ${brushes('subtle-button', 'disabled', 'subtle-fill-color-transparent', 'text-fill-color-disabled', 'subtle-fill-color-transparent')}
   }
+`;
 
+export const buttonForcedColors = css`
   /*
    * High contrast. WinUI's HighContrast dictionary inverts the button on hover and
    * press (Background HighlightText, Foreground/Border Highlight), which forced-colors
@@ -231,4 +203,4 @@ const buttonStateStyles = css`
   }
 `;
 
-export const buttonStyles = [buttonBoxStyles, buttonStateStyles];
+export const buttonStyles = [buttonBoxStyles, standardButtonStates('button'), appearanceStyles, buttonForcedColors];

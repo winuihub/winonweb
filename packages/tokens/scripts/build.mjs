@@ -42,7 +42,7 @@ copyFileSync(join(root, 'src/fonts/winonweb-icons.woff2'), join(dist, 'css/winon
 const { js, dts } = emitJs(model, { prefix, banner });
 write('js/tokens.mjs', js);
 write('js/tokens.d.ts', dts);
-for (const f of ['accent.mjs', 'accent.d.ts', 'color.mjs']) copyFileSync(join(root, 'src/js', f), join(dist, 'js', f));
+for (const f of ['accent.mjs', 'accent.d.ts', 'color.mjs', 'theme.mjs', 'theme.d.ts']) copyFileSync(join(root, 'src/js', f), join(dist, 'js', f));
 
 // DTCG JSON
 for (const theme of ['light', 'dark']) {

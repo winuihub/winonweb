@@ -132,6 +132,90 @@
     background-color: var(--win-smoke-fill-color-default);
   }
 
+  /*
+   * --- Borders (ControlElevationBorderBrush and its kin) ---
+   *
+   * WinUI's gradient brushes for borders, which one CSS color cannot be. Each class sets the
+   * border and where the fill ends, and nothing else: the fill and the corners are the element's.
+   */
+  .win-control-elevation-border {
+    border: var(--win-stroke-width-default) solid;
+    border-color: var(--win-control-elevation-border-color-top) var(--win-control-elevation-border-color)
+      var(--win-control-elevation-border-color-bottom);
+    background-clip: padding-box;
+  }
+
+  /* On an accent fill, which goes on under the border. */
+  .win-accent-control-elevation-border {
+    border: var(--win-stroke-width-default) solid var(--win-accent-control-elevation-border-color);
+    border-block-end-color: var(--win-accent-control-elevation-border-color-bottom);
+  }
+
+  /*
+   * A text field, or what is around one. With the focus in it, its lower edge is 2px of accent, a flat strip
+   * that the corners cut off, and nothing moves. The strip is a background image, so give the fill as
+   * `background-color`.
+   */
+  .win-text-control-elevation-border {
+    border: var(--win-stroke-width-default) solid var(--win-text-control-elevation-border-color);
+    border-block-end-color: var(--win-text-control-elevation-border-color-bottom);
+    background-clip: padding-box;
+  }
+  .win-text-control-elevation-border:focus-within {
+    border-block-end-color: transparent;
+    background-image:
+      linear-gradient(
+        var(--win-text-control-elevation-border-color-focused-bottom),
+        var(--win-text-control-elevation-border-color-focused-bottom)
+      ),
+      none;
+    background-position: 0 100%;
+    background-size: 100% var(--win-stroke-width-text-control-focused-bottom);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-clip: border-box, padding-box;
+  }
+  .win-text-control-elevation-border:focus,
+  .win-text-control-elevation-border :where(input, textarea, [contenteditable]):focus {
+    outline: none;
+  }
+
+  /* One gradient over the whole height, on a ring of its own: an element's border cannot have both round corners and a gradient. */
+  .win-circle-elevation-border {
+    position: relative;
+    border-radius: var(--win-corner-radius-circle);
+  }
+  .win-circle-elevation-border::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: var(--win-stroke-width-default);
+    border-radius: inherit;
+    background: linear-gradient(
+      var(--win-circle-elevation-border-color-top) 50%,
+      var(--win-circle-elevation-border-color-bottom) 70%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  /* High contrast draws no gradients. */
+  @media (forced-colors: active) {
+    .win-text-control-elevation-border:focus-within {
+      border-color: Highlight;
+      box-shadow: none;
+      outline: var(--win-stroke-width-default) solid Highlight;
+      outline-offset: calc(-2 * var(--win-stroke-width-default));
+    }
+    .win-circle-elevation-border::after {
+      padding: 0;
+      border: var(--win-stroke-width-default) solid CanvasText;
+      -webkit-mask: none;
+      mask: none;
+    }
+  }
+
   .win-divider {
     border: 0;
     border-block-start: var(--win-stroke-width-default) solid var(--win-divider-stroke-color-default);

@@ -5,9 +5,16 @@ import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { ApiEntry } from './api-types.js';
 import { highlight } from './code.js';
 import { categories, controls } from './controls/index.js';
+import { actualTheme } from '@winonweb/tokens/theme';
+import { design } from './design.js';
 import './example.js';
-import { currentTheme } from './settings.js';
+import { iconGroups } from './icons.js';
+import { brushesOf, resources, restylable, searchResources } from './resources.js';
 import { glyph, type Category, type Control } from './types.js';
+
+/** The parts of the gallery, and all their pages. */
+export const sections: Category[] = [design, ...categories];
+export const pages: Control[] = sections.flatMap((s) => s.controls);
 
 const card = (c: Control): TemplateResult => html`
   <a class="card win-focus-ring" href="#/${c.id}">
@@ -96,8 +103,9 @@ export const homePage = (refresh: () => void): TemplateResult => html`
   <header class="page-head home-head">
     <h1>WinOnWeb</h1>
     <p>
-      ${controls.length} controls that look and behave as WinUI 3 does, down to the pixel. They are standard web components: use
-      them in React, Vue, Angular or plain HTML. This is not a Microsoft product.
+      ${controls.length} controls that look and behave as WinUI 3 does, down to the pixel, with its colors, borders, type and
+      materials for your own parts of an app. They are standard web components: use them in React, Vue, Angular or plain
+      HTML. This is not a Microsoft product.
     </p>
   </header>
   <div class="home-links">
@@ -108,9 +116,9 @@ export const homePage = (refresh: () => void): TemplateResult => html`
   ${startSection(refresh)}
   <section>
     <h2>New</h2>
-    ${cards(controls.filter((c) => c.isNew))}
+    ${cards(pages.filter((c) => c.isNew))}
   </section>
-  ${categories.map((c) => html`<section><h2>${c.name}</h2>${cards(c.controls)}</section>`)}
+  ${sections.map((c) => html`<section><h2>${c.name}</h2>${cards(c.controls)}</section>`)}
 `;
 
 // --- Lists ---------------------------------------------------------------------------------
@@ -122,7 +130,7 @@ export const categoryPage = (category: Category): TemplateResult => html`
 
 const words = (text: string): string[] => text.toLowerCase().split(/\s+/).filter(Boolean);
 
-/** The controls that have all the words, those with a name that starts with them first. */
+/** The pages that have all the words, those with a name that starts with them first. */
 export function search(query: string): Control[] {
   const wanted = words(query);
   const typed = wanted.join('');
@@ -130,7 +138,7 @@ export function search(query: string): Control[] {
     const name = c.name.toLowerCase();
     return name.startsWith(typed) ? 0 : name.includes(typed) ? 1 : 2;
   };
-  return controls
+  return pages
     .filter((c) => {
       const text = [c.name, c.summary, c.keywords, ...c.tags].join(' ').toLowerCase();
       return wanted.every((w) => text.includes(w)) || c.name.toLowerCase().includes(typed);
@@ -140,12 +148,14 @@ export function search(query: string): Control[] {
 
 export function searchPage(query: string): TemplateResult {
   const found = search(query);
+  const named = searchResources(query);
+  const count = (n: number, what: string) => `${n || 'No'} ${what}${n === 1 ? '' : 's'}`;
   return html`
     <header class="page-head">
       <h1>Results for "${query.trim()}"</h1>
-      <p role="status">${found.length === 1 ? '1 control' : `${found.length || 'No'} controls`}</p>
+      <p role="status">${found.length || !named.length ? count(found.length, 'page') : ''}${found.length && named.length ? ' and ' : ''}${named.length ? count(named.length, 'theme resource') : ''}</p>
     </header>
-    ${cards(found)}
+    ${cards(found)} ${named.length ? html`<h2>Theme resources</h2><gallery-resources .items=${named}></gallery-resources>` : nothing}
   `;
 }
 
@@ -158,14 +168,14 @@ export const notFoundPage = (): TemplateResult => html`
 
 // --- A control -----------------------------------------------------------------------------
 
-export type Tab = 'examples' | 'api';
+type Tab = 'examples' | 'api';
 
 /** The theme of the examples, when it is not the page's. */
 let exampleTheme: '' | 'light' | 'dark' = '';
 
 export function controlPage(control: Control, tab: Tab, refresh: () => void): TemplateResult {
-  const dark = (exampleTheme || currentTheme()) === 'dark';
-  const category = categories.find((c) => c.controls.includes(control))!;
+  const dark = (exampleTheme || actualTheme()) === 'dark';
+  const category = sections.find((c) => c.controls.includes(control))!;
   return html`
     <header class="page-head">
       <win-breadcrumb-bar class="page-path" aria-label="Path">
@@ -177,23 +187,25 @@ export function controlPage(control: Control, tab: Tab, refresh: () => void): Te
       <p>${prose(control.about)}</p>
     </header>
     <div class="page-bar">
-      <win-selector-bar
-        aria-label=${control.name}
-        .selectedIndex=${tab === 'api' ? 1 : 0}
-        @selectionchanged=${(e: CustomEvent) => {
-          const value = e.detail.item?.value;
-          if (value) location.hash = value === 'api' ? `#/${control.id}/api` : `#/${control.id}`;
-        }}
-      >
-        <win-selector-bar-item value="examples">Examples</win-selector-bar-item>
-        <win-selector-bar-item value="api">API</win-selector-bar-item>
-      </win-selector-bar>
+      ${control.tags.length
+        ? html`<win-selector-bar
+            aria-label=${control.name}
+            .selectedIndex=${tab === 'api' ? 1 : 0}
+            @selectionchanged=${(e: CustomEvent) => {
+              const value = e.detail.item?.value;
+              if (value) location.hash = value === 'api' ? `#/${control.id}/api` : `#/${control.id}`;
+            }}
+          >
+            <win-selector-bar-item value="examples">Examples</win-selector-bar-item>
+            <win-selector-bar-item value="api">API</win-selector-bar-item>
+          </win-selector-bar>`
+        : html`<span></span>`}
       ${tab === 'examples'
         ? html`<win-button
             appearance="subtle"
             @click=${() => {
               const next = dark ? 'light' : 'dark';
-              exampleTheme = next === currentTheme() ? '' : next;
+              exampleTheme = next === actualTheme() ? '' : next;
               refresh();
             }}
             ><span slot="icon" class="glyph">${glyph(dark ? 0xe706 : 0xe708)}</span>${dark ? 'Show in light' : 'Show in dark'}</win-button
@@ -207,7 +219,79 @@ export function controlPage(control: Control, tab: Tab, refresh: () => void): Te
           (e) => html`<gallery-example .example=${e} theme=${exampleTheme}></gallery-example>`,
         )
       : control.tags.map(apiSection)}
+    ${control.resources ? resourceSection(control.resources) : nothing} ${control.restylable ? restylableSection() : nothing} ${control.icons ? iconSection() : nothing}
   `;
+}
+
+/** The theme resources of a page about design. */
+function resourceSection(groups: string[]): TemplateResult {
+  const items = resources.filter((r) => groups.includes(r.group));
+  return html`
+    <section class="resource-section">
+      <h2>Theme resources</h2>
+      <p>
+        The name in CSS, and under it WinUI's. The buttons copy it as you write it in CSS or XAML.${groups.includes('color/text')
+          ? ' Values that come from the accent color are those of the blue that Windows starts with.'
+          : ''}
+      </p>
+      <gallery-resources .items=${items} ?filter=${items.length > 20}></gallery-resources>
+    </section>
+  `;
+}
+
+/** The controls that have names to restyle by, with a link to the list of each. */
+const restylableSection = (): TemplateResult => html`
+  <section class="resource-section">
+    <h2>Controls with names</h2>
+    <p>More controls get theirs in later versions. Until then, <code>::part()</code> reaches the parts of every control.</p>
+    <table class="api-table">
+      <thead>
+        <tr><th scope="col">Element</th><th scope="col">Names</th></tr>
+      </thead>
+      <tbody>
+        ${restylable.map(({ tag, families }) => {
+          const page = controls.find((c) => c.tags.includes(tag))!;
+          return html`<tr>
+            <td><a href="#/${page.id}/api"><code class="api-name">&lt;${tag}&gt;</code></a></td>
+            <td>${families.map((name, i) => html`${i ? ', ' : ''}<code>--win-${name}-*</code>`)}</td>
+          </tr>`;
+        })}
+      </tbody>
+    </table>
+  </section>
+`;
+
+const iconSection = (): TemplateResult => html`
+  <section class="resource-section">
+    <h2>Icons on every system</h2>
+    <p>
+      Press one to copy its character for HTML and XAML. The
+      <a href="https://learn.microsoft.com/windows/apps/design/iconography/segoe-fluent-icons-font">list of all Segoe icons</a>
+      is Microsoft's.
+    </p>
+    ${iconGroups.map(
+      ([title, list]) => html`
+        <h3>${title}</h3>
+        <div class="icons">
+          ${list.map(([name, code]) => {
+            const text = `&#x${code.toString(16).toUpperCase()};`;
+            return html`<button class="icon-tile win-focus-ring" type="button" @click=${(e: Event) => copyIcon(e, text)}>
+              <span class="glyph" aria-hidden="true">${glyph(code)}</span>
+              <span class="icon-name">${name}</span>
+              <code>${text}</code>
+            </button>`;
+          })}
+        </div>
+      `,
+    )}
+  </section>
+`;
+
+async function copyIcon(e: Event, text: string): Promise<void> {
+  const code = (e.currentTarget as HTMLElement).querySelector('code')!;
+  await navigator.clipboard.writeText(text);
+  code.toggleAttribute('data-copied', true);
+  setTimeout(() => code.toggleAttribute('data-copied', false), 1500);
 }
 
 /** Text with `code` in backticks, as the manifest has it. */
@@ -240,6 +324,15 @@ function apiSection(tag: string): TemplateResult | typeof nothing {
       ${apiTable('Events', element.events)}
       ${apiTable('Slots', element.slots.map((s) => ({ ...s, name: s.name || '(default)' })))}
       ${apiTable('CSS parts', element.parts)} ${apiTable('CSS states', element.states)}
+      ${apiTable('CSS properties', element.sizes)}
+      ${element.brushes.length
+        ? html`<h3>Theme resources</h3>
+            <p>
+              Another color for one of these restyles the control: on one element, on a part of the page, or on
+              <code>:root</code> for all. <a href="#/restyling">How that works</a>
+            </p>
+            <gallery-resources .items=${brushesOf(tag)}></gallery-resources>`
+        : nothing}
     </section>
   `;
 }

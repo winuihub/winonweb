@@ -19,4 +19,8 @@ export interface Api {
   slots: ApiEntry[];
   parts: ApiEntry[];
   states: ApiEntry[];
+  /** Sizes of its own. */
+  sizes: ApiEntry[];
+  /** Its colors: the name in CSS, WinUI's, and what it is without a color of your own. */
+  brushes: Array<{ css: string; winui: string; value: string }>;
 }

@@ -15,7 +15,7 @@ A release goes to four places, in this order:
 ## Before every release
 
 ```sh
-npm run set-version 0.1.0-beta.3   # then CHANGELOG.md, and the exact version in packages/components/README.md
+npm run set-version 0.1.0-beta.4   # then CHANGELOG.md, and the exact version in packages/components/README.md
 npm ci
 npm run build
 npm run skills:build                # the guides of the plugin for coding agents, for this version
@@ -73,7 +73,7 @@ approval, publishes to npm, and updates the CDN and the gallery. It does nothing
 2. In the environment `cloudflare`, the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token needs
    Workers Scripts: Edit for the account, and Workers Routes: Edit for the zone winuihub.com. To try it: Actions,
    Release, Run workflow. That makes the CDN again from what is on npm and, if you tick it, puts the gallery of
-   `main` online.
+   `main` online. (Done.)
 3. npm, for each of the four packages, Settings, Trusted publisher: GitHub Actions, `winuihub`, `winonweb`,
    `release.yml`, the environment `npm`, and both `npm publish` and `npm dist-tag` ticked under the allowed
    actions. npm drops a setup that is not used within two days, so do this just before a release.

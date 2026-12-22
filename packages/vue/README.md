@@ -96,6 +96,9 @@ const ask = async () => {
 
 **Theme.** It follows the system. `<html data-win-theme="dark">` sets it, and high contrast works by itself. For
 your own accent color: `import { applyAccent } from '@winonweb/tokens/accent'`, then `applyAccent('#e81123')`.
+`@winonweb/tokens/theme` [remembers light or dark](https://www.npmjs.com/package/@winonweb/tokens#let-people-choose)
+for the next visit, and CSS with WinUI's names, such as `--win-button-background-pointer-over`,
+[restyles a control](https://winuihub.com/winonweb/#/restyling).
 
 **Icons.** `<AppBarButton icon="&#xE74E;" label="Save" />` takes a character of WinUI's icon font.
 [Which ones work outside Windows](https://github.com/winuihub/winonweb/blob/main/packages/components/README.md#icons)

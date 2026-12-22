@@ -102,7 +102,7 @@
         {
           "kind": "variable",
           "name": "autoSuggestBoxStyles",
-          "default": "css` .base { padding-inline-end: 4px; } .clear { max-width: 32px; } .clear-visual { inset: 4px 0 4px 2px; } .inner-button:dir(rtl) .clear-visual { inset: 4px 2px 4px 0; } /* Always there, so it counts in the natural width. */ .query { width: 34px; max-width: none; color: var(--win-text-fill-color-primary); } .query-visual { inset-block: 4px; inset-inline: 4px 0; padding-inline-start: 2px; } .query-visual ::slotted(*) { display: block; max-width: 12px; max-height: 12px; } :host(:focus-within) .query, .query:hover { color: var(--win-text-fill-color-secondary); } .query:disabled { opacity: 0; } .placeholder { inset-inline-end: 4px; } .base:has(.query:not([hidden])) .placeholder { inset-inline-end: 38px; } :host(:state(list-below)) .base { border-end-start-radius: 0; border-end-end-radius: 0; } :host(:state(list-above)) .base { border-start-start-radius: 0; border-start-end-radius: 0; } .popup { position: fixed; inset: auto; margin: 0; padding: 2px 0; flex-direction: column; overflow: visible; border: var(--win-stroke-width-default) solid var(--win-surface-stroke-color-flyout); border-radius: 0 0 ${strokedRadius('overlay')} ${strokedRadius('overlay')}; background: none; color: var(--win-text-fill-color-primary); font: var(--win-type-body); cursor: default; z-index: 2147483647; } .popup::before { --_radius: calc(var(--win-corner-radius-overlay) - var(--win-stroke-width-default) / 2); content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 0 0 var(--_radius) var(--_radius); background: var(--win-acrylic-background-fill-color-default-fallback); box-shadow: var(--win-elevation-flyout); } .popup.above { border-radius: ${strokedRadius('overlay')} ${strokedRadius('overlay')} 0 0; } .popup.above::before { border-radius: var(--_radius) var(--_radius) 0 0; } .popup:not(.open) { display: none; } .popup.open { display: flex; } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .popup::before { background-color: var(--win-acrylic-background-fill-color-default); -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter); backdrop-filter: var(--win-acrylic-backdrop-filter); } } .list { display: flex; flex-direction: column; min-height: 0; max-height: 374px; margin-inline: -1px; overflow: hidden auto; overscroll-behavior: contain; outline: none; } .above .list { flex-direction: column-reverse; } /* High contrast: WinUI's HighContrast TextControlButton and AutoSuggestBox brushes. */ @media (forced-colors: active) { .query-visual { color: ButtonText; } .popup { forced-color-adjust: none; background: ButtonFace; border-color: CanvasText; color: ButtonText; } .popup::before { content: none; } } `",
+          "default": "css` .base { padding-inline-end: 4px; } .clear { max-width: 32px; } .clear-visual { inset: 4px 0 4px 2px; } .inner-button:dir(rtl) .clear-visual { inset: 4px 2px 4px 0; } /* Always there, so it counts in the natural width. */ .query { width: 34px; max-width: none; color: var(--win-text-fill-color-primary); } .query-visual { inset-block: 4px; inset-inline: 4px 0; padding-inline-start: 2px; } .query-visual ::slotted(*) { display: block; max-width: 12px; max-height: 12px; } :host(:focus-within) .query { color: ${brush('text-control-button-foreground', 'text-fill-color-secondary')}; } .query:disabled { opacity: 0; } .placeholder { inset-inline-end: 4px; } .base:has(.query:not([hidden])) .placeholder { inset-inline-end: 38px; } :host(:state(list-below)) .base { border-end-start-radius: 0; border-end-end-radius: 0; } :host(:state(list-above)) .base { border-start-start-radius: 0; border-start-end-radius: 0; } .popup { position: fixed; inset: auto; margin: 0; padding: 2px 0; flex-direction: column; overflow: visible; border: var(--win-stroke-width-default) solid var(--win-surface-stroke-color-flyout); border-radius: 0 0 ${strokedRadius('overlay')} ${strokedRadius('overlay')}; background: none; color: var(--win-text-fill-color-primary); font: var(--win-type-body); cursor: default; z-index: 2147483647; } .popup::before { --_radius: calc(var(--win-corner-radius-overlay) - var(--win-stroke-width-default) / 2); content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 0 0 var(--_radius) var(--_radius); background: var(--win-acrylic-background-fill-color-default-fallback); box-shadow: var(--win-elevation-flyout); } .popup.above { border-radius: ${strokedRadius('overlay')} ${strokedRadius('overlay')} 0 0; } .popup.above::before { border-radius: var(--_radius) var(--_radius) 0 0; } .popup:not(.open) { display: none; } .popup.open { display: flex; } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .popup::before { background-color: var(--win-acrylic-background-fill-color-default); -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter); backdrop-filter: var(--win-acrylic-backdrop-filter); } } .list { display: flex; flex-direction: column; min-height: 0; max-height: 374px; margin-inline: -1px; overflow: hidden auto; overscroll-behavior: contain; outline: none; } .above .list { flex-direction: column-reverse; } /* High contrast: WinUI's HighContrast TextControlButton and AutoSuggestBox brushes. */ @media (forced-colors: active) { .query-visual { color: ButtonText; } .popup { forced-color-adjust: none; background: ButtonFace; border-color: CanvasText; color: ButtonText; } .popup::before { content: none; } } `",
           "description": "WinUI AutoSuggestBoxTextBoxStyle and DefaultAutoSuggestBoxStyle (generic.xaml, WinAppSDK\nWinUI 2.3.9), on top of the TextBox styles.\n\nColumns: the text, DeleteButton 32, QueryButton 32 with Margin 2,0,0,0, and 4\n(AutoSuggestBoxRightButtonMargin). Both buttons' fills are 30 x 22 and 5 from the box's\nedges: the delete button has Margin 0,4 and a transparent border around its fill, the query\nbutton is 28 high with AutoSuggestBoxInnerButtonMargin 1,3. Their icons are 12px, and the\nquery button's is 1 off center (Padding 0,0,-2,0).\n\nThe query button is there without focus too. Its icon is TextFillColorPrimary at rest and\nTextFillColorSecondary once the box has focus or the pointer is over the button. Disabled,\nit has Opacity 0 and keeps its place.\n\nSuggestionsContainer is as wide as the box and overlaps its edge by 1: AutoSuggestListMargin\n0,2, a 1px SurfaceStrokeColorFlyout border around acrylic, OverlayCornerRadius 8, and a list\nof at most 374 (AutoSuggestListMaxHeight). AutoSuggestListPadding -1,0 lets the rows reach the\noutside of the border. The border lies on what is under the list, not on the acrylic, so the\naccent line of the box shows through it: hence the surface in ::before. While it is open the\ncorners where the two meet are square (AutoSuggestBoxHelper.KeepInteriorCornersSquare). It\nopens without an animation.\n\nOver the box the suggestions are in reverse, so the first is next to the box."
         }
       ],
@@ -2034,7 +2034,134 @@
           },
           "summary": "A text box that suggests what to enter as the user types. It does not filter: listen for `textchanged` and set `itemsSource`, or change its `win-auto-suggest-box-item` children. Exposed as a combobox with a list of options.",
           "tagName": "win-auto-suggest-box",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-text-control-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI TextControlBackground"
+            },
+            {
+              "name": "--win-text-control-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForeground"
+            },
+            {
+              "name": "--win-text-control-border-brush",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrush"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForeground"
+            },
+            {
+              "name": "--win-text-control-header-foreground",
+              "default": "light-dark(#000000, #ffffff)",
+              "description": "WinUI TextControlHeaderForeground"
+            },
+            {
+              "name": "--win-text-control-selection-highlight-color",
+              "default": "var(--win-accent-fill-color-selected-text-background)",
+              "description": "WinUI TextControlSelectionHighlightColor"
+            },
+            {
+              "name": "--win-text-control-button-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForeground"
+            },
+            {
+              "name": "--win-text-control-button-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI TextControlButtonBackground"
+            },
+            {
+              "name": "--win-text-control-button-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI TextControlButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonForegroundPressed"
+            },
+            {
+              "name": "--win-text-control-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI TextControlBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-border-brush-pointer-over",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-background-focused",
+              "default": "var(--win-control-fill-color-input-active)",
+              "description": "WinUI TextControlBackgroundFocused"
+            },
+            {
+              "name": "--win-text-control-foreground-focused",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-border-brush-focused",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushFocused"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-focused",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-header-foreground-disabled",
+              "default": "light-dark(#00000066, #ffffff66)",
+              "description": "WinUI TextControlHeaderForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI TextControlBackgroundDisabled"
+            },
+            {
+              "name": "--win-text-control-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI TextControlBorderBrushDisabled"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlPlaceholderForegroundDisabled"
+            }
+          ]
         }
       ],
       "exports": [
@@ -2326,6 +2453,130 @@
           "declaration": {
             "name": "animateChevron",
             "module": "src/base/animated-chevron.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/base/brushes.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "brush",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "token",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "WinUI's lightweight styling: every brush of a control has a name, and an app may give it another\ncolor for the whole app, a part of it or one control. Here the name is a custom property, WinUI's\nkey in the style of the tokens: `ButtonBackgroundPointerOver` is `--win-button-background-pointer-over`.\n\nAs in WinUI each state has brushes of its own, so another color at rest does not change the one\nunder the pointer. High contrast does not use these names: its colors are the system's.\n\n`scripts/sort-manifest.mjs` lists the names of each control in custom-elements.json."
+        },
+        {
+          "kind": "variable",
+          "name": "CONTROL_ELEVATION",
+          "type": {
+            "text": "BorderBrush"
+          },
+          "default": "[ 'control-elevation-border-color-top', 'control-elevation-border-color', 'control-elevation-border-color-bottom', ]",
+          "description": "ControlElevationBorderBrush"
+        },
+        {
+          "kind": "variable",
+          "name": "ACCENT_CONTROL_ELEVATION",
+          "type": {
+            "text": "BorderBrush"
+          },
+          "default": "[ 'accent-control-elevation-border-color', 'accent-control-elevation-border-color', 'accent-control-elevation-border-color-bottom', ]",
+          "description": "AccentControlElevationBorderBrush"
+        },
+        {
+          "kind": "function",
+          "name": "brushes",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "control",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "background",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "foreground",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "border",
+              "type": {
+                "text": "BorderBrush"
+              }
+            }
+          ],
+          "description": "All that a button paints in one state: `brushes('button', 'pressed', ...)` has the names\nButtonBackgroundPressed, ButtonForegroundPressed and ButtonBorderBrushPressed."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "brush",
+          "declaration": {
+            "name": "brush",
+            "module": "src/base/brushes.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CONTROL_ELEVATION",
+          "declaration": {
+            "name": "CONTROL_ELEVATION",
+            "module": "src/base/brushes.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ACCENT_CONTROL_ELEVATION",
+          "declaration": {
+            "name": "ACCENT_CONTROL_ELEVATION",
+            "module": "src/base/brushes.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "brushes",
+          "declaration": {
+            "name": "brushes",
+            "module": "src/base/brushes.ts"
           }
         }
       ]
@@ -9278,8 +9529,31 @@
         {
           "kind": "variable",
           "name": "buttonBoxStyles",
-          "default": "css` :host { display: inline-block; vertical-align: middle; --_bg: var(--win-control-fill-color-default); --_fg: var(--win-text-fill-color-primary); --_border-top: var(--win-control-elevation-border-color-top); --_border-side: var(--win-control-elevation-border-color); --_border-bottom: var(--win-control-elevation-border-color-bottom); --_clip: padding-box; } .base { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--win-space-8); width: 100%; height: 100%; min-height: var(--win-control-min-height); padding: var(--win-button-padding); border: var(--win-stroke-width-default) solid; border-color: var(--_border-top) var(--_border-side) var(--_border-bottom); border-radius: ${strokedRadius('control')}; background-color: var(--_bg); background-clip: var(--_clip); color: var(--_fg); font-size: var(--win-control-font-size); transition: background-color var(--win-duration-faster) var(--win-easing-linear); } /* The focus visual sits directly outside the button: FocusVisualMargin=\"-3\". */ .focus-ring { inset: calc(-1 * var(--win-stroke-width-default)); } /* WinUI's 5,6 padding around a ~19px font line becomes the token's 5,5 around the body type's 20px line box: same 32px height, same ink position. */ .label { min-width: 0; } .label:empty, .icon[hidden] { display: none; } .icon { display: inline-flex; align-items: center; justify-content: center; font-size: var(--win-control-icon-size); line-height: 1; } ::slotted([slot='icon']) { width: var(--win-control-icon-size); height: var(--win-control-icon-size); font-size: var(--win-control-icon-size); line-height: 1; flex: none; } `",
-          "description": "WinUI DefaultButtonStyle / AccentButtonStyle / SubtleButtonStyle (generic.xaml,\nWinAppSDK WinUI 2.3.9). Each state sets the brushes the XAML VisualState sets:\n\n  ButtonBackground[PointerOver|Pressed|Disabled]  -> ControlFillColor{Default|Secondary|Tertiary|Disabled}\n  ButtonForeground[...]                           -> TextFillColor{Primary|Primary|Secondary|Disabled}\n  ButtonBorderBrush[...]                          -> ControlElevationBorder, ..., ControlStrokeColorDefault (pressed, disabled)\n  AccentButtonBackground[...]                     -> AccentFillColor{Default|Secondary|Tertiary|Disabled}\n  AccentButtonForeground[...]                     -> TextOnAccentFillColor{Primary|Primary|Secondary|Disabled}\n  AccentButtonBorderBrush[...]                    -> AccentControlElevationBorder, ..., ControlFillColorTransparent (pressed, disabled)\n  SubtleButtonBackground/BorderBrush[...]         -> SubtleFillColor{Transparent|Secondary|Tertiary|Transparent}\n\nBorder edges: WinUI paints the elevation border with a 3px gradient brush; at 1px\nthickness that is one edge in a second color, so the tokens split it per edge.\n\nBackgroundSizing: standard and subtle buttons use InnerBorderEdge (the fill stops at\nthe inside of the border: `background-clip: padding-box`), the accent button uses\nOuterBorderEdge (the fill runs under its translucent border: `border-box`).\n\nBrushTransition Duration=\"0:0:0.083\" animates the background only.\n\n`buttonBoxStyles` is the surface alone (box, padding, focus visual, icon and label),\npainted from the `--_bg`, `--_fg`, `--_border-*` and `--_clip` variables. Other\nButtonBase controls (HyperlinkButton, ToggleButton) reuse it with their own brushes."
+          "default": "css` :host { display: inline-block; vertical-align: middle; --_clip: padding-box; } .base { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--win-space-8); width: 100%; height: 100%; min-height: var(--win-control-min-height); padding: var(--win-button-padding); border: var(--win-stroke-width-default) solid; border-color: var(--_border-top) var(--_border-side) var(--_border-bottom); border-radius: ${strokedRadius('control')}; background-color: var(--_bg); background-clip: var(--_clip); color: var(--_fg); font-size: var(--win-control-font-size); transition: background-color var(--win-duration-faster) var(--win-easing-linear); } /* The focus visual sits directly outside the button: FocusVisualMargin=\"-3\". */ .focus-ring { inset: calc(-1 * var(--win-stroke-width-default)); } /* WinUI's 5,6 padding around a ~19px font line becomes the token's 5,5 around the body type's 20px line box: same 32px height, same ink position. */ .label { min-width: 0; } .label:empty, .icon[hidden] { display: none; } .icon { display: inline-flex; align-items: center; justify-content: center; font-size: var(--win-control-icon-size); line-height: 1; } ::slotted([slot='icon']) { width: var(--win-control-icon-size); height: var(--win-control-icon-size); font-size: var(--win-control-icon-size); line-height: 1; flex: none; } `",
+          "description": "WinUI DefaultButtonStyle / AccentButtonStyle / SubtleButtonStyle (generic.xaml,\nWinAppSDK WinUI 2.3.9). Each state sets the brushes the XAML VisualState sets:\n\n  ButtonBackground[PointerOver|Pressed|Disabled]  -> ControlFillColor{Default|Secondary|Tertiary|Disabled}\n  ButtonForeground[...]                           -> TextFillColor{Primary|Primary|Secondary|Disabled}\n  ButtonBorderBrush[...]                          -> ControlElevationBorder, ..., ControlStrokeColorDefault (pressed, disabled)\n  AccentButtonBackground[...]                     -> AccentFillColor{Default|Secondary|Tertiary|Disabled}\n  AccentButtonForeground[...]                     -> TextOnAccentFillColor{Primary|Primary|Secondary|Disabled}\n  AccentButtonBorderBrush[...]                    -> AccentControlElevationBorder, ..., ControlFillColorTransparent (pressed, disabled)\n  SubtleButtonBackground/BorderBrush[...]         -> SubtleFillColor{Transparent|Secondary|Tertiary|Transparent}\n\nBorder edges: WinUI paints the elevation border with a 3px gradient brush; at 1px\nthickness that is one edge in a second color, so the tokens split it per edge.\n\nBackgroundSizing: standard and subtle buttons use InnerBorderEdge (the fill stops at\nthe inside of the border: `background-clip: padding-box`), the accent button uses\nOuterBorderEdge (the fill runs under its translucent border: `border-box`).\n\nBrushTransition Duration=\"0:0:0.083\" animates the background only.\n\n`buttonBoxStyles` is the surface alone (box, padding, focus visual, icon and label),\npainted from the `--_bg`, `--_fg`, `--_border-*` and `--_clip` variables, which every\ncontrol that uses it sets in each of its states with `brushes()`."
+        },
+        {
+          "kind": "function",
+          "name": "standardButtonStates",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "control",
+              "type": {
+                "text": "'button' | 'toggle-button'"
+              }
+            }
+          ],
+          "description": "DefaultButtonStyle's states. ToggleButton has the same ones, under names of its own."
+        },
+        {
+          "kind": "variable",
+          "name": "buttonForcedColors",
+          "default": "css` /* * High contrast. WinUI's HighContrast dictionary inverts the button on hover and * press (Background HighlightText, Foreground/Border Highlight), which forced-colors * auto adjustment cannot express, so the button paints system colors itself. */ @media (forced-colors: active) { .base { forced-color-adjust: none; --_bg: ButtonFace; --_fg: ButtonText; --_border-top: ButtonText; --_border-side: ButtonText; --_border-bottom: ButtonText; } :host([appearance='subtle']) .base { --_border-top: transparent; --_border-side: transparent; --_border-bottom: transparent; } :host(:hover:not(:disabled)) .base { --_bg: HighlightText; --_fg: Highlight; --_border-top: Highlight; --_border-side: Highlight; --_border-bottom: Highlight; } :host(:active:not(:disabled)) .base, :host(:state(pressed):not(:disabled)) .base { --_bg: HighlightText; --_fg: Highlight; --_border-top: HighlightText; --_border-side: HighlightText; --_border-bottom: HighlightText; } :host([appearance='accent']) .base { --_bg: Highlight; --_fg: HighlightText; --_border-top: Highlight; --_border-side: Highlight; --_border-bottom: Highlight; } :host([appearance='accent']:hover:not(:disabled)) .base { --_bg: ButtonText; --_fg: ButtonFace; } :host([appearance='accent']:active:not(:disabled)) .base, :host([appearance='accent']:state(pressed):not(:disabled)) .base { --_bg: ButtonFace; --_fg: Highlight; --_border-top: Highlight; --_border-side: Highlight; --_border-bottom: Highlight; } :host(:disabled) .base, :host([appearance]:disabled) .base { --_bg: ButtonFace; --_fg: GrayText; --_border-top: GrayText; --_border-side: GrayText; --_border-bottom: GrayText; } } `"
         },
         {
           "kind": "variable",
@@ -9287,7 +9561,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[buttonBoxStyles, buttonStateStyles]"
+          "default": "[buttonBoxStyles, standardButtonStates('button'), appearanceStyles, buttonForcedColors]"
         }
       ],
       "exports": [
@@ -9296,6 +9570,22 @@
           "name": "buttonBoxStyles",
           "declaration": {
             "name": "buttonBoxStyles",
+            "module": "src/button/button.styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "standardButtonStates",
+          "declaration": {
+            "name": "standardButtonStates",
+            "module": "src/button/button.styles.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "buttonForcedColors",
+          "declaration": {
+            "name": "buttonForcedColors",
             "module": "src/button/button.styles.ts"
           }
         },
@@ -9884,7 +10174,189 @@
           },
           "summary": "Runs a command. Matches WinUI's Button, AccentButtonStyle and SubtleButtonStyle.",
           "tagName": "win-button",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-button-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI ButtonBackground"
+            },
+            {
+              "name": "--win-button-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ButtonForeground"
+            },
+            {
+              "name": "--win-button-border-brush",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ButtonBorderBrush"
+            },
+            {
+              "name": "--win-button-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI ButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-button-border-brush-pointer-over",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-button-background-pressed",
+              "default": "var(--win-control-fill-color-tertiary)",
+              "description": "WinUI ButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI ButtonForegroundPressed"
+            },
+            {
+              "name": "--win-button-border-brush-pressed",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-button-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI ButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-button-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI ButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-button-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ButtonBorderBrushDisabled"
+            },
+            {
+              "name": "--win-accent-button-background",
+              "default": "var(--win-accent-fill-color-default)",
+              "description": "WinUI AccentButtonBackground"
+            },
+            {
+              "name": "--win-accent-button-foreground",
+              "default": "var(--win-text-on-accent-fill-color-primary)",
+              "description": "WinUI AccentButtonForeground"
+            },
+            {
+              "name": "--win-accent-button-border-brush",
+              "default": "var(--win-accent-control-elevation-border-color)",
+              "description": "WinUI AccentButtonBorderBrush"
+            },
+            {
+              "name": "--win-accent-button-background-pointer-over",
+              "default": "var(--win-accent-fill-color-secondary)",
+              "description": "WinUI AccentButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-accent-button-foreground-pointer-over",
+              "default": "var(--win-text-on-accent-fill-color-primary)",
+              "description": "WinUI AccentButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-accent-button-border-brush-pointer-over",
+              "default": "var(--win-accent-control-elevation-border-color)",
+              "description": "WinUI AccentButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-accent-button-background-pressed",
+              "default": "var(--win-accent-fill-color-tertiary)",
+              "description": "WinUI AccentButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-accent-button-foreground-pressed",
+              "default": "var(--win-text-on-accent-fill-color-secondary)",
+              "description": "WinUI AccentButtonForegroundPressed"
+            },
+            {
+              "name": "--win-accent-button-border-brush-pressed",
+              "default": "var(--win-control-fill-color-transparent)",
+              "description": "WinUI AccentButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-accent-button-background-disabled",
+              "default": "var(--win-accent-fill-color-disabled)",
+              "description": "WinUI AccentButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-accent-button-foreground-disabled",
+              "default": "var(--win-text-on-accent-fill-color-disabled)",
+              "description": "WinUI AccentButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-accent-button-border-brush-disabled",
+              "default": "var(--win-control-fill-color-transparent)",
+              "description": "WinUI AccentButtonBorderBrushDisabled"
+            },
+            {
+              "name": "--win-subtle-button-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI SubtleButtonBackground"
+            },
+            {
+              "name": "--win-subtle-button-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI SubtleButtonForeground"
+            },
+            {
+              "name": "--win-subtle-button-border-brush",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI SubtleButtonBorderBrush"
+            },
+            {
+              "name": "--win-subtle-button-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI SubtleButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-subtle-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI SubtleButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-subtle-button-border-brush-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI SubtleButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-subtle-button-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI SubtleButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-subtle-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI SubtleButtonForegroundPressed"
+            },
+            {
+              "name": "--win-subtle-button-border-brush-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI SubtleButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-subtle-button-background-disabled",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI SubtleButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-subtle-button-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI SubtleButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-subtle-button-border-brush-disabled",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI SubtleButtonBorderBrushDisabled"
+            }
+          ]
         }
       ],
       "exports": [
@@ -19792,7 +20264,7 @@
         {
           "kind": "variable",
           "name": "dropDownButtonStyles",
-          "default": "css` :host { --_chevron: var(--win-text-fill-color-secondary); } /* * WinUI's content row is as tall as its tallest child: 19 for a TextBlock line, 20 for * a FontIcon (Gallery: 32 and 33 tall). So the padding is ButtonPadding's own 5 / 6, * and the label's 20px text line counts as 19 (its last DIP overlaps the bottom * padding, leaving the text where Button draws it); element content such as an icon * gets that DIP back and counts at its full height. The chevron carries its own 8 DIP * margin, so the surface's gap is not used. */ .base { outline: none; } .base:focus-visible > .focus-ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } .base { gap: 0; padding-bottom: 6px; } .label { margin-bottom: -1px; } .label ::slotted(*) { margin-bottom: 1px; } .content { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: var(--win-space-8); } .chevron { flex: none; display: block; width: 12px; height: 12px; margin-inline-start: var(--win-space-8); color: var(--_chevron); overflow: visible; } /* --- States ------------------------------------------------------------------ */ :host(:hover:not(:disabled):not(:state(open)):not(:state(dismissing))) { --_bg: var(--win-control-fill-color-secondary); --_chevron: var(--win-text-fill-color-tertiary); } :host(:active:not(:disabled):not(:state(open)):not(:state(dismissing))), :host(:state(pressed):not(:disabled)) { --_bg: var(--win-control-fill-color-tertiary); --_fg: var(--win-text-fill-color-secondary); --_chevron: var(--win-text-fill-color-tertiary); --_border-top: var(--win-control-stroke-color-default); --_border-side: var(--win-control-stroke-color-default); --_border-bottom: var(--win-control-stroke-color-default); } :host(:disabled) { --_bg: var(--win-control-fill-color-disabled); --_fg: var(--win-text-fill-color-disabled); --_chevron: var(--win-text-fill-color-disabled); --_border-top: var(--win-control-stroke-color-default); --_border-side: var(--win-control-stroke-color-default); --_border-bottom: var(--win-control-stroke-color-default); } /* High contrast: the Button's system colors; the chevron follows the text. */ @media (forced-colors: active) { .base { forced-color-adjust: none; --_bg: ButtonFace; --_fg: ButtonText; --_chevron: ButtonText; --_border-top: ButtonText; --_border-side: ButtonText; --_border-bottom: ButtonText; } :host(:hover:not(:disabled):not(:state(open)):not(:state(dismissing))) .base { --_bg: HighlightText; --_fg: Highlight; --_chevron: Highlight; --_border-top: Highlight; --_border-side: Highlight; --_border-bottom: Highlight; } :host(:active:not(:disabled):not(:state(open)):not(:state(dismissing))) .base, :host(:state(pressed):not(:disabled)) .base { --_bg: HighlightText; --_fg: Highlight; --_chevron: Highlight; --_border-top: HighlightText; --_border-side: HighlightText; --_border-bottom: HighlightText; } :host(:disabled) .base { --_bg: ButtonFace; --_fg: GrayText; --_chevron: GrayText; --_border-top: GrayText; --_border-side: GrayText; --_border-bottom: GrayText; } } `",
+          "default": "css` :host { ${brushes('button', '', 'control-fill-color-default', 'text-fill-color-primary', CONTROL_ELEVATION)} --_chevron: ${brush('drop-down-button-foreground-secondary', 'text-fill-color-secondary')}; } /* * WinUI's content row is as tall as its tallest child: 19 for a TextBlock line, 20 for * a FontIcon (Gallery: 32 and 33 tall). So the padding is ButtonPadding's own 5 / 6, * and the label's 20px text line counts as 19 (its last DIP overlaps the bottom * padding, leaving the text where Button draws it); element content such as an icon * gets that DIP back and counts at its full height. The chevron carries its own 8 DIP * margin, so the surface's gap is not used. */ .base { outline: none; } .base:focus-visible > .focus-ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } .base { gap: 0; padding-bottom: 6px; } .label { margin-bottom: -1px; } .label ::slotted(*) { margin-bottom: 1px; } .content { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: var(--win-space-8); } .chevron { flex: none; display: block; width: 12px; height: 12px; margin-inline-start: var(--win-space-8); color: var(--_chevron); overflow: visible; } /* --- States ------------------------------------------------------------------ */ :host(:hover:not(:disabled):not(:state(open)):not(:state(dismissing))) { ${brushes('button', 'pointer-over', 'control-fill-color-secondary', 'text-fill-color-primary', CONTROL_ELEVATION)} --_chevron: ${brush('drop-down-button-foreground-secondary-pointer-over', 'text-fill-color-tertiary')}; } :host(:active:not(:disabled):not(:state(open)):not(:state(dismissing))), :host(:state(pressed):not(:disabled)) { ${brushes('button', 'pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')} --_chevron: ${brush('drop-down-button-foreground-secondary-pressed', 'text-fill-color-tertiary')}; } :host(:disabled) { ${brushes('button', 'disabled', 'control-fill-color-disabled', 'text-fill-color-disabled', 'control-stroke-color-default')} --_chevron: var(--_fg); } /* High contrast: the Button's system colors; the chevron follows the text. */ @media (forced-colors: active) { .base { forced-color-adjust: none; --_bg: ButtonFace; --_fg: ButtonText; --_chevron: ButtonText; --_border-top: ButtonText; --_border-side: ButtonText; --_border-bottom: ButtonText; } :host(:hover:not(:disabled):not(:state(open)):not(:state(dismissing))) .base { --_bg: HighlightText; --_fg: Highlight; --_chevron: Highlight; --_border-top: Highlight; --_border-side: Highlight; --_border-bottom: Highlight; } :host(:active:not(:disabled):not(:state(open)):not(:state(dismissing))) .base, :host(:state(pressed):not(:disabled)) .base { --_bg: HighlightText; --_fg: Highlight; --_chevron: Highlight; --_border-top: HighlightText; --_border-side: HighlightText; --_border-bottom: HighlightText; } :host(:disabled) .base { --_bg: ButtonFace; --_fg: GrayText; --_chevron: GrayText; --_border-top: GrayText; --_border-side: GrayText; --_border-bottom: GrayText; } } `",
           "description": "WinUI DefaultDropDownButtonStyle (generic.xaml, WinAppSDK WinUI 2.3.9): the Button\nsurface with a second, Auto-width column for a 12x12 chevron 8 DIP after the content.\n\n  RootGrid columns *, Auto          -> .content (centred) and .chevron\n  ChevronIcon Margin 8,0,0,0, 12x12 -> margin-inline-start 8, a 12px box\n  DropDownButtonForegroundSecondary -> TextFillColorSecondary at rest,\n                                       TextFillColorTertiary over and pressed\n\nThe surface brushes are the Button's (ButtonBackground..., ButtonForeground...,\nButtonBorderBrush...), painted through `buttonBoxStyles`' variables.\n\nWhile the menu is open the button shows its rest state: WinUI's light-dismiss layer\ntakes the pointer, so the button never sees it over the menu (or over itself). Here\nthe menu is a child of the button, so `:hover` and `:active` would otherwise match\nwhenever the pointer is over the menu."
         },
         {
@@ -20411,6 +20883,83 @@
                 "name": "WinFormElement",
                 "module": "src/base/win-element.ts"
               }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--win-button-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI ButtonBackground"
+            },
+            {
+              "name": "--win-button-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ButtonForeground"
+            },
+            {
+              "name": "--win-button-border-brush",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ButtonBorderBrush"
+            },
+            {
+              "name": "--win-drop-down-button-foreground-secondary",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI DropDownButtonForegroundSecondary"
+            },
+            {
+              "name": "--win-button-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI ButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-button-border-brush-pointer-over",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-drop-down-button-foreground-secondary-pointer-over",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI DropDownButtonForegroundSecondaryPointerOver"
+            },
+            {
+              "name": "--win-button-background-pressed",
+              "default": "var(--win-control-fill-color-tertiary)",
+              "description": "WinUI ButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI ButtonForegroundPressed"
+            },
+            {
+              "name": "--win-button-border-brush-pressed",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-drop-down-button-foreground-secondary-pressed",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI DropDownButtonForegroundSecondaryPressed"
+            },
+            {
+              "name": "--win-button-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI ButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-button-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI ButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-button-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ButtonBorderBrushDisabled"
             }
           ]
         }
@@ -22640,6 +23189,68 @@
                 "name": "WinFormElement",
                 "module": "src/base/win-element.ts"
               }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--win-hyperlink-button-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI HyperlinkButtonBackground"
+            },
+            {
+              "name": "--win-hyperlink-button-foreground",
+              "default": "var(--win-accent-text-fill-color-primary)",
+              "description": "WinUI HyperlinkButtonForeground"
+            },
+            {
+              "name": "--win-hyperlink-button-border-brush",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI HyperlinkButtonBorderBrush"
+            },
+            {
+              "name": "--win-hyperlink-button-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI HyperlinkButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-hyperlink-button-foreground-pointer-over",
+              "default": "var(--win-accent-text-fill-color-secondary)",
+              "description": "WinUI HyperlinkButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-hyperlink-button-border-brush-pointer-over",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI HyperlinkButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-hyperlink-button-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI HyperlinkButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-hyperlink-button-foreground-pressed",
+              "default": "var(--win-accent-text-fill-color-tertiary)",
+              "description": "WinUI HyperlinkButtonForegroundPressed"
+            },
+            {
+              "name": "--win-hyperlink-button-border-brush-pressed",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI HyperlinkButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-hyperlink-button-background-disabled",
+              "default": "var(--win-subtle-fill-color-disabled)",
+              "description": "WinUI HyperlinkButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-hyperlink-button-foreground-disabled",
+              "default": "var(--win-accent-text-fill-color-disabled)",
+              "description": "WinUI HyperlinkButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-hyperlink-button-border-brush-disabled",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI HyperlinkButtonBorderBrushDisabled"
             }
           ]
         }
@@ -27762,19 +28373,19 @@
         {
           "kind": "variable",
           "name": "navigationViewItemStyles",
-          "default": "css` :host { display: flow-root; flex: none; } :host(:state(top)) { display: flex; } .row { --_bg: var(--win-subtle-fill-color-transparent); --_fg: var(--win-text-fill-color-primary); --_indicator: var(--win-accent-fill-color-default); position: relative; display: flex; align-items: center; min-width: 0; min-height: var(--win-navigation-item-min-height, 36px); margin: 2px 4px; padding-inline: var(--_indent, 0px) 14px; border-radius: var(--win-corner-radius-control); background-color: var(--_bg); color: var(--_fg); outline: none; white-space: nowrap; touch-action: manipulation; cursor: default; } /* The default FocusVisualMargin of 0: both strokes lie inside the fill. */ .ring { position: absolute; inset: 3px; border-radius: max(0px, calc(var(--win-corner-radius-control) - 2px)); pointer-events: none; } .row:focus-visible > .ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } .indicator { position: absolute; inset-inline-start: var(--_indent, 0px); top: calc(50% - 8px); width: 3px; height: 16px; border-radius: 2px; background-color: var(--_indicator); opacity: 0; pointer-events: none; } .indicator.on { opacity: 1; } .icon { flex: none; display: flex; align-items: center; justify-content: center; width: calc(var(--_win-nav-compact-length, 48px) - 8px); height: 16px; overflow: hidden; font: 16px/16px var(--win-font-family-icons); } .icon svg { display: block; width: 16px; height: 16px; overflow: visible; } .icon ::slotted(*) { display: block; max-width: 16px; max-height: 16px; } .no-icon > .icon { display: none; } .no-icon.left { padding-inline-start: calc(var(--_indent, 0px) + 8px); } .label { flex: 1 1 auto; min-width: 0; margin-inline: 4px 8px; overflow: hidden; line-height: var(--win-text-block-line-height, 1.330078); } /* DirectWrite's baseline: half a pixel lower than Skia's (see info-bar.styles.ts). */ .label.text { position: relative; top: 0.5px; } .no-label > .label { display: none; } .badge { flex: none; display: none; } .has-badge > .badge { display: flex; } .chevron-box { flex: none; display: none; align-items: center; justify-content: center; align-self: stretch; width: 40px; } .has-chevron > .chevron-box { display: flex; } .has-chevron { padding-inline-end: 0; } .chevron { display: block; width: 12px; height: 12px; overflow: visible; } .expanded > .chevron-box > .chevron { rotate: 180deg; } /* --- Closed compact pane: the icon column only --- */ .compact { padding-inline-end: 0; } .compact.has-icon > .label { display: none; } .compact > .label { margin-inline: 0; } .compact > .badge { position: absolute; top: 2px; inset-inline-end: 2px; } /* --- Top pane --- */ .top { min-height: 44px; padding-inline: 0; } .top > .icon { width: 16px; margin-inline-start: 12px; } .top > .label { margin-inline: 8px 12px; } .top.no-icon > .label { margin-inline-start: 12px; } .top > .chevron-box { margin-inline-start: -16px; } .top.no-icon > .chevron-box { margin-inline-start: -12px; } /* As wide as the margin takes away: WinUI never makes the item narrower for a dot, and centers it in that room. */ .top > .badge { justify-content: center; min-width: 14px; margin-inline: -16px 2px; margin-bottom: 13px; order: 1; } .top > .indicator { inset-inline-start: calc(50% - 8px); top: auto; bottom: 4px; width: 16px; height: 3px; } .top.no-label { min-height: 36px; min-width: 36px; margin: auto 2px; } .top.no-label > .icon { margin-inline: 10px; } .top.no-label > .chevron-box { margin-inline-start: 0; } /* --- A menu that drops from the top pane --- */ .overflow { min-height: 36px; margin: 0; border-radius: 0; } .overflow > .icon { width: 16px; margin-inline-start: 16px; } .overflow > .label { margin-inline: 12px 20px; } .overflow.no-icon > .label { margin-inline-start: 16px; } .overflow > .chevron-box { margin-inline: -4px 6px; } .overflow > .indicator { inset-inline-start: calc(var(--_indent, 0px) + 4px); top: calc(50% - 12px); width: 2px; height: 24px; border-radius: var(--win-corner-radius-control); } /* --- States --- */ .selected { --_bg: var(--win-subtle-fill-color-secondary); } .row:hover { --_bg: var(--win-subtle-fill-color-secondary); } .selected:hover { --_bg: var(--win-subtle-fill-color-tertiary); } .row.pressed { --_bg: var(--win-subtle-fill-color-tertiary); --_fg: var(--win-text-fill-color-secondary); } .selected.pressed { --_bg: var(--win-subtle-fill-color-secondary); } .top.selected, .top.selected:hover, .top.selected.pressed { --_bg: var(--win-subtle-fill-color-transparent); } .row.disabled { --_bg: var(--win-subtle-fill-color-transparent); } .left.disabled { opacity: 0.3; } .top.disabled, .overflow.disabled { --_fg: var(--win-text-fill-color-disabled); } /* --- Children --- */ .group[hidden] { display: none; } .popup { min-height: 0; flex-direction: column; } .popup > .surface { padding: 2px 0; } @media (forced-colors: active) { .row { forced-color-adjust: none; --_bg: transparent; --_fg: ButtonText; --_indicator: Highlight; } .selected, .top.selected, .row:hover, .row.pressed, .selected:hover { --_bg: Highlight; --_fg: HighlightText; --_indicator: HighlightText; } .row.disabled { --_bg: transparent; --_fg: GrayText; opacity: 1; } } `",
+          "default": "css` :host { display: flow-root; flex: none; } :host(:state(top)) { display: flex; } .row { --_bg: ${brush('navigation-view-item-background', 'subtle-fill-color-transparent')}; --_fg: ${brush('navigation-view-item-foreground', 'text-fill-color-primary')}; --_indicator: ${brush('navigation-view-selection-indicator-foreground', 'accent-fill-color-default')}; position: relative; display: flex; align-items: center; min-width: 0; min-height: var(--win-navigation-item-min-height, 36px); margin: 2px 4px; padding-inline: var(--_indent, 0px) 14px; border-radius: var(--win-corner-radius-control); background-color: var(--_bg); color: var(--_fg); outline: none; white-space: nowrap; touch-action: manipulation; cursor: default; } /* The default FocusVisualMargin of 0: both strokes lie inside the fill. */ .ring { position: absolute; inset: 3px; border-radius: max(0px, calc(var(--win-corner-radius-control) - 2px)); pointer-events: none; } .row:focus-visible > .ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } .indicator { position: absolute; inset-inline-start: var(--_indent, 0px); top: calc(50% - 8px); width: 3px; height: 16px; border-radius: 2px; background-color: var(--_indicator); opacity: 0; pointer-events: none; } .indicator.on { opacity: 1; } .icon { flex: none; display: flex; align-items: center; justify-content: center; width: calc(var(--_win-nav-compact-length, 48px) - 8px); height: 16px; overflow: hidden; font: 16px/16px var(--win-font-family-icons); } .icon svg { display: block; width: 16px; height: 16px; overflow: visible; } .icon ::slotted(*) { display: block; max-width: 16px; max-height: 16px; } .no-icon > .icon { display: none; } .no-icon.left { padding-inline-start: calc(var(--_indent, 0px) + 8px); } .label { flex: 1 1 auto; min-width: 0; margin-inline: 4px 8px; overflow: hidden; line-height: var(--win-text-block-line-height, 1.330078); } /* DirectWrite's baseline: half a pixel lower than Skia's (see info-bar.styles.ts). */ .label.text { position: relative; top: 0.5px; } .no-label > .label { display: none; } .badge { flex: none; display: none; } .has-badge > .badge { display: flex; } .chevron-box { flex: none; display: none; align-items: center; justify-content: center; align-self: stretch; width: 40px; } .has-chevron > .chevron-box { display: flex; } .has-chevron { padding-inline-end: 0; } .chevron { display: block; width: 12px; height: 12px; overflow: visible; } .expanded > .chevron-box > .chevron { rotate: 180deg; } /* --- Closed compact pane: the icon column only --- */ .compact { padding-inline-end: 0; } .compact.has-icon > .label { display: none; } .compact > .label { margin-inline: 0; } .compact > .badge { position: absolute; top: 2px; inset-inline-end: 2px; } /* --- Top pane --- */ .top { min-height: 44px; padding-inline: 0; } .top > .icon { width: 16px; margin-inline-start: 12px; } .top > .label { margin-inline: 8px 12px; } .top.no-icon > .label { margin-inline-start: 12px; } .top > .chevron-box { margin-inline-start: -16px; } .top.no-icon > .chevron-box { margin-inline-start: -12px; } /* As wide as the margin takes away: WinUI never makes the item narrower for a dot, and centers it in that room. */ .top > .badge { justify-content: center; min-width: 14px; margin-inline: -16px 2px; margin-bottom: 13px; order: 1; } .top > .indicator { inset-inline-start: calc(50% - 8px); top: auto; bottom: 4px; width: 16px; height: 3px; } .top.no-label { min-height: 36px; min-width: 36px; margin: auto 2px; } .top.no-label > .icon { margin-inline: 10px; } .top.no-label > .chevron-box { margin-inline-start: 0; } /* --- A menu that drops from the top pane --- */ .overflow { min-height: 36px; margin: 0; border-radius: 0; } .overflow > .icon { width: 16px; margin-inline-start: 16px; } .overflow > .label { margin-inline: 12px 20px; } .overflow.no-icon > .label { margin-inline-start: 16px; } .overflow > .chevron-box { margin-inline: -4px 6px; } .overflow > .indicator { inset-inline-start: calc(var(--_indent, 0px) + 4px); top: calc(50% - 12px); width: 2px; height: 24px; border-radius: var(--win-corner-radius-control); } /* --- States --- */ .top, .overflow { --_fg: ${brush('top-navigation-view-item-foreground', 'text-fill-color-primary')}; } .selected { --_bg: ${brush('navigation-view-item-background-selected', 'subtle-fill-color-secondary')}; --_fg: ${brush('navigation-view-item-foreground-selected', 'text-fill-color-primary')}; } .row:hover { --_bg: ${brush('navigation-view-item-background-pointer-over', 'subtle-fill-color-secondary')}; --_fg: ${brush('navigation-view-item-foreground-pointer-over', 'text-fill-color-primary')}; } .selected:hover { --_bg: ${brush('navigation-view-item-background-selected-pointer-over', 'subtle-fill-color-tertiary')}; --_fg: ${brush('navigation-view-item-foreground-selected-pointer-over', 'text-fill-color-primary')}; } .row.pressed { --_bg: ${brush('navigation-view-item-background-pressed', 'subtle-fill-color-tertiary')}; --_fg: ${brush('navigation-view-item-foreground-pressed', 'text-fill-color-secondary')}; } .selected.pressed { --_bg: ${brush('navigation-view-item-background-selected-pressed', 'subtle-fill-color-secondary')}; --_fg: ${brush('navigation-view-item-foreground-selected-pressed', 'text-fill-color-secondary')}; } .top:hover { --_bg: ${brush('top-navigation-view-item-background-pointer-over', 'subtle-fill-color-secondary')}; --_fg: ${brush('top-navigation-view-item-foreground-pointer-over', 'text-fill-color-primary')}; } .top.pressed { --_bg: ${brush('top-navigation-view-item-background-pressed', 'subtle-fill-color-tertiary')}; --_fg: ${brush('top-navigation-view-item-foreground-pressed', 'text-fill-color-secondary')}; } .top.selected { --_bg: ${brush('top-navigation-view-item-background-selected', 'subtle-fill-color-transparent')}; --_fg: ${brush('top-navigation-view-item-foreground-selected', 'text-fill-color-primary')}; } .top.selected:hover { --_bg: ${brush('top-navigation-view-item-background-selected-pointer-over', 'subtle-fill-color-transparent')}; --_fg: ${brush('top-navigation-view-item-foreground-selected-pointer-over', 'text-fill-color-primary')}; } .top.selected.pressed { --_bg: ${brush('top-navigation-view-item-background-selected-pressed', 'subtle-fill-color-transparent')}; --_fg: ${brush('top-navigation-view-item-foreground-selected-pressed', 'text-fill-color-secondary')}; } .row.disabled { --_bg: ${brush('navigation-view-item-background-disabled', 'subtle-fill-color-transparent')}; } /* WinUI's disabled item on the left is the one at rest, at this opacity. */ .left.disabled { --_fg: ${brush('navigation-view-item-foreground', 'text-fill-color-primary')}; opacity: 0.3; } .top.disabled, .overflow.disabled { --_fg: ${brush('top-navigation-view-item-foreground-disabled', 'text-fill-color-disabled')}; } /* --- Children --- */ .group[hidden] { display: none; } .popup { min-height: 0; flex-direction: column; } .popup > .surface { padding: 2px 0; } @media (forced-colors: active) { .row { forced-color-adjust: none; --_bg: transparent; --_fg: ButtonText; --_indicator: Highlight; } .selected, .top.selected, .row:hover, .row.pressed, .selected:hover { --_bg: Highlight; --_fg: HighlightText; --_indicator: HighlightText; } .row.disabled { --_bg: transparent; --_fg: GrayText; opacity: 1; } } `",
           "description": "WinUI NavigationViewItem and its presenters (generic.xaml, WinAppSDK WinUI 2.3.9):\nMUX_NavigationViewItemPresenterStyleWhenOnLeftPane, ...WhenOnTopPane and\n...WhenOnTopPaneOverflow, with their icon-only and content-only states. One row serves\nall three; `left`, `top` and `overflow` on `.row` say which.\n\nLeft: MinHeight 36 and Margin 4,2 (a pitch of 40), CornerRadius 4. The icon is a 16 DIP\nbox centred in a column of CompactPaneLength - 8 (8 without an icon), the content has\nMargin 4,-1,8,-1, and a 14 DIP end margin which the 40 DIP chevron column takes over\n(Margin 0,0,-14,0). Each level below the top moves everything but the fill by 31.\nTop: 44 high with Margin 4,2; icon Margin 12,0,0,0; content 8,-1,12,-1 (12,-1 without an\nicon); chevron Margin -16,0,0,0 (-12). An item with only an icon is a 36 DIP square,\nMargin 2. Overflow: 36 high, its fill without a margin or rounded corners (the focus ring\nhas them).\n\n             rest         hover       pressed     selected    selected hover / pressed\n  Left       transparent  Secondary   Tertiary    Secondary   Tertiary / Secondary\n  Top        transparent  Secondary   Tertiary    transparent transparent\n  Overflow   as Left\n\n(SubtleFillColor*.) The text and icon are TextFillColorPrimary, Secondary while pressed.\nDisabled is an Opacity of 0.3 on the left, TextFillColorDisabled elsewhere. The\nselection indicator is AccentFillColorDefault: 3x16 on the left (radius 2), 16x3 on top,\n2x24 in the overflow menu."
         },
         {
           "kind": "variable",
           "name": "navigationViewItemHeaderStyles",
-          "default": "css` :host { display: flex; align-items: center; flex: none; height: 40px; padding-inline: calc(16px + var(--_indent, 0px)) 16px; overflow: hidden; font-weight: var(--win-font-weight-semibold); line-height: var(--win-text-block-line-height, 1.330078); color: var(--win-text-fill-color-secondary); white-space: nowrap; } .text { position: relative; top: 0.5px; opacity: 1; animation: win-nav-header-in 100ms cubic-bezier(0, 0.35, 0.15, 1) 100ms backwards; } @keyframes win-nav-header-in { from { opacity: 0; } } :host(:state(top)), :host(:state(overflow)) { padding-inline: 12px; } :host(:state(top)) { height: 48px; } :host(:state(top)) .text, :host(:state(overflow)) .text { animation: none; } :host(:state(compact)) { height: 0; } :host(:state(compact)) .text { display: none; } @media (prefers-reduced-motion: reduce) { .text { animation: none; } } `",
+          "default": "css` :host { display: flex; align-items: center; flex: none; height: 40px; padding-inline: calc(16px + var(--_indent, 0px)) 16px; overflow: hidden; font-weight: var(--win-font-weight-semibold); line-height: var(--win-text-block-line-height, 1.330078); color: ${brush('navigation-view-item-header-foreground', 'text-fill-color-secondary')}; white-space: nowrap; } .text { position: relative; top: 0.5px; opacity: 1; animation: win-nav-header-in 100ms cubic-bezier(0, 0.35, 0.15, 1) 100ms backwards; } @keyframes win-nav-header-in { from { opacity: 0; } } :host(:state(top)), :host(:state(overflow)) { padding-inline: 12px; } :host(:state(top)) { height: 48px; } :host(:state(top)) .text, :host(:state(overflow)) .text { animation: none; } :host(:state(compact)) { height: 0; } :host(:state(compact)) .text { display: none; } @media (prefers-reduced-motion: reduce) { .text { animation: none; } } `",
           "description": "NavigationViewItemHeader: 14 SemiBold TextFillColorSecondary, 40 high with Margin 16,0\n(12,0 on top and in its menus). In a closed compact pane the text fades out and the\nheight goes to 0; opening fades it back in from 100 to 200ms."
         },
         {
           "kind": "variable",
           "name": "navigationViewItemSeparatorStyles",
-          "default": "css` :host { display: block; flex: none; height: 1px; margin: 3px 0 4px; margin-inline-start: var(--_indent, 0px); background-color: var(--win-divider-stroke-color-default); } :host(:state(top)) { align-self: center; width: 1px; height: 24px; margin: 0; margin-inline: 3px 4px; } @media (forced-colors: active) { :host { background-color: CanvasText; } } `",
+          "default": "css` :host { display: block; flex: none; height: 1px; margin: 3px 0 4px; margin-inline-start: var(--_indent, 0px); background-color: ${brush('navigation-view-item-separator-foreground', 'divider-stroke-color-default')}; } :host(:state(top)) { align-self: center; background-color: ${brush('top-navigation-view-item-separator-foreground', 'divider-stroke-color-default')}; width: 1px; height: 24px; margin: 0; margin-inline: 3px 4px; } @media (forced-colors: active) { :host { background-color: CanvasText; } } `",
           "description": "NavigationViewItemSeparator: 1 DIP with Margin 0,3,0,4; on top 1x24 with Margin 3,0,4,0."
         }
       ],
@@ -27967,7 +28578,7 @@
         {
           "kind": "variable",
           "name": "navigationViewStyles",
-          "default": "css` :host { display: block; height: 100%; min-width: 0; } .root { position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: 100%; height: 100%; } /* Not otherwise: the open pane's shadow falls outside the view. */ .root[data-sliding] { overflow: hidden; overflow: clip; } .root.top { grid-template-rows: auto minmax(0, 1fr); } .root > * { grid-area: 1 / 1; } /* --- The left pane --- */ .nav { position: relative; z-index: 2; justify-self: start; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: var(--_open); min-height: 0; pointer-events: none; } .nav > * { grid-area: 1 / 1; min-width: 0; min-height: 0; pointer-events: auto; } .closed.compact > .nav:not(.closing), .closed.expanded > .nav { width: var(--_compact); } /* The border lies over the shadow and outside the acrylic, so it is no CSS border: both layers are 1px smaller, and the shadow falls under the ring. */ .fill, .shadow { display: none; margin: var(--win-stroke-width-default); border-radius: 0; border-start-end-radius: calc(${strokedRadius('overlay')} - var(--win-stroke-width-default)); border-end-end-radius: calc(${strokedRadius('overlay')} - var(--win-stroke-width-default)); pointer-events: none; } .overlay > .nav > .fill, .closing > .fill { display: block; box-shadow: 0 0 0 var(--win-stroke-width-default) var(--win-divider-stroke-color-default); background: var(--win-acrylic-in-app-fill-color-default-fallback); } .overlay > .nav > .shadow, .closing > .shadow { display: block; /* PaneOverlayShadowDepth is 16, a tooltip's, where flyouts have 32. */ box-shadow: var(--win-elevation-tooltip); } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .overlay > .nav > .fill, .closing > .fill { background-color: var(--win-acrylic-in-app-fill-color-default); -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter); backdrop-filter: var(--win-acrylic-backdrop-filter); } } .pane { display: flex; flex-direction: column; width: var(--_open); padding-block: 4px; overflow: hidden; } .closed.compact > .nav > .pane, .closed.expanded > .nav > .pane { width: var(--_compact); } .closed.minimal > .nav:not(.closing) > .pane { visibility: hidden; } /* The light dismiss layer, over the content and under the pane. */ .dismiss { display: none; z-index: 1; } .overlay > .dismiss { display: block; } /* --- Buttons --- */ .buttons { z-index: 1; display: flex; flex-direction: column; align-items: flex-start; align-self: start; justify-self: start; padding-top: 4px; pointer-events: none; } .minimal > .nav > .buttons { flex-direction: row; } .button { --_bg: var(--win-subtle-fill-color-transparent); --_fg: var(--win-text-fill-color-primary); flex: none; position: relative; display: flex; align-items: center; width: 40px; height: 36px; margin: 2px 4px; padding: 0; border: 0; border-radius: var(--win-corner-radius-control); background: var(--_bg); color: var(--_fg); font: inherit; text-align: start; outline: none; cursor: default; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .button[hidden] { display: none; } .minimal > .nav > .buttons > .back { margin-inline-end: 0; } .button:hover { --_bg: var(--win-subtle-fill-color-secondary); } .button:active, .button.pressed { --_bg: var(--win-subtle-fill-color-tertiary); --_fg: var(--win-text-fill-color-secondary); } .button:disabled { --_bg: var(--win-subtle-fill-color-transparent); --_fg: var(--win-text-fill-color-disabled); } .button-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 16px; font: 16px/16px var(--win-font-family-icons); } .button-icon svg { display: block; width: 16px; height: 16px; overflow: visible; } .shaft { transform-origin: 7.5px 0; } .back .button-icon:dir(rtl) { transform: scaleX(-1); } .ring { position: absolute; inset: 3px; border-radius: max(0px, calc(var(--win-corner-radius-control) - 2px)); pointer-events: none; } .button:focus-visible > .ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } /* With a title the toggle is as wide as the pane, and starts after a back or close button beside it. */ .toggle.titled { width: calc(var(--_open) - 8px); } .minimal > .nav > .buttons > .back:not([hidden]) ~ .toggle.titled { width: calc(var(--_open) - 48px); } .title { min-width: 0; overflow: hidden; font-weight: var(--win-font-weight-semibold); line-height: var(--win-text-block-line-height, 1.330078); white-space: nowrap; } .toggle > .title { flex: 1 1 auto; position: relative; top: -0.5px; padding-inline-start: 3px; } /* --- Pane rows --- */ .back-space { flex: none; height: 40px; } .head { flex: none; display: flex; align-items: center; min-width: 0; } .head.toggle-row { min-height: 40px; padding-inline-start: 48px; } .minimal > .nav .head.toggle-row.beside { padding-inline-start: 88px; } .head > .title { align-self: stretch; flex: none; display: flex; align-items: center; max-width: 100%; height: 40px; padding-inline-start: 16px; } .head > .pane-header { flex: 1 1 auto; min-width: 0; } .search { flex: none; display: flex; flex-direction: column; justify-content: center; min-height: 40px; margin-bottom: 8px; padding-inline: 16px; } .search ::slotted(*) { width: 100%; } .search.collapsed { padding-inline: 0; } .custom { flex: none; min-width: 0; } .lists { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; } .list { flex: 0 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; } .closed.compact > .nav .list, .closed.expanded > .nav .list { scrollbar-width: none; } /* The free room is the menu's: a list as tall as its items would cut off those that still slide up when others collapse. */ .list.menu { flex-grow: 1; } .list.footer { flex-shrink: 0; } .split { flex: none; height: 1px; margin: 3px 0 6px; background: var(--win-divider-stroke-color-default); } .split[hidden] { display: none; } .pane-footer { flex: none; margin-bottom: 4px; } /* --- The top pane --- */ .bar { position: relative; z-index: 1; display: flex; align-items: center; height: 48px; margin-inline: 4px; min-width: 0; } .root.top > .content { grid-area: 2 / 1; } .bar > * { flex: none; } .bar > .button { margin: 0; } .bar > .title { margin-inline: 16px; top: 0; } .bar-menu, .bar-footer { display: flex; align-items: stretch; height: 48px; } .more { height: 40px; border-radius: 0; } .more > .ring { border-radius: 0; } .bar > .custom { flex: 1 1 0; min-width: 48px; overflow: hidden; } .custom-inner { width: max-content; } .bar > .search { min-width: 216px; margin: 0 4px; padding: 0; } .bar > .pane-footer { display: flex; align-items: center; margin: 0; } .popup { min-height: 0; } .popup > .surface { padding: 2px 0; } /* --- Content --- */ .content { position: relative; z-index: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; margin-inline-start: var(--_open); border: 0 solid var(--win-card-stroke-color-default); border-block-start-width: var(--win-stroke-width-default); border-inline-start-width: var(--win-stroke-width-default); border-start-start-radius: ${strokedRadius('overlay')}; background: var(--win-layer-fill-color-default) padding-box; overflow: hidden; overflow: clip; -webkit-user-select: text; user-select: text; cursor: auto; } .compact > .content, .closed.expanded > .content { margin-inline-start: var(--_compact); } .minimal > .content, .top > .content, .no-pane > .content { margin-inline-start: 0; border-inline-start-width: 0; border-start-start-radius: 0; } .header { flex: none; min-height: 36px; margin: 44px 0 0 0; margin-inline-start: var(--_header-start, 56px); font: var(--win-type-title); /* WinUI sets no type ramp family here, so the optical size is the font size in points. */ font-variation-settings: 'opsz' 21; line-height: var(--win-text-block-line-height, 1.330078); } .header-text { position: relative; top: 0.5px; } .header ::slotted(*) { font-variation-settings: normal; } .root.top > .content > .header { margin-inline-start: 56px; } .body { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; } @media (prefers-reduced-motion: reduce) { .popup.open, .popup.open > .surface { animation: none; } } @media (forced-colors: active) { .overlay > .nav > .fill, .closing > .fill { forced-color-adjust: none; box-shadow: 0 0 0 var(--win-stroke-width-default) CanvasText; background: Canvas; -webkit-backdrop-filter: none; backdrop-filter: none; } .button { forced-color-adjust: none; --_bg: transparent; --_fg: ButtonText; } .button:hover, .button:active { --_bg: Highlight; --_fg: HighlightText; } .button:disabled { --_bg: transparent; --_fg: GrayText; } .split { background: CanvasText; } } `",
+          "default": "css` :host { display: block; height: 100%; min-width: 0; } .root { position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: 100%; height: 100%; } /* Not otherwise: the open pane's shadow falls outside the view. */ .root[data-sliding] { overflow: hidden; overflow: clip; } .root.top { grid-template-rows: auto minmax(0, 1fr); } .root > * { grid-area: 1 / 1; } /* --- The left pane --- */ .nav { position: relative; z-index: 2; justify-self: start; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: var(--_open); min-height: 0; pointer-events: none; } .nav > * { grid-area: 1 / 1; min-width: 0; min-height: 0; pointer-events: auto; } .closed.compact > .nav:not(.closing), .closed.expanded > .nav { width: var(--_compact); } .root:not(.overlay, .minimal, .top) > .nav:not(.closing) { background: ${brush('navigation-view-expanded-pane-background', 'solid-background-fill-color-transparent')}; } /* The border lies over the shadow and outside the acrylic, so it is no CSS border: both layers are 1px smaller, and the shadow falls under the ring. */ .fill, .shadow { z-index: -1; /* under what a page puts in the pane, which has no layer of its own */ display: none; margin: var(--win-stroke-width-default); border-radius: 0; border-start-end-radius: calc(${strokedRadius('overlay')} - var(--win-stroke-width-default)); border-end-end-radius: calc(${strokedRadius('overlay')} - var(--win-stroke-width-default)); pointer-events: none; } .overlay > .nav > .fill, .closing > .fill { display: block; box-shadow: 0 0 0 var(--win-stroke-width-default) ${brush('navigation-view-item-separator-foreground', 'divider-stroke-color-default')}; background: ${brush('navigation-view-default-pane-background', 'acrylic-in-app-fill-color-default-fallback')}; } .overlay > .nav > .shadow, .closing > .shadow { display: block; /* PaneOverlayShadowDepth is 16, a tooltip's, where flyouts have 32. */ box-shadow: var(--win-elevation-tooltip); } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .overlay > .nav > .fill, .closing > .fill { background-color: ${brush('navigation-view-default-pane-background', 'acrylic-in-app-fill-color-default')}; -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter); backdrop-filter: var(--win-acrylic-backdrop-filter); } } .pane { display: flex; flex-direction: column; width: var(--_open); padding-block: 4px; overflow: hidden; } .closed.compact > .nav > .pane, .closed.expanded > .nav > .pane { width: var(--_compact); } .closed.minimal > .nav:not(.closing) > .pane { visibility: hidden; } /* The light dismiss layer, over the content and under the pane. */ .dismiss { display: none; z-index: 1; } .overlay > .dismiss { display: block; } /* --- Buttons --- */ .buttons { z-index: 1; display: flex; flex-direction: column; align-items: flex-start; align-self: start; justify-self: start; padding-top: 4px; pointer-events: none; } .minimal > .nav > .buttons { flex-direction: row; } .button { --_bg: ${brush('navigation-view-item-background', 'subtle-fill-color-transparent')}; --_fg: ${brush('navigation-view-item-foreground', 'text-fill-color-primary')}; flex: none; position: relative; display: flex; align-items: center; width: 40px; height: 36px; margin: 2px 4px; padding: 0; border: 0; border-radius: var(--win-corner-radius-control); background: var(--_bg); color: var(--_fg); font: inherit; text-align: start; outline: none; cursor: default; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .button[hidden] { display: none; } .minimal > .nav > .buttons > .back { margin-inline-end: 0; } .back { --_bg: ${brush('navigation-view-back-button-background', 'subtle-fill-color-transparent')}; } .button:hover { --_bg: ${brush('navigation-view-button-background-pointer-over', 'subtle-fill-color-secondary')}; --_fg: ${brush('navigation-view-button-foreground-pointer-over', 'text-fill-color-primary')}; } .button:active, .button.pressed { --_bg: ${brush('navigation-view-button-background-pressed', 'subtle-fill-color-tertiary')}; --_fg: ${brush('navigation-view-button-foreground-pressed', 'text-fill-color-secondary')}; } .button:disabled { --_bg: var(--win-subtle-fill-color-transparent); --_fg: ${brush('navigation-view-button-foreground-disabled', 'text-fill-color-disabled')}; } .button-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 16px; font: 16px/16px var(--win-font-family-icons); } .button-icon svg { display: block; width: 16px; height: 16px; overflow: visible; } .shaft { transform-origin: 7.5px 0; } .back .button-icon:dir(rtl) { transform: scaleX(-1); } .ring { position: absolute; inset: 3px; border-radius: max(0px, calc(var(--win-corner-radius-control) - 2px)); pointer-events: none; } .button:focus-visible > .ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } /* With a title the toggle is as wide as the pane, and starts after a back or close button beside it. */ .toggle.titled { width: calc(var(--_open) - 8px); } .minimal > .nav > .buttons > .back:not([hidden]) ~ .toggle.titled { width: calc(var(--_open) - 48px); } .title { min-width: 0; overflow: hidden; font-weight: var(--win-font-weight-semibold); line-height: var(--win-text-block-line-height, 1.330078); white-space: nowrap; } .toggle > .title { flex: 1 1 auto; position: relative; top: -0.5px; padding-inline-start: 3px; } /* --- Pane rows --- */ .back-space { flex: none; height: 40px; } .head { flex: none; display: flex; align-items: center; min-width: 0; } .head.toggle-row { min-height: 40px; padding-inline-start: 48px; } .minimal > .nav .head.toggle-row.beside { padding-inline-start: 88px; } .head > .title { align-self: stretch; flex: none; display: flex; align-items: center; max-width: 100%; height: 40px; padding-inline-start: 16px; } .head > .pane-header { flex: 1 1 auto; min-width: 0; } .search { flex: none; display: flex; flex-direction: column; justify-content: center; min-height: 40px; margin-bottom: 8px; padding-inline: 16px; } .search ::slotted(*) { width: 100%; } .search.collapsed { padding-inline: 0; } .custom { flex: none; min-width: 0; } .lists { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; } .list { flex: 0 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; } .closed.compact > .nav .list, .closed.expanded > .nav .list { scrollbar-width: none; } /* The free room is the menu's: a list as tall as its items would cut off those that still slide up when others collapse. */ .list.menu { flex-grow: 1; } .list.footer { flex-shrink: 0; } .split { flex: none; height: 1px; margin: 3px 0 6px; background: ${brush('navigation-view-item-separator-foreground', 'divider-stroke-color-default')}; } .split[hidden] { display: none; } .pane-footer { flex: none; margin-bottom: 4px; } /* --- The top pane --- */ .bar { position: relative; z-index: 1; display: flex; align-items: center; height: 48px; margin-inline: 4px; min-width: 0; } .root.top::before { content: ''; grid-area: 1 / 1; z-index: -1; background: ${brush('navigation-view-top-pane-background', 'solid-background-fill-color-transparent')}; } .root.top > .content { grid-area: 2 / 1; } .bar > * { flex: none; } .bar > .button { margin: 0; } .bar > .title { margin-inline: 16px; top: 0; } .bar-menu, .bar-footer { display: flex; align-items: stretch; height: 48px; } .more { height: 40px; border-radius: 0; } .more > .ring { border-radius: 0; } .bar > .custom { flex: 1 1 0; min-width: 48px; overflow: hidden; } .custom-inner { width: max-content; } .bar > .search { min-width: 216px; margin: 0 4px; padding: 0; } .bar > .pane-footer { display: flex; align-items: center; margin: 0; } .popup { min-height: 0; } .popup > .surface { padding: 2px 0; } /* --- Content --- */ .content { position: relative; z-index: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; margin-inline-start: var(--_open); border: 0 solid ${brush('navigation-view-content-grid-border-brush', 'card-stroke-color-default')}; border-block-start-width: var(--win-stroke-width-default); border-inline-start-width: var(--win-stroke-width-default); border-start-start-radius: ${strokedRadius('overlay')}; background: ${brush('navigation-view-content-background', 'layer-fill-color-default')} padding-box; overflow: hidden; overflow: clip; -webkit-user-select: text; user-select: text; cursor: auto; } .compact > .content, .closed.expanded > .content { margin-inline-start: var(--_compact); } .minimal > .content, .top > .content, .no-pane > .content { margin-inline-start: 0; border-inline-start-width: 0; border-start-start-radius: 0; } .header { flex: none; min-height: 36px; margin: 44px 0 0 0; margin-inline-start: var(--_header-start, 56px); font: var(--win-type-title); /* WinUI sets no type ramp family here, so the optical size is the font size in points. */ font-variation-settings: 'opsz' 21; line-height: var(--win-text-block-line-height, 1.330078); } .header-text { position: relative; top: 0.5px; } .header ::slotted(*) { font-variation-settings: normal; } .root.top > .content > .header { margin-inline-start: 56px; } .body { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; } @media (prefers-reduced-motion: reduce) { .popup.open, .popup.open > .surface { animation: none; } } @media (forced-colors: active) { .overlay > .nav > .fill, .closing > .fill { forced-color-adjust: none; box-shadow: 0 0 0 var(--win-stroke-width-default) CanvasText; background: Canvas; -webkit-backdrop-filter: none; backdrop-filter: none; } .button { forced-color-adjust: none; --_bg: transparent; --_fg: ButtonText; } .button:hover, .button:active { --_bg: Highlight; --_fg: HighlightText; } .button:disabled { --_bg: transparent; --_fg: GrayText; } .split { background: CanvasText; } } `",
           "description": "WinUI NavigationView (generic.xaml, WinAppSDK WinUI 2.3.9), checked against the Gallery.\n\nThe pane is OpenPaneLength (320) or CompactPaneLength (48) wide and the content starts\nexactly at its edge. Inside it, from the top: 1 DIP of border and 3 of margin, a row of\n40 for the back button, one for the toggle (40x36, Margin 4,2) with the pane header, the\nauto suggest box (40 and 8 below), the custom content, the menu, and at the bottom the\npane footer (4 below) and the footer menu with the settings item, ending 4 from the edge.\nThe buttons are not in the pane but over it: in Minimal they sit side by side on the\ncontent, and stay there while the pane slides in under them.\n\nContent: a 1 DIP CardStrokeColorDefault border on the top and the pane's side, and a\nCornerRadius of 8 between them; only the top one, and no corner, in Minimal and Top.\nHeader Margin 56,44,0,0, 28 SemiBold.\n\nPane fill: none, or AcrylicInAppFillColorDefault while it lies over the content, with a\nDividerStrokeColorDefault border and a shadow."
         }
       ],
@@ -28135,7 +28746,14 @@
           },
           "summary": "Names a group of items in a navigation view's pane.",
           "tagName": "win-navigation-view-item-header",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-navigation-view-item-header-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI NavigationViewItemHeaderForeground"
+            }
+          ]
         }
       ],
       "exports": [
@@ -28230,7 +28848,19 @@
           },
           "summary": "Separates groups of items in a navigation view's pane.",
           "tagName": "win-navigation-view-item-separator",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-navigation-view-item-separator-foreground",
+              "default": "var(--win-divider-stroke-color-default)",
+              "description": "WinUI NavigationViewItemSeparatorForeground"
+            },
+            {
+              "name": "--win-top-navigation-view-item-separator-foreground",
+              "default": "var(--win-divider-stroke-color-default)",
+              "description": "WinUI TopNavigationViewItemSeparatorForeground"
+            }
+          ]
         }
       ],
       "exports": [
@@ -29005,7 +29635,139 @@
           },
           "summary": "A destination in a navigation view's pane, with an icon, a label and, if it has any, child items.\n\nPut it in the view's `menu` or `footer-menu` slot, or in another item's `menu` slot to\nnest it. Children open in place in an open pane, and in a flyout from a closed or a top\npane.",
           "tagName": "win-navigation-view-item",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-navigation-view-item-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI NavigationViewItemBackground"
+            },
+            {
+              "name": "--win-navigation-view-item-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI NavigationViewItemForeground"
+            },
+            {
+              "name": "--win-navigation-view-selection-indicator-foreground",
+              "default": "var(--win-accent-fill-color-default)",
+              "description": "WinUI NavigationViewSelectionIndicatorForeground"
+            },
+            {
+              "name": "--win-top-navigation-view-item-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TopNavigationViewItemForeground"
+            },
+            {
+              "name": "--win-navigation-view-item-background-selected",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI NavigationViewItemBackgroundSelected"
+            },
+            {
+              "name": "--win-navigation-view-item-foreground-selected",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI NavigationViewItemForegroundSelected"
+            },
+            {
+              "name": "--win-navigation-view-item-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI NavigationViewItemBackgroundPointerOver"
+            },
+            {
+              "name": "--win-navigation-view-item-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI NavigationViewItemForegroundPointerOver"
+            },
+            {
+              "name": "--win-navigation-view-item-background-selected-pointer-over",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI NavigationViewItemBackgroundSelectedPointerOver"
+            },
+            {
+              "name": "--win-navigation-view-item-foreground-selected-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI NavigationViewItemForegroundSelectedPointerOver"
+            },
+            {
+              "name": "--win-navigation-view-item-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI NavigationViewItemBackgroundPressed"
+            },
+            {
+              "name": "--win-navigation-view-item-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI NavigationViewItemForegroundPressed"
+            },
+            {
+              "name": "--win-navigation-view-item-background-selected-pressed",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI NavigationViewItemBackgroundSelectedPressed"
+            },
+            {
+              "name": "--win-navigation-view-item-foreground-selected-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI NavigationViewItemForegroundSelectedPressed"
+            },
+            {
+              "name": "--win-top-navigation-view-item-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI TopNavigationViewItemBackgroundPointerOver"
+            },
+            {
+              "name": "--win-top-navigation-view-item-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TopNavigationViewItemForegroundPointerOver"
+            },
+            {
+              "name": "--win-top-navigation-view-item-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI TopNavigationViewItemBackgroundPressed"
+            },
+            {
+              "name": "--win-top-navigation-view-item-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TopNavigationViewItemForegroundPressed"
+            },
+            {
+              "name": "--win-top-navigation-view-item-background-selected",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI TopNavigationViewItemBackgroundSelected"
+            },
+            {
+              "name": "--win-top-navigation-view-item-foreground-selected",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TopNavigationViewItemForegroundSelected"
+            },
+            {
+              "name": "--win-top-navigation-view-item-background-selected-pointer-over",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI TopNavigationViewItemBackgroundSelectedPointerOver"
+            },
+            {
+              "name": "--win-top-navigation-view-item-foreground-selected-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TopNavigationViewItemForegroundSelectedPointerOver"
+            },
+            {
+              "name": "--win-top-navigation-view-item-background-selected-pressed",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI TopNavigationViewItemBackgroundSelectedPressed"
+            },
+            {
+              "name": "--win-top-navigation-view-item-foreground-selected-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TopNavigationViewItemForegroundSelectedPressed"
+            },
+            {
+              "name": "--win-navigation-view-item-background-disabled",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI NavigationViewItemBackgroundDisabled"
+            },
+            {
+              "name": "--win-top-navigation-view-item-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TopNavigationViewItemForegroundDisabled"
+            }
+          ]
         }
       ],
       "exports": [
@@ -30630,7 +31392,79 @@
           },
           "summary": "App navigation that adapts to its width: a full pane, a strip of icons, a menu button, or a bar on top.\n\n```html\n<win-navigation-view header=\"Home\">\n<win-navigation-view-item slot=\"menu\" icon=\"&#xE80F;\" selected>Home</win-navigation-view-item>\n<win-navigation-view-item slot=\"menu\" icon=\"&#xE77B;\">Account</win-navigation-view-item>\n<p>The page</p>\n</win-navigation-view>\n```\n\nIt fills its parent, so give the parent (or the view) a height. In the default `auto`\nmode the pane is open from 1008 wide (its own width, not the window's), a strip of icons\nfrom 641 and a menu button below that.",
           "tagName": "win-navigation-view",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-navigation-view-expanded-pane-background",
+              "default": "var(--win-solid-background-fill-color-transparent)",
+              "description": "WinUI NavigationViewExpandedPaneBackground"
+            },
+            {
+              "name": "--win-navigation-view-item-separator-foreground",
+              "default": "var(--win-divider-stroke-color-default)",
+              "description": "WinUI NavigationViewItemSeparatorForeground"
+            },
+            {
+              "name": "--win-navigation-view-default-pane-background",
+              "default": "var(--win-acrylic-in-app-fill-color-default)",
+              "description": "WinUI NavigationViewDefaultPaneBackground"
+            },
+            {
+              "name": "--win-navigation-view-item-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI NavigationViewItemBackground"
+            },
+            {
+              "name": "--win-navigation-view-item-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI NavigationViewItemForeground"
+            },
+            {
+              "name": "--win-navigation-view-back-button-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI NavigationViewBackButtonBackground"
+            },
+            {
+              "name": "--win-navigation-view-button-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI NavigationViewButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-navigation-view-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI NavigationViewButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-navigation-view-button-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI NavigationViewButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-navigation-view-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI NavigationViewButtonForegroundPressed"
+            },
+            {
+              "name": "--win-navigation-view-button-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI NavigationViewButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-navigation-view-top-pane-background",
+              "default": "var(--win-solid-background-fill-color-transparent)",
+              "description": "WinUI NavigationViewTopPaneBackground"
+            },
+            {
+              "name": "--win-navigation-view-content-grid-border-brush",
+              "default": "var(--win-card-stroke-color-default)",
+              "description": "WinUI NavigationViewContentGridBorderBrush"
+            },
+            {
+              "name": "--win-navigation-view-content-background",
+              "default": "var(--win-layer-fill-color-default)",
+              "description": "WinUI NavigationViewContentBackground"
+            }
+          ]
         }
       ],
       "exports": [
@@ -30746,7 +31580,7 @@
         {
           "kind": "variable",
           "name": "numberBoxStyles",
-          "default": "css` /* NumberBoxMinWidth 120 is set by the SpinButtonsVisible state only; otherwise the TextBox minimum (64) holds (Gallery compact sample: 102 wide). */ :host([spin-buttons='inline']) { min-width: 120px; } /* DeleteButton: MinWidth 40, ButtonLayoutGrid margin 0,4,4,4 plus a 1px transparent border. With no spin column it ends at the box's outer edge (39 inside the border, fill 5 from the edge, as TextBox); before a spin column it ends inside the box. */ .clear { max-width: 39px; } :host([spin-buttons='inline']) .clear, :host([spin-buttons='compact']) .clear { max-width: 40px; } :host([spin-buttons='inline']) .clear-visual, :host([spin-buttons='compact']) .clear-visual { right: 5px; } .spin { flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; margin: 3px 4px 3px 0; padding: 0; border: solid transparent; border-width: 1px 1px 1px 0; border-radius: ${strokedRadius('control')}; background: var(--_spin-bg, var(--win-subtle-fill-color-transparent)) padding-box; color: var(--_spin-fg, var(--win-text-fill-color-secondary)); font-family: var(--win-font-family-icons); font-size: 14px; line-height: 1; cursor: default; -webkit-user-select: none; user-select: none; touch-action: none; } .spin.down { margin-right: 3px; } .spin:hover { --_spin-bg: var(--win-subtle-fill-color-secondary); } .spin:active, .spin.pressed { --_spin-bg: var(--win-subtle-fill-color-tertiary); --_spin-fg: var(--win-text-fill-color-tertiary); } .spin:disabled { --_spin-bg: var(--win-control-fill-color-disabled); --_spin-fg: var(--win-text-fill-color-disabled); } .spin[hidden], .indicator[hidden] { display: none; } .indicator { flex: none; align-self: center; width: 12px; margin-right: 7px; color: var(--win-text-fill-color-secondary); font-family: var(--win-font-family-icons); font-size: 12px; line-height: 1; text-align: center; pointer-events: none; } .popup { position: fixed; inset: auto; --_border: var(--win-stroke-width-default); margin: var(--_border); display: none; flex-direction: column; gap: 4px; padding: 6px; border: 0; border-radius: ${innerRadius('overlay')}; background: var(--win-acrylic-background-fill-color-default-fallback); box-shadow: ${popupRing}; color: var(--win-text-fill-color-primary); z-index: 2147483647; } .popup.open { display: flex; } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .popup { background-color: var(--win-acrylic-background-fill-color-default); -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter); backdrop-filter: var(--win-acrylic-backdrop-filter); } } .popup .spin { width: 36px; height: 36px; margin: 0; border: 0; border-radius: var(--win-corner-radius-control); font-size: 16px; } :host(:disabled) .spin { --_spin-bg: var(--win-control-fill-color-disabled); --_spin-fg: var(--win-text-fill-color-disabled); } @media (forced-colors: active) { .spin, .indicator, .popup { forced-color-adjust: none; } .spin { --_spin-bg: transparent; --_spin-fg: ButtonText; } .spin:hover { --_spin-fg: Highlight; } .spin:active, .spin.pressed { --_spin-bg: Highlight; --_spin-fg: HighlightText; } .spin:disabled, :host(:disabled) .spin { --_spin-bg: transparent; --_spin-fg: GrayText; } .indicator { color: ButtonText; } .popup { margin: 0; background: ButtonFace; border: var(--_border) solid CanvasText; border-radius: ${strokedRadius('overlay')}; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } } `",
+          "default": "css` /* NumberBoxMinWidth 120 is set by the SpinButtonsVisible state only; otherwise the TextBox minimum (64) holds (Gallery compact sample: 102 wide). */ :host([spin-buttons='inline']) { min-width: 120px; } /* DeleteButton: MinWidth 40, ButtonLayoutGrid margin 0,4,4,4 plus a 1px transparent border. With no spin column it ends at the box's outer edge (39 inside the border, fill 5 from the edge, as TextBox); before a spin column it ends inside the box. */ .clear { max-width: 39px; } :host([spin-buttons='inline']) .clear, :host([spin-buttons='compact']) .clear { max-width: 40px; } :host([spin-buttons='inline']) .clear-visual, :host([spin-buttons='compact']) .clear-visual { right: 5px; } .spin { flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; margin: 3px 4px 3px 0; padding: 0; border: solid transparent; border-width: 1px 1px 1px 0; border-radius: ${strokedRadius('control')}; background: var(--_spin-bg, ${brush('text-control-button-background', 'subtle-fill-color-transparent')}) padding-box; color: var(--_spin-fg, ${brush('text-control-button-foreground', 'text-fill-color-secondary')}); font-family: var(--win-font-family-icons); font-size: 14px; line-height: 1; cursor: default; -webkit-user-select: none; user-select: none; touch-action: none; } .spin.down { margin-right: 3px; } .spin:hover { --_spin-bg: ${brush('text-control-button-background-pointer-over', 'subtle-fill-color-secondary')}; --_spin-fg: ${brush('text-control-button-foreground-pointer-over', 'text-fill-color-secondary')}; } .spin:active, .spin.pressed { --_spin-bg: ${brush('text-control-button-background-pressed', 'subtle-fill-color-tertiary')}; --_spin-fg: ${brush('text-control-button-foreground-pressed', 'text-fill-color-tertiary')}; } .spin:disabled { --_spin-bg: var(--win-control-fill-color-disabled); --_spin-fg: var(--win-text-fill-color-disabled); } .spin[hidden], .indicator[hidden] { display: none; } .indicator { flex: none; align-self: center; width: 12px; margin-right: 7px; color: ${brush('number-box-popup-indicator-foreground', 'text-fill-color-secondary')}; font-family: var(--win-font-family-icons); font-size: 12px; line-height: 1; text-align: center; pointer-events: none; } .popup { position: fixed; inset: auto; --_border: var(--win-stroke-width-default); margin: var(--_border); display: none; flex-direction: column; gap: 4px; padding: 6px; border: 0; border-radius: ${innerRadius('overlay')}; background: var(--win-acrylic-background-fill-color-default-fallback); box-shadow: ${popupRing}; color: var(--win-text-fill-color-primary); z-index: 2147483647; } .popup.open { display: flex; } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .popup { background-color: var(--win-acrylic-background-fill-color-default); -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter); backdrop-filter: var(--win-acrylic-backdrop-filter); } } .popup .spin { width: 36px; height: 36px; margin: 0; border: 0; border-radius: var(--win-corner-radius-control); font-size: 16px; } :host(:disabled) .spin { --_spin-bg: var(--win-control-fill-color-disabled); --_spin-fg: var(--win-text-fill-color-disabled); } @media (forced-colors: active) { .spin, .indicator, .popup { forced-color-adjust: none; } .spin { --_spin-bg: transparent; --_spin-fg: ButtonText; } .spin:hover { --_spin-fg: Highlight; } .spin:active, .spin.pressed { --_spin-bg: Highlight; --_spin-fg: HighlightText; } .spin:disabled, :host(:disabled) .spin { --_spin-bg: transparent; --_spin-fg: GrayText; } .indicator { color: ButtonText; } .popup { margin: 0; background: ButtonFace; border: var(--_border) solid CanvasText; border-radius: ${strokedRadius('overlay')}; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } } `",
           "description": "WinUI NumberBox (generic.xaml, WinAppSDK WinUI 2.3.9), on top of the TextBox styles.\n\nThe box is NumberBoxTextBoxStyle: DefaultTextBoxStyle with a DeleteButton column of\nMinWidth 40 (TextBox's is 30) and a SpinButtonsColumn. Gallery 2x (box 240 wide,\nfocused at 61): the delete glyph's centre is 94 DIP from the box's right edge, the\nspin chevrons' 56 and 20, as the columns below put them.\n\nInline (SpinButtonPlacementMode Inline): SpinButtonsColumn 72, holding the Up and Down\nRepeatButtons (NumberBoxSpinButtonStyle): MinWidth 32, stretched to 24 by Margin 4 /\n0,4,4,4, BorderThickness 0,1,1,1 (transparent), CornerRadius 4, glyph U+E70E / U+E70D\nat the NumberBox's FontSize 14 (the local value beats the style's 12) in the symbol\nfont. NumberBox remaps the RepeatButton brushes to TextControlButton*: transparent,\nhover SubtleFillColorSecondary, pressed SubtleFillColorTertiary with a\nTextFillColorTertiary glyph. Disabled (a bound reached, or no value) is not remapped:\nControlFillColorDisabled with a TextFillColorDisabled glyph.\n\nCompact: PopupIndicator U+EC8F, 12px, TextFillColorSecondary, margin 0,0,8,0. Focus\nopens a Popup at HorizontalOffset -21 / VerticalOffset -27 from the box's right edge:\npadding 6, 1px NumberBoxPopupBorderBrush (#0F000000 / #33000000), OverlayCornerRadius\n8, acrylic, two 36x36 RepeatButtons (font 16, the up one 4 above the down one).\n\nIn CSS the box's 1px border is outside .base's content box, so a WinUI offset from\nthe box's outer edge is one less here."
         }
       ],
@@ -32525,7 +33359,139 @@
           },
           "summary": "Numeric entry with WinUI's value semantics: the text is committed on Enter, on blur and before a step; arrows, Page Up/Down, the wheel and optional spin buttons step it; values clamp to min/max; empty is NaN. Optional expression input (`1 + 2^2`).\n\n`value` changes when text is committed, not on every keystroke, as in WinUI: typing\nfires `input` with the value unchanged, and a committed change fires `change`.",
           "tagName": "win-number-box",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-text-control-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI TextControlBackground"
+            },
+            {
+              "name": "--win-text-control-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForeground"
+            },
+            {
+              "name": "--win-text-control-border-brush",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrush"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForeground"
+            },
+            {
+              "name": "--win-text-control-header-foreground",
+              "default": "light-dark(#000000, #ffffff)",
+              "description": "WinUI TextControlHeaderForeground"
+            },
+            {
+              "name": "--win-text-control-selection-highlight-color",
+              "default": "var(--win-accent-fill-color-selected-text-background)",
+              "description": "WinUI TextControlSelectionHighlightColor"
+            },
+            {
+              "name": "--win-text-control-button-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForeground"
+            },
+            {
+              "name": "--win-text-control-button-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI TextControlButtonBackground"
+            },
+            {
+              "name": "--win-text-control-button-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI TextControlButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonForegroundPressed"
+            },
+            {
+              "name": "--win-text-control-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI TextControlBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-border-brush-pointer-over",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-background-focused",
+              "default": "var(--win-control-fill-color-input-active)",
+              "description": "WinUI TextControlBackgroundFocused"
+            },
+            {
+              "name": "--win-text-control-foreground-focused",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-border-brush-focused",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushFocused"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-focused",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-header-foreground-disabled",
+              "default": "light-dark(#00000066, #ffffff66)",
+              "description": "WinUI TextControlHeaderForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI TextControlBackgroundDisabled"
+            },
+            {
+              "name": "--win-text-control-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI TextControlBorderBrushDisabled"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlPlaceholderForegroundDisabled"
+            },
+            {
+              "name": "--win-number-box-popup-indicator-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI NumberBoxPopupIndicatorForeground"
+            }
+          ]
         }
       ],
       "exports": [
@@ -33931,7 +34897,134 @@
           },
           "summary": "Masked text entry with WinUI's reveal button. Wraps a native `<input type=\"password\">`, so password managers, autofill and IME work as in any password field.\n\nThe reveal button follows WinUI's rules (PasswordBox.cpp): it is offered only for a\npassword typed into an empty box, never for one put there by code or already there\nwhen the box gets focus; it shows while the box is focused and wider than 5em, and\nthe password shows only while the button is held. Activating it without a pointer (a\nscreen reader, as UIA's Toggle) reveals until the text changes.",
           "tagName": "win-password-box",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-text-control-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI TextControlBackground"
+            },
+            {
+              "name": "--win-text-control-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForeground"
+            },
+            {
+              "name": "--win-text-control-border-brush",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrush"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForeground"
+            },
+            {
+              "name": "--win-text-control-header-foreground",
+              "default": "light-dark(#000000, #ffffff)",
+              "description": "WinUI TextControlHeaderForeground"
+            },
+            {
+              "name": "--win-text-control-selection-highlight-color",
+              "default": "var(--win-accent-fill-color-selected-text-background)",
+              "description": "WinUI TextControlSelectionHighlightColor"
+            },
+            {
+              "name": "--win-text-control-button-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForeground"
+            },
+            {
+              "name": "--win-text-control-button-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI TextControlButtonBackground"
+            },
+            {
+              "name": "--win-text-control-button-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI TextControlButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonForegroundPressed"
+            },
+            {
+              "name": "--win-text-control-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI TextControlBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-border-brush-pointer-over",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-background-focused",
+              "default": "var(--win-control-fill-color-input-active)",
+              "description": "WinUI TextControlBackgroundFocused"
+            },
+            {
+              "name": "--win-text-control-foreground-focused",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-border-brush-focused",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushFocused"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-focused",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-header-foreground-disabled",
+              "default": "light-dark(#00000066, #ffffff66)",
+              "description": "WinUI TextControlHeaderForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI TextControlBackgroundDisabled"
+            },
+            {
+              "name": "--win-text-control-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI TextControlBorderBrushDisabled"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlPlaceholderForegroundDisabled"
+            }
+          ]
         }
       ],
       "exports": [
@@ -41599,7 +42692,7 @@
         {
           "kind": "variable",
           "name": "splitButtonStyles",
-          "default": "css` :host { display: inline-block; vertical-align: middle; font-size: var(--win-control-font-size); } .base { position: relative; display: flex; align-items: stretch; width: 100%; height: 100%; } .base { outline: none; } .base:focus-visible > .focus-ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } /* FocusVisualMargin -1: the ring's 3 cover 2 of the button, above its fill. */ .focus-ring { inset: 2px; z-index: 1; border-radius: max(0px, calc(var(--win-corner-radius-control) - 1px)); } .primary, .secondary { position: relative; display: flex; align-items: center; --_bg: var(--win-control-fill-color-default); --_border-top: var(--win-control-elevation-border-color-top); --_border-side: var(--win-control-elevation-border-color); --_border-bottom: var(--win-control-elevation-border-color-bottom); --_clip: border-box; background-color: var(--_bg); background-clip: var(--_clip); color: var(--_fg); transition: background-color var(--win-duration-faster) var(--win-easing-linear); } .primary::after, .secondary::after { content: ''; position: absolute; inset: 0; border: var(--win-stroke-width-default) solid; border-color: var(--_border-top) var(--_border-side) var(--_border-bottom); pointer-events: none; } /* * The primary half's box is column 0 plus the divider column: its transparent end * border is the divider's place, under which the fill still runs. Content and the * border overlay stay inside column 0. Text counts 19 tall, as in DropDownButton: * the label's 20px line overlaps the bottom padding by 1, and element content (the * Gallery's swatch) gets that 1 back. */ .primary { flex: 1 1 auto; justify-content: center; min-width: calc(35px + var(--win-stroke-width-default)); padding: 6px 11px 7px; border-inline-end: var(--win-stroke-width-default) solid transparent; border-start-start-radius: var(--win-corner-radius-control); border-end-start-radius: var(--win-corner-radius-control); --_fg: var(--win-text-fill-color-primary); } .primary::after { border-inline-end-width: 0; border-start-start-radius: ${strokedRadius('control')}; border-end-start-radius: ${strokedRadius('control')}; } .primary::before { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-end: calc(-1 * var(--win-stroke-width-default)); width: var(--win-stroke-width-default); background: var(--_divider, var(--win-control-stroke-color-default)); pointer-events: none; } /* A ContentPresenter's text does not wrap (TextWrapping NoWrap). */ .label { min-width: 0; margin-bottom: -1px; white-space: nowrap; } .label:empty { display: none; } .label ::slotted(*) { margin-bottom: 1px; } .secondary { flex: none; justify-content: flex-end; width: 35px; padding-inline-end: 12px; border-start-end-radius: var(--win-corner-radius-control); border-end-end-radius: var(--win-corner-radius-control); --_fg: var(--win-text-fill-color-secondary); } .secondary::after { border-inline-start-width: 0; border-start-end-radius: ${strokedRadius('control')}; border-end-end-radius: ${strokedRadius('control')}; } .chevron { flex: none; display: block; width: 12px; height: 12px; overflow: visible; } /* --- One half under the pointer (not with touch, not while the menu is open) ---- */ :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .primary:hover { --_bg: var(--win-control-fill-color-secondary); } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .primary:active { --_bg: var(--win-control-fill-color-tertiary); --_fg: var(--win-text-fill-color-secondary); --_border-top: var(--win-control-stroke-color-default); --_border-side: var(--win-control-stroke-color-default); --_border-bottom: var(--win-control-stroke-color-default); } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .secondary:hover { --_bg: var(--win-control-fill-color-secondary); --_fg: var(--win-text-fill-color-primary); } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .secondary:active { --_bg: var(--win-control-fill-color-tertiary); --_fg: var(--win-text-fill-color-tertiary); --_border-top: var(--win-control-stroke-color-default); --_border-side: var(--win-control-stroke-color-default); --_border-bottom: var(--win-control-stroke-color-default); } /* --- Both halves: FlyoutOpen, TouchPressed -------------------------------------- */ :host(:state(open):not(:disabled)) :is(.primary, .secondary), :host(:state(pressed):not(:disabled)) :is(.primary, .secondary), :host(:state(touch-pressed):not(:disabled)) :is(.primary, .secondary) { --_bg: var(--win-control-fill-color-tertiary); --_border-top: var(--win-control-stroke-color-default); --_border-side: var(--win-control-stroke-color-default); --_border-bottom: var(--win-control-stroke-color-default); } :host(:state(open):not(:disabled)) .primary, :host(:state(pressed):not(:disabled)) .primary, :host(:state(touch-pressed):not(:disabled)) .primary { --_fg: var(--win-text-fill-color-secondary); } :host(:state(open):not(:disabled)) .secondary, :host(:state(pressed):not(:disabled)) .secondary, :host(:state(touch-pressed):not(:disabled)) .secondary { --_fg: var(--win-text-fill-color-tertiary); } /* * Disabled: the outer fills go transparent and each inner button's own RootGrid takes * ControlFillColorDisabled, so the divider column has no fill under it. */ :host(:disabled) :is(.primary, .secondary) { --_bg: var(--win-control-fill-color-disabled); --_fg: var(--win-text-fill-color-disabled); --_border-top: var(--win-control-stroke-color-default); --_border-side: var(--win-control-stroke-color-default); --_border-bottom: var(--win-control-stroke-color-default); } :host(:disabled) .primary { --_clip: padding-box; } /* --- High contrast -------------------------------------------------------------- */ @media (forced-colors: active) { .base { forced-color-adjust: none; } .primary, .secondary { --_bg: ButtonFace; --_fg: ButtonText; --_border-top: ButtonText; --_border-side: ButtonText; --_border-bottom: ButtonText; --_divider: GrayText; } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):hover { --_bg: HighlightText; --_fg: Highlight; } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):active, :host(:state(open):not(:disabled)) :is(.primary, .secondary), :host(:state(pressed):not(:disabled)) :is(.primary, .secondary), :host(:state(touch-pressed):not(:disabled)) :is(.primary, .secondary) { --_bg: HighlightText; --_fg: Highlight; --_border-top: HighlightText; --_border-side: HighlightText; --_border-bottom: HighlightText; } :host(:disabled) :is(.primary, .secondary) { --_bg: Canvas; --_fg: GrayText; --_border-top: GrayText; --_border-side: GrayText; --_border-bottom: GrayText; } } `",
+          "default": "css` :host { display: inline-block; vertical-align: middle; font-size: var(--win-control-font-size); } .base { position: relative; display: flex; align-items: stretch; width: 100%; height: 100%; } .base { outline: none; } .base:focus-visible > .focus-ring { box-shadow: var(--win-focus-ring); outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer); outline-offset: var(--win-focus-stroke-width-inner); } /* FocusVisualMargin -1: the ring's 3 cover 2 of the button, above its fill. */ .focus-ring { inset: 2px; z-index: 1; border-radius: max(0px, calc(var(--win-corner-radius-control) - 1px)); } .primary, .secondary { position: relative; display: flex; align-items: center; ${brushes('split-button', '', 'control-fill-color-default', 'text-fill-color-primary', CONTROL_ELEVATION)} --_clip: border-box; background-color: var(--_bg); background-clip: var(--_clip); color: var(--_fg); transition: background-color var(--win-duration-faster) var(--win-easing-linear); } .primary::after, .secondary::after { content: ''; position: absolute; inset: 0; border: var(--win-stroke-width-default) solid; border-color: var(--_border-top) var(--_border-side) var(--_border-bottom); pointer-events: none; } /* * The primary half's box is column 0 plus the divider column: its transparent end * border is the divider's place, under which the fill still runs. Content and the * border overlay stay inside column 0. Text counts 19 tall, as in DropDownButton: * the label's 20px line overlaps the bottom padding by 1, and element content (the * Gallery's swatch) gets that 1 back. */ .primary { flex: 1 1 auto; justify-content: center; min-width: calc(35px + var(--win-stroke-width-default)); padding: 6px 11px 7px; border-inline-end: var(--win-stroke-width-default) solid transparent; border-start-start-radius: var(--win-corner-radius-control); border-end-start-radius: var(--win-corner-radius-control); } .primary::after { border-inline-end-width: 0; border-start-start-radius: ${strokedRadius('control')}; border-end-start-radius: ${strokedRadius('control')}; } .primary::before { content: ''; position: absolute; top: 0; bottom: 0; inset-inline-end: calc(-1 * var(--win-stroke-width-default)); width: var(--win-stroke-width-default); background: var(--_divider, ${brush('split-button-border-brush-divider', 'control-stroke-color-default')}); pointer-events: none; } /* A ContentPresenter's text does not wrap (TextWrapping NoWrap). */ .label { min-width: 0; margin-bottom: -1px; white-space: nowrap; } .label:empty { display: none; } .label ::slotted(*) { margin-bottom: 1px; } .secondary { flex: none; justify-content: flex-end; width: 35px; padding-inline-end: 12px; border-start-end-radius: var(--win-corner-radius-control); border-end-end-radius: var(--win-corner-radius-control); --_fg: ${brush('split-button-foreground-secondary', 'text-fill-color-secondary')}; } .secondary::after { border-inline-start-width: 0; border-start-end-radius: ${strokedRadius('control')}; border-end-end-radius: ${strokedRadius('control')}; } .chevron { flex: none; display: block; width: 12px; height: 12px; overflow: visible; } /* --- One half under the pointer (not with touch, not while the menu is open) ---- */ :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):hover { ${brushes('split-button', 'pointer-over', 'control-fill-color-secondary', 'text-fill-color-primary', CONTROL_ELEVATION)} } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):active { ${brushes('split-button', 'pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')} } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) .secondary:active { --_fg: ${brush('split-button-foreground-secondary-pressed', 'text-fill-color-tertiary')}; } /* --- Both halves: FlyoutOpen, TouchPressed -------------------------------------- */ :host(:state(open):not(:disabled)) :is(.primary, .secondary), :host(:state(pressed):not(:disabled)) :is(.primary, .secondary), :host(:state(touch-pressed):not(:disabled)) :is(.primary, .secondary) { ${brushes('split-button', 'pressed', 'control-fill-color-tertiary', 'text-fill-color-secondary', 'control-stroke-color-default')} } :host(:state(open):not(:disabled)) .secondary, :host(:state(pressed):not(:disabled)) .secondary, :host(:state(touch-pressed):not(:disabled)) .secondary { --_fg: ${brush('split-button-foreground-secondary-pressed', 'text-fill-color-tertiary')}; } /* * Disabled: the outer fills go transparent and each inner button's own RootGrid takes * ControlFillColorDisabled, so the divider column has no fill under it. */ :host(:disabled) :is(.primary, .secondary) { ${brushes('split-button', 'disabled', 'control-fill-color-disabled', 'text-fill-color-disabled', 'control-stroke-color-default')} } :host(:disabled) .primary { --_clip: padding-box; } /* --- High contrast -------------------------------------------------------------- */ @media (forced-colors: active) { .base { forced-color-adjust: none; } .primary, .secondary { --_bg: ButtonFace; --_fg: ButtonText; --_border-top: ButtonText; --_border-side: ButtonText; --_border-bottom: ButtonText; --_divider: GrayText; } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):hover { --_bg: HighlightText; --_fg: Highlight; } :host(:not(:disabled):not(:state(open)):not(:state(dismissing)):not(:state(touch))) :is(.primary, .secondary):active, :host(:state(open):not(:disabled)) :is(.primary, .secondary), :host(:state(pressed):not(:disabled)) :is(.primary, .secondary), :host(:state(touch-pressed):not(:disabled)) :is(.primary, .secondary) { --_bg: HighlightText; --_fg: Highlight; --_border-top: HighlightText; --_border-side: HighlightText; --_border-bottom: HighlightText; } :host(:disabled) :is(.primary, .secondary) { --_bg: Canvas; --_fg: GrayText; --_border-top: GrayText; --_border-side: GrayText; --_border-bottom: GrayText; } } `",
           "description": "WinUI SplitButtonStyle (generic.xaml, WinAppSDK WinUI 2.3.9). Two halves in one\nrounded box:\n\n  RootGrid columns *(MinWidth 35), 1, 35      -> .primary (min 35 + a 1px divider), .secondary (35)\n  PrimaryBackgroundGrid, Grid.ColumnSpan=2    -> .primary's fill, which runs under the divider\n  DividerBackgroundGrid, 1 wide               -> .primary::before, full height (no border crosses it)\n  PrimaryButtonBorder 1,1,0,1, radius 4,0,0,4 -> .primary::after, drawn over the content\n  SecondaryButtonBorder 0,1,1,1, 0,4,4,0      -> .secondary::after\n  PrimaryButton Padding = SplitButtonPadding  -> .primary padding 6 11 7 11, from the outer edge\n  SecondaryButton Padding 0,0,12,0            -> the 12px chevron 12 from the right, centred\n\nThe inner buttons have no border of their own: the borders are overlays, so the\nfill runs under them (the Gallery's top edge is the border over the fill, 236 in\nlight, not over the page as on Button) and content can reach the outer edge (the\nGallery's 32px colour swatch with Padding 0 makes a 32px tall button). The fill's\ncorners have the token's own radius, as it has no border itself. From right to left\nthe halves change places.\n\nEach half paints from its own variables (`--_bg`, `--_fg`, `--_border-*`), so the\nper-half states (PrimaryPointerOver, SecondaryPressed, ...) set them on that half.\nFlyoutOpen and TouchPressed (a touch press, or Space / Enter held) press both."
         }
       ],
@@ -42305,6 +43398,83 @@
                 "name": "WinFormElement",
                 "module": "src/base/win-element.ts"
               }
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--win-split-button-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI SplitButtonBackground"
+            },
+            {
+              "name": "--win-split-button-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI SplitButtonForeground"
+            },
+            {
+              "name": "--win-split-button-border-brush",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI SplitButtonBorderBrush"
+            },
+            {
+              "name": "--win-split-button-border-brush-divider",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI SplitButtonBorderBrushDivider"
+            },
+            {
+              "name": "--win-split-button-foreground-secondary",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI SplitButtonForegroundSecondary"
+            },
+            {
+              "name": "--win-split-button-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI SplitButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-split-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI SplitButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-split-button-border-brush-pointer-over",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI SplitButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-split-button-background-pressed",
+              "default": "var(--win-control-fill-color-tertiary)",
+              "description": "WinUI SplitButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-split-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI SplitButtonForegroundPressed"
+            },
+            {
+              "name": "--win-split-button-border-brush-pressed",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI SplitButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-split-button-foreground-secondary-pressed",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI SplitButtonForegroundSecondaryPressed"
+            },
+            {
+              "name": "--win-split-button-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI SplitButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-split-button-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI SplitButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-split-button-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI SplitButtonBorderBrushDisabled"
             }
           ]
         }
@@ -45686,7 +46856,7 @@
         {
           "kind": "variable",
           "name": "textBoxStyles",
-          "default": "css` :host { display: inline-flex; flex-direction: column; vertical-align: middle; min-width: var(--win-text-control-min-width); cursor: text; -webkit-user-select: auto; user-select: auto; --_bg: var(--win-control-fill-color-default); --_fg: var(--win-text-fill-color-primary); --_border: var(--win-text-control-elevation-border-color); --_border-bottom: var(--win-text-control-elevation-border-color-bottom); --_placeholder: var(--win-text-fill-color-secondary); --_header: light-dark(#000000, #ffffff); } /* TextBoxTopHeaderMargin 0,0,0,8 under WinUI's 19px line: 20px + 7px here, so the box sits 27px below the header's top in both. */ .header { margin: 0 0 calc(var(--win-space-8) - 1px); color: var(--_header); overflow-wrap: anywhere; cursor: default; } .header[hidden], .description[hidden] { display: none; } .base { position: relative; display: flex; align-items: stretch; min-height: var(--win-control-min-height); border: var(--win-stroke-width-default) solid var(--_border); border-bottom-color: var(--_border-bottom); border-radius: ${strokedRadius('control')}; background: var(--_bg) padding-box; color: var(--_fg); } .input { flex: 1 1 auto; min-width: 0; width: 100%; margin: 0; padding: var(--win-text-control-padding); border: 0; border-radius: inherit; outline: none; background: transparent; color: inherit; font: inherit; /* WinUI's TextBox draws typed text with its own text engine: Segoe UI Variable's Small optical size (\"Ada Lovelace\": 84 DIP in the Gallery, 81 in Text, 84.5 in Small), half a DIP above a TextBlock on the same line (Gallery 2x ink centroid: 0.98 device px). Its placeholder is a TextBlock, drawn by .placeholder below. */ position: relative; top: -0.5px; font-family: var(--win-font-family-small); caret-color: currentColor; text-overflow: ellipsis; } /* The native placeholder stays for accessibility; .placeholder draws it. */ .input::placeholder { color: transparent; opacity: 0; } /* WinUI's PlaceholderTextContentPresenter: a TextBlock under the text, same padding. */ .placeholder { position: absolute; inset: 0; padding: var(--win-text-control-padding); overflow: hidden; color: var(--_placeholder); white-space: nowrap; text-overflow: ellipsis; pointer-events: none; } .placeholder[hidden] { display: none; } .input::selection { background-color: var(--win-accent-fill-color-selected-text-background); color: var(--win-text-on-accent-fill-color-selected-text); } /* The browser's own clear/reveal/spin affordances would double WinUI's. */ .input::-ms-reveal, .input::-ms-clear, .input::-webkit-search-cancel-button, .input::-webkit-inner-spin-button, .input::-webkit-outer-spin-button { display: none; -webkit-appearance: none; } .input[type='number'] { -moz-appearance: textfield; appearance: textfield; } .inner-button { position: relative; flex: none; /* This wide, and yet nothing to the natural width of the box: a percentage counts there as the content's width, and the content is absolute. So the box does not grow on focus. */ width: 100%; max-width: 29px; margin: 0; padding: 0; border: 0; background: none; color: var(--win-text-fill-color-secondary); font: inherit; cursor: default; } .inner-button[hidden], :host(:not(:focus-within)) .inner-button:not(.always) { display: none; } .inner-button-visual { position: absolute; inset: var(--win-space-4) var(--win-space-4) var(--win-space-4) 1px; display: flex; align-items: center; justify-content: center; border-radius: calc(var(--win-corner-radius-control) - var(--win-stroke-width-default) / 2); background-color: var(--win-subtle-fill-color-transparent); font-family: var(--win-font-family-icons); font-size: 12px; line-height: 1; } .inner-button:hover .inner-button-visual { background-color: var(--win-subtle-fill-color-secondary); } .inner-button:active .inner-button-visual, .inner-button.pressed .inner-button-visual { background-color: var(--win-subtle-fill-color-tertiary); color: var(--win-text-fill-color-tertiary); } .description { color: light-dark(#00000099, #ffffff99); overflow-wrap: anywhere; cursor: default; } /* --- States ---------------------------------------------------------------- */ :host(:hover) .base { --_bg: var(--win-control-fill-color-secondary); } /* Focused: input-active fill and a 2px accent bottom edge drawn inside the box, so neither the box nor the text moves (WinUI takes the extra 1px from the content). The edge is a flat strip cut off by the box's outline, with the side borders curving down to it: a thicker border or an inset shadow would run up the corners. */ :host(:focus-within) .base { --_bg: var(--win-control-fill-color-input-active); --_border-bottom: var(--win-text-control-elevation-border-color-focused-bottom); border-bottom-color: transparent; background: linear-gradient(var(--_border-bottom), var(--_border-bottom)) 0 100% / 100% calc(2 * var(--win-stroke-width-default)) no-repeat border-box, var(--_bg) padding-box; } :host(:disabled) { cursor: default; --_header: light-dark(#00000066, #ffffff66); } :host(:disabled) .base { --_bg: var(--win-control-fill-color-disabled); --_fg: var(--win-text-fill-color-disabled); --_border: var(--win-control-stroke-color-default); --_border-bottom: var(--win-control-stroke-color-default); --_placeholder: var(--win-text-fill-color-disabled); } /* High contrast: WinUI's HighContrast TextBox brushes. */ @media (forced-colors: active) { .base { forced-color-adjust: none; --_bg: ButtonFace; --_fg: ButtonText; --_border: ButtonText; --_border-bottom: ButtonText; --_placeholder: CanvasText; } :host(:hover) .base { --_border: Highlight; --_border-bottom: Highlight; } :host(:focus-within) .base { --_border: Highlight; --_border-bottom: Highlight; border-bottom-color: Highlight; background: var(--_bg) padding-box; box-shadow: inset 0 0 0 1px Highlight; } :host(:disabled) .base { --_fg: GrayText; --_border: GrayText; --_border-bottom: GrayText; --_placeholder: GrayText; } .input::selection { background-color: Highlight; color: HighlightText; } .inner-button-visual { forced-color-adjust: none; color: ButtonText; } .inner-button:hover .inner-button-visual { color: Highlight; } .inner-button:active .inner-button-visual, .inner-button.pressed .inner-button-visual { background-color: Highlight; color: HighlightText; } } `",
+          "default": "css` :host { display: inline-flex; flex-direction: column; vertical-align: middle; min-width: var(--win-text-control-min-width); cursor: text; -webkit-user-select: auto; user-select: auto; --_bg: ${brush('text-control-background', 'control-fill-color-default')}; --_fg: ${brush('text-control-foreground', 'text-fill-color-primary')}; --_border: ${brush('text-control-border-brush', 'text-control-elevation-border-color')}; --_border-bottom: ${brush('text-control-border-brush', 'text-control-elevation-border-color-bottom')}; --_placeholder: ${brush('text-control-placeholder-foreground', 'text-fill-color-secondary')}; --_header: var(--win-text-control-header-foreground, light-dark(#000000, #ffffff)); } /* TextBoxTopHeaderMargin 0,0,0,8 under WinUI's 19px line: 20px + 7px here, so the box sits 27px below the header's top in both. */ .header { margin: 0 0 calc(var(--win-space-8) - 1px); color: var(--_header); overflow-wrap: anywhere; cursor: default; } .header[hidden], .description[hidden] { display: none; } .base { position: relative; display: flex; align-items: stretch; min-height: var(--win-control-min-height); border: var(--win-stroke-width-default) solid var(--_border); border-bottom-color: var(--_border-bottom); border-radius: ${strokedRadius('control')}; background: var(--_bg) padding-box; color: var(--_fg); } .input { flex: 1 1 auto; min-width: 0; width: 100%; margin: 0; padding: var(--win-text-control-padding); border: 0; border-radius: inherit; outline: none; background: transparent; color: inherit; font: inherit; /* WinUI's TextBox draws typed text with its own text engine: Segoe UI Variable's Small optical size (\"Ada Lovelace\": 84 DIP in the Gallery, 81 in Text, 84.5 in Small), half a DIP above a TextBlock on the same line (Gallery 2x ink centroid: 0.98 device px). Its placeholder is a TextBlock, drawn by .placeholder below. */ position: relative; top: -0.5px; font-family: var(--win-font-family-small); caret-color: currentColor; text-overflow: ellipsis; } /* The native placeholder stays for accessibility; .placeholder draws it. */ .input::placeholder { color: transparent; opacity: 0; } /* WinUI's PlaceholderTextContentPresenter: a TextBlock under the text, same padding. */ .placeholder { position: absolute; inset: 0; padding: var(--win-text-control-padding); overflow: hidden; color: var(--_placeholder); white-space: nowrap; text-overflow: ellipsis; pointer-events: none; } .placeholder[hidden] { display: none; } .input::selection { background-color: ${brush('text-control-selection-highlight-color', 'accent-fill-color-selected-text-background')}; color: var(--win-text-on-accent-fill-color-selected-text); } /* The browser's own clear/reveal/spin affordances would double WinUI's. */ .input::-ms-reveal, .input::-ms-clear, .input::-webkit-search-cancel-button, .input::-webkit-inner-spin-button, .input::-webkit-outer-spin-button { display: none; -webkit-appearance: none; } .input[type='number'] { -moz-appearance: textfield; appearance: textfield; } .inner-button { position: relative; flex: none; /* This wide, and yet nothing to the natural width of the box: a percentage counts there as the content's width, and the content is absolute. So the box does not grow on focus. */ width: 100%; max-width: 29px; margin: 0; padding: 0; border: 0; background: none; color: ${brush('text-control-button-foreground', 'text-fill-color-secondary')}; font: inherit; cursor: default; } .inner-button[hidden], :host(:not(:focus-within)) .inner-button:not(.always) { display: none; } .inner-button-visual { position: absolute; inset: var(--win-space-4) var(--win-space-4) var(--win-space-4) 1px; display: flex; align-items: center; justify-content: center; border-radius: calc(var(--win-corner-radius-control) - var(--win-stroke-width-default) / 2); background-color: ${brush('text-control-button-background', 'subtle-fill-color-transparent')}; font-family: var(--win-font-family-icons); font-size: 12px; line-height: 1; } .inner-button:hover .inner-button-visual { background-color: ${brush('text-control-button-background-pointer-over', 'subtle-fill-color-secondary')}; color: ${brush('text-control-button-foreground-pointer-over', 'text-fill-color-secondary')}; } .inner-button:active .inner-button-visual, .inner-button.pressed .inner-button-visual { background-color: ${brush('text-control-button-background-pressed', 'subtle-fill-color-tertiary')}; color: ${brush('text-control-button-foreground-pressed', 'text-fill-color-tertiary')}; } .description { color: light-dark(#00000099, #ffffff99); overflow-wrap: anywhere; cursor: default; } /* --- States ---------------------------------------------------------------- */ :host(:hover) .base { --_bg: ${brush('text-control-background-pointer-over', 'control-fill-color-secondary')}; --_fg: ${brush('text-control-foreground-pointer-over', 'text-fill-color-primary')}; --_border: ${brush('text-control-border-brush-pointer-over', 'text-control-elevation-border-color')}; --_border-bottom: ${brush('text-control-border-brush-pointer-over', 'text-control-elevation-border-color-bottom')}; --_placeholder: ${brush('text-control-placeholder-foreground-pointer-over', 'text-fill-color-secondary')}; } /* Focused: input-active fill and a 2px accent bottom edge drawn inside the box, so neither the box nor the text moves (WinUI takes the extra 1px from the content). The edge is a flat strip cut off by the box's outline, with the side borders curving down to it: a thicker border or an inset shadow would run up the corners. */ :host(:focus-within) .base { --_bg: ${brush('text-control-background-focused', 'control-fill-color-input-active')}; --_fg: ${brush('text-control-foreground-focused', 'text-fill-color-primary')}; --_border: ${brush('text-control-border-brush-focused', 'text-control-elevation-border-color')}; --_border-bottom: ${brush('text-control-border-brush-focused', 'text-control-elevation-border-color-focused-bottom')}; --_placeholder: ${brush('text-control-placeholder-foreground-focused', 'text-fill-color-secondary')}; border-bottom-color: transparent; background: linear-gradient(var(--_border-bottom), var(--_border-bottom)) 0 100% / 100% calc(2 * var(--win-stroke-width-default)) no-repeat border-box, var(--_bg) padding-box; } :host(:disabled) { cursor: default; --_header: var(--win-text-control-header-foreground-disabled, light-dark(#00000066, #ffffff66)); } :host(:disabled) .base { --_bg: ${brush('text-control-background-disabled', 'control-fill-color-disabled')}; --_fg: ${brush('text-control-foreground-disabled', 'text-fill-color-disabled')}; --_border: ${brush('text-control-border-brush-disabled', 'control-stroke-color-default')}; --_border-bottom: ${brush('text-control-border-brush-disabled', 'control-stroke-color-default')}; --_placeholder: ${brush('text-control-placeholder-foreground-disabled', 'text-fill-color-disabled')}; } /* High contrast: WinUI's HighContrast TextBox brushes. */ @media (forced-colors: active) { .base { forced-color-adjust: none; --_bg: ButtonFace; --_fg: ButtonText; --_border: ButtonText; --_border-bottom: ButtonText; --_placeholder: CanvasText; } :host(:hover) .base { --_border: Highlight; --_border-bottom: Highlight; } :host(:focus-within) .base { --_border: Highlight; --_border-bottom: Highlight; border-bottom-color: Highlight; background: var(--_bg) padding-box; box-shadow: inset 0 0 0 1px Highlight; } :host(:disabled) .base { --_fg: GrayText; --_border: GrayText; --_border-bottom: GrayText; --_placeholder: GrayText; } .input::selection { background-color: Highlight; color: HighlightText; } .inner-button-visual { forced-color-adjust: none; color: ButtonText; } .inner-button:hover .inner-button-visual { color: Highlight; } .inner-button:active .inner-button-visual, .inner-button.pressed .inner-button-visual { background-color: Highlight; color: HighlightText; } } `",
           "description": "WinUI DefaultTextBoxStyle (generic.xaml, WinAppSDK WinUI 2.3.9).\n\nBorderElement: MinWidth 64, MinHeight 32, BorderThickness 1, CornerRadius 4,\nInnerBorderEdge fill. ContentElement: Padding 10,5,6,6 (TextControlThemePadding; the\ntoken takes 1px off the bottom for the 20px CSS line box).\n\n  Background   ControlFillColor{Default|Secondary (hover)|InputActive (focus)|Disabled}\n  BorderBrush  TextControlElevationBorder: ControlStrokeColorDefault, with a\n               ControlStrongStrokeColorDefault bottom row; focused, the bottom becomes\n               2px of accent (TextControlBorderThemeThicknessFocused 1,1,1,2) without\n               moving the text; disabled, ControlStrokeColorDefault all round.\n  Foreground   TextFillColorPrimary; disabled TextFillColorDisabled\n  Placeholder  TextFillColorSecondary; disabled TextFillColorDisabled\n  Header       SystemControlForegroundBaseHighBrush (#000 / #FFF, not TextFillColorPrimary),\n               disabled SystemControlDisabledBaseMediumLowBrush (#66000000 / #66FFFFFF);\n               TextBoxTopHeaderMargin 0,0,0,8.\n  Description  SystemControlDescriptionTextForegroundBrush (#99000000 / #99FFFFFF).\n\nThe header and description colors are pre-Fluent \"SystemControl\" brushes with no\nFluent token, so they are written here as light-dark() pairs.\n\nDeleteButton (U+E894 Cancel, 12px): a 30px column at the right of the box, shown while\nfocused and non-empty. Its ButtonLayoutGrid has Margin 0,4,4,4 and a transparent 1px\nborder, so its fill is 24x22 ending 4px inside the box's right border. Brushes:\nSubtleFillColor{Transparent|Secondary|Tertiary}, glyph TextFillColor{Secondary|\nSecondary|Tertiary}. PasswordBox's reveal button is the same button (.inner-button).\n\nWhere the box has no width of its own, WinUI's grows by that column as it shows, and what is\nbeside it moves away, and back when the focus leaves: a press there can land on nothing. Ours\nkeeps its width, and the text makes room."
         }
       ],
@@ -47831,7 +49001,134 @@
           },
           "summary": "Single-line text entry with an optional header, placeholder and description, and WinUI's clear button. Wraps a native `<input>`, so editing, IME, autofill and spellcheck are the browser's own.",
           "tagName": "win-text-box",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-text-control-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI TextControlBackground"
+            },
+            {
+              "name": "--win-text-control-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForeground"
+            },
+            {
+              "name": "--win-text-control-border-brush",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrush"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForeground"
+            },
+            {
+              "name": "--win-text-control-header-foreground",
+              "default": "light-dark(#000000, #ffffff)",
+              "description": "WinUI TextControlHeaderForeground"
+            },
+            {
+              "name": "--win-text-control-selection-highlight-color",
+              "default": "var(--win-accent-fill-color-selected-text-background)",
+              "description": "WinUI TextControlSelectionHighlightColor"
+            },
+            {
+              "name": "--win-text-control-button-foreground",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForeground"
+            },
+            {
+              "name": "--win-text-control-button-background",
+              "default": "var(--win-subtle-fill-color-transparent)",
+              "description": "WinUI TextControlButtonBackground"
+            },
+            {
+              "name": "--win-text-control-button-background-pointer-over",
+              "default": "var(--win-subtle-fill-color-secondary)",
+              "description": "WinUI TextControlButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-button-background-pressed",
+              "default": "var(--win-subtle-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-text-control-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI TextControlButtonForegroundPressed"
+            },
+            {
+              "name": "--win-text-control-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI TextControlBackgroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-border-brush-pointer-over",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundPointerOver"
+            },
+            {
+              "name": "--win-text-control-background-focused",
+              "default": "var(--win-control-fill-color-input-active)",
+              "description": "WinUI TextControlBackgroundFocused"
+            },
+            {
+              "name": "--win-text-control-foreground-focused",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI TextControlForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-border-brush-focused",
+              "default": "var(--win-text-control-elevation-border-color)",
+              "description": "WinUI TextControlBorderBrushFocused"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-focused",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI TextControlPlaceholderForegroundFocused"
+            },
+            {
+              "name": "--win-text-control-header-foreground-disabled",
+              "default": "light-dark(#00000066, #ffffff66)",
+              "description": "WinUI TextControlHeaderForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI TextControlBackgroundDisabled"
+            },
+            {
+              "name": "--win-text-control-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlForegroundDisabled"
+            },
+            {
+              "name": "--win-text-control-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI TextControlBorderBrushDisabled"
+            },
+            {
+              "name": "--win-text-control-placeholder-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI TextControlPlaceholderForegroundDisabled"
+            }
+          ]
         }
       ],
       "exports": [
@@ -49512,7 +50809,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[buttonStyles, toggleButtonCheckedStyles]"
+          "default": "[ buttonBoxStyles, standardButtonStates('toggle-button'), buttonForcedColors, toggleButtonCheckedStyles, ]"
         }
       ],
       "exports": [
@@ -50185,7 +51482,189 @@
           },
           "summary": "A button that stays pressed: unchecked looks like a Button, checked like an accent Button. Exposed as a button with `aria-pressed`.",
           "tagName": "win-toggle-button",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-toggle-button-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI ToggleButtonBackground"
+            },
+            {
+              "name": "--win-toggle-button-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ToggleButtonForeground"
+            },
+            {
+              "name": "--win-toggle-button-border-brush",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ToggleButtonBorderBrush"
+            },
+            {
+              "name": "--win-toggle-button-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI ToggleButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-toggle-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ToggleButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-pointer-over",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ToggleButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-toggle-button-background-pressed",
+              "default": "var(--win-control-fill-color-tertiary)",
+              "description": "WinUI ToggleButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-toggle-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI ToggleButtonForegroundPressed"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-pressed",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ToggleButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-toggle-button-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI ToggleButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-toggle-button-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI ToggleButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ToggleButtonBorderBrushDisabled"
+            },
+            {
+              "name": "--win-toggle-button-background-indeterminate",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI ToggleButtonBackgroundIndeterminate"
+            },
+            {
+              "name": "--win-toggle-button-foreground-indeterminate",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ToggleButtonForegroundIndeterminate"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-indeterminate",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ToggleButtonBorderBrushIndeterminate"
+            },
+            {
+              "name": "--win-toggle-button-background-indeterminate-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI ToggleButtonBackgroundIndeterminatePointerOver"
+            },
+            {
+              "name": "--win-toggle-button-foreground-indeterminate-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI ToggleButtonForegroundIndeterminatePointerOver"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-indeterminate-pointer-over",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI ToggleButtonBorderBrushIndeterminatePointerOver"
+            },
+            {
+              "name": "--win-toggle-button-background-indeterminate-pressed",
+              "default": "var(--win-control-fill-color-tertiary)",
+              "description": "WinUI ToggleButtonBackgroundIndeterminatePressed"
+            },
+            {
+              "name": "--win-toggle-button-foreground-indeterminate-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI ToggleButtonForegroundIndeterminatePressed"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-indeterminate-pressed",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ToggleButtonBorderBrushIndeterminatePressed"
+            },
+            {
+              "name": "--win-toggle-button-background-indeterminate-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI ToggleButtonBackgroundIndeterminateDisabled"
+            },
+            {
+              "name": "--win-toggle-button-foreground-indeterminate-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI ToggleButtonForegroundIndeterminateDisabled"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-indeterminate-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI ToggleButtonBorderBrushIndeterminateDisabled"
+            },
+            {
+              "name": "--win-toggle-button-background-checked",
+              "default": "var(--win-accent-fill-color-default)",
+              "description": "WinUI ToggleButtonBackgroundChecked"
+            },
+            {
+              "name": "--win-toggle-button-foreground-checked",
+              "default": "var(--win-text-on-accent-fill-color-primary)",
+              "description": "WinUI ToggleButtonForegroundChecked"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-checked",
+              "default": "var(--win-accent-control-elevation-border-color)",
+              "description": "WinUI ToggleButtonBorderBrushChecked"
+            },
+            {
+              "name": "--win-toggle-button-background-checked-pointer-over",
+              "default": "var(--win-accent-fill-color-secondary)",
+              "description": "WinUI ToggleButtonBackgroundCheckedPointerOver"
+            },
+            {
+              "name": "--win-toggle-button-foreground-checked-pointer-over",
+              "default": "var(--win-text-on-accent-fill-color-primary)",
+              "description": "WinUI ToggleButtonForegroundCheckedPointerOver"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-checked-pointer-over",
+              "default": "var(--win-accent-control-elevation-border-color)",
+              "description": "WinUI ToggleButtonBorderBrushCheckedPointerOver"
+            },
+            {
+              "name": "--win-toggle-button-background-checked-pressed",
+              "default": "var(--win-accent-fill-color-tertiary)",
+              "description": "WinUI ToggleButtonBackgroundCheckedPressed"
+            },
+            {
+              "name": "--win-toggle-button-foreground-checked-pressed",
+              "default": "var(--win-text-on-accent-fill-color-secondary)",
+              "description": "WinUI ToggleButtonForegroundCheckedPressed"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-checked-pressed",
+              "default": "var(--win-control-fill-color-transparent)",
+              "description": "WinUI ToggleButtonBorderBrushCheckedPressed"
+            },
+            {
+              "name": "--win-toggle-button-background-checked-disabled",
+              "default": "var(--win-accent-fill-color-disabled)",
+              "description": "WinUI ToggleButtonBackgroundCheckedDisabled"
+            },
+            {
+              "name": "--win-toggle-button-foreground-checked-disabled",
+              "default": "var(--win-text-on-accent-fill-color-disabled)",
+              "description": "WinUI ToggleButtonForegroundCheckedDisabled"
+            },
+            {
+              "name": "--win-toggle-button-border-brush-checked-disabled",
+              "default": "var(--win-control-fill-color-transparent)",
+              "description": "WinUI ToggleButtonBorderBrushCheckedDisabled"
+            }
+          ]
         }
       ],
       "exports": [
@@ -51191,7 +52670,129 @@
           },
           "summary": "Turns a feature on or off, with a menu to choose how it works. Matches WinUI's ToggleSplitButton.\n\n```html\n<win-toggle-split-button checked>\nBullets\n<win-menu-flyout slot=\"flyout\">...</win-menu-flyout>\n</win-toggle-split-button>\n```\n\nA click on the primary half, or Space or Enter, toggles `checked` and then fires `click`. The\nchevron half, F4 or Alt+Down opens the menu and toggles nothing. WinUI's usual companion to\nthat: choosing something in the menu sets `checked` too, in your own listener.\n\nOne accessible button with `aria-pressed` for the toggle and `aria-expanded` for the menu, as\nWinUI exposes one element with Toggle and ExpandCollapse.",
           "tagName": "win-toggle-split-button",
-          "customElement": true
+          "customElement": true,
+          "cssProperties": [
+            {
+              "name": "--win-split-button-background",
+              "default": "var(--win-control-fill-color-default)",
+              "description": "WinUI SplitButtonBackground"
+            },
+            {
+              "name": "--win-split-button-foreground",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI SplitButtonForeground"
+            },
+            {
+              "name": "--win-split-button-border-brush",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI SplitButtonBorderBrush"
+            },
+            {
+              "name": "--win-split-button-border-brush-divider",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI SplitButtonBorderBrushDivider"
+            },
+            {
+              "name": "--win-split-button-foreground-secondary",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI SplitButtonForegroundSecondary"
+            },
+            {
+              "name": "--win-split-button-background-pointer-over",
+              "default": "var(--win-control-fill-color-secondary)",
+              "description": "WinUI SplitButtonBackgroundPointerOver"
+            },
+            {
+              "name": "--win-split-button-foreground-pointer-over",
+              "default": "var(--win-text-fill-color-primary)",
+              "description": "WinUI SplitButtonForegroundPointerOver"
+            },
+            {
+              "name": "--win-split-button-border-brush-pointer-over",
+              "default": "var(--win-control-elevation-border-color-top)",
+              "description": "WinUI SplitButtonBorderBrushPointerOver"
+            },
+            {
+              "name": "--win-split-button-background-pressed",
+              "default": "var(--win-control-fill-color-tertiary)",
+              "description": "WinUI SplitButtonBackgroundPressed"
+            },
+            {
+              "name": "--win-split-button-foreground-pressed",
+              "default": "var(--win-text-fill-color-secondary)",
+              "description": "WinUI SplitButtonForegroundPressed"
+            },
+            {
+              "name": "--win-split-button-border-brush-pressed",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI SplitButtonBorderBrushPressed"
+            },
+            {
+              "name": "--win-split-button-foreground-secondary-pressed",
+              "default": "var(--win-text-fill-color-tertiary)",
+              "description": "WinUI SplitButtonForegroundSecondaryPressed"
+            },
+            {
+              "name": "--win-split-button-background-disabled",
+              "default": "var(--win-control-fill-color-disabled)",
+              "description": "WinUI SplitButtonBackgroundDisabled"
+            },
+            {
+              "name": "--win-split-button-foreground-disabled",
+              "default": "var(--win-text-fill-color-disabled)",
+              "description": "WinUI SplitButtonForegroundDisabled"
+            },
+            {
+              "name": "--win-split-button-border-brush-disabled",
+              "default": "var(--win-control-stroke-color-default)",
+              "description": "WinUI SplitButtonBorderBrushDisabled"
+            },
+            {
+              "name": "--win-split-button-background-checked",
+              "default": "var(--win-accent-fill-color-default)",
+              "description": "WinUI SplitButtonBackgroundChecked"
+            },
+            {
+              "name": "--win-split-button-foreground-checked",
+              "default": "var(--win-text-on-accent-fill-color-primary)",
+              "description": "WinUI SplitButtonForegroundChecked"
+            },
+            {
+              "name": "--win-split-button-border-brush-checked",
+              "default": "var(--win-accent-control-elevation-border-color)",
+              "description": "WinUI SplitButtonBorderBrushChecked"
+            },
+            {
+              "name": "--win-split-button-border-brush-checked-divider",
+              "default": "var(--win-control-stroke-color-on-accent-tertiary)",
+              "description": "WinUI SplitButtonBorderBrushCheckedDivider"
+            },
+            {
+              "name": "--win-split-button-background-checked-pointer-over",
+              "default": "var(--win-accent-fill-color-secondary)",
+              "description": "WinUI SplitButtonBackgroundCheckedPointerOver"
+            },
+            {
+              "name": "--win-split-button-foreground-checked-pointer-over",
+              "default": "var(--win-text-on-accent-fill-color-primary)",
+              "description": "WinUI SplitButtonForegroundCheckedPointerOver"
+            },
+            {
+              "name": "--win-split-button-background-checked-pressed",
+              "default": "var(--win-accent-fill-color-tertiary)",
+              "description": "WinUI SplitButtonBackgroundCheckedPressed"
+            },
+            {
+              "name": "--win-split-button-foreground-checked-pressed",
+              "default": "var(--win-text-on-accent-fill-color-secondary)",
+              "description": "WinUI SplitButtonForegroundCheckedPressed"
+            },
+            {
+              "name": "--win-split-button-border-brush-checked-pressed",
+              "default": "var(--win-control-fill-color-transparent)",
+              "description": "WinUI SplitButtonBorderBrushCheckedPressed"
+            }
+          ]
         }
       ],
       "exports": [

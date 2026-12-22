@@ -10,8 +10,8 @@ import type {
 import '@winonweb/components';
 import { html, nothing, render, type TemplateResult } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
-import { categories, controls } from './controls/index.js';
-import { categoryPage, controlPage, homePage, notFoundPage, pageFoot, search, searchPage } from './pages.js';
+import { categoryPage, controlPage, homePage, notFoundPage, pageFoot, pages, search, searchPage, sections } from './pages.js';
+import { searchResources } from './resources.js';
 import { restoreAccent, settingsPage } from './settings.js';
 import { glyph, type Category, type Control } from './types.js';
 
@@ -30,19 +30,21 @@ function newCount(c: Category): TemplateResult | typeof nothing {
 restoreAccent();
 render(
   html`
-    <win-navigation-view class="shell" pane-title="WinOnWeb" label="Gallery" back-button="collapsed" @selectionchanged=${onSelection}>
+    <win-navigation-view class="shell" label="Gallery" back-button="collapsed" @selectionchanged=${onSelection}>
+      <!-- Not pane-title: as in WinUI, that is in the menu button, which is then as wide as the pane. -->
+      <span slot="pane-header" class="site-name">WinOnWeb</span>
       <win-auto-suggest-box
         slot="auto-suggest-box"
         query-icon=${glyph(0xe721)}
-        placeholder="Search controls"
-        aria-label="Search controls"
+        placeholder="Search controls and resources"
+        aria-label="Search controls and resources"
         text-member-path="name"
         @textchanged=${onSearchText}
         @querysubmitted=${onSearch}
       ></win-auto-suggest-box>
       <win-navigation-view-item slot="menu" value="" icon=${glyph(0xe80f)}>Home</win-navigation-view-item>
       <win-navigation-view-item-separator slot="menu"></win-navigation-view-item-separator>
-      ${categories.map(
+      ${sections.map(
         (c) => html`<win-navigation-view-item slot="menu" value="category/${c.id}" icon=${glyph(c.glyph)}
           >${c.name}${newCount(c)}${c.controls.map(
             (control) =>
@@ -79,10 +81,10 @@ function page(path: string): { title: string; content: TemplateResult; item: Win
   const item = items.find((i) => i.value === path) ?? items.find((i) => i.value === id) ?? null;
   if (!id) return { title: '', content: homePage(show), item };
   if (id === 'settings') return { title: 'Settings', content: settingsPage(show), item: view.settingsItem };
-  const category = id === 'category' && categories.find((c) => c.id === rest);
+  const category = id === 'category' && sections.find((c) => c.id === rest);
   if (category) return { title: category.name, content: categoryPage(category), item };
-  const control = controls.find((c) => c.id === id);
-  if (control) return { title: control.name, content: controlPage(control, rest === 'api' ? 'api' : 'examples', show), item };
+  const control = pages.find((c) => c.id === id);
+  if (control) return { title: control.name, content: controlPage(control, rest === 'api' && control.tags.length ? 'api' : 'examples', show), item };
   return { title: 'Not found', content: notFoundPage(), item: null };
 }
 
@@ -121,7 +123,11 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', show);
 function onSearchText(e: CustomEvent<AutoSuggestBoxTextChangedDetail>): void {
   const { reason, text } = e.detail;
   if (reason !== 'user-input') return;
-  box.itemsSource = text.trim() ? search(text) : [];
+  // Pages, then theme resources by either of their names.
+  const named = searchResources(text).slice(0, 8);
+  box.itemsSource = text.trim()
+    ? [...search(text), ...named.map((r) => ({ name: /^\s*(var\(|-)/.test(text) || !r.winui ? r.css : r.winui }))]
+    : [];
   // An empty box brings the page back.
   if (!text.trim() && query) {
     query = '';
@@ -129,11 +135,11 @@ function onSearchText(e: CustomEvent<AutoSuggestBoxTextChangedDetail>): void {
   }
 }
 
-/** Go to the chosen control, or to the one with that name; else list what was found. */
+/** Go to the chosen page, or to the one with that name; else list what was found. */
 function onSearch(e: CustomEvent<AutoSuggestBoxQuerySubmittedDetail>): void {
   const text = e.detail.queryText.trim();
-  const control =
-    (e.detail.chosenSuggestion as Control | null) ?? controls.find((c) => c.name.toLowerCase() === text.toLowerCase());
+  const chosen = e.detail.chosenSuggestion as Control | { name: string } | null;
+  const control = chosen && 'id' in chosen ? chosen : pages.find((c) => c.name.toLowerCase() === text.toLowerCase());
   if (!text) return;
   if (view.displayMode !== 'expanded') view.paneOpen = false;
   if (control && route() !== control.id) {

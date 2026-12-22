@@ -4,6 +4,9 @@
  * list, dialog and tip of its examples open. Build first, then: `npm run check:a11y`, or with the pages
  * to look at: `npm run check:a11y -- combo-box tab-view`.
  *
+ * It also presses "Show in dark" and "Show in light": a theme on a part of the page can work in the
+ * source and not in a build, which rewrites the tokens' `light-dark()`.
+ *
  * It finds what a program can: names, roles, states, contrast. How a control sounds and whether its keys
  * make sense needs a person: docs/screen-reader.md.
  */
@@ -33,10 +36,10 @@ const server = createServer((req, res) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const address = `http://127.0.0.1:${server.address().port}/`;
 
-/** In the page: what is wrong, as [rule, help, element, why]. */
+/** In the page: what is wrong, as [rule, help, element, why]. The swatches show a color as it is, also a disabled one. */
 const look = () =>
   window.axe
-    .run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], resultTypes: ['violations'] })
+    .run({ exclude: ['gallery-resources .swatch'] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], resultTypes: ['violations'] })
     .then(({ violations }) =>
       violations.flatMap((v) => v.nodes.map((n) => [v.id, v.help, n.target.flat().join(' >> '), n.failureSummary.split('\n').slice(1).join('; ').trim()])),
     );
@@ -64,6 +67,7 @@ const MUST_OPEN = [
 const browser = await chromium.launch();
 const found = new Map();
 const opened = new Map();
+const unthemed = [];
 let looks = 0;
 
 async function check(page, where) {
@@ -76,12 +80,20 @@ async function check(page, where) {
 }
 
 const wanted = process.argv.slice(2);
-for (const [mode, options] of MODES) {
+await Promise.all(MODES.map(async ([mode, options]) => {
   const context = await browser.newContext({ ...options, reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
   await context.addInitScript({ path: axe });
   const page = await context.newPage();
   await page.goto(address);
   const controls = await page.$$eval('.card', (cards) => [...new Set(cards.map((c) => c.getAttribute('href').slice(2)))]);
+  if (mode !== 'high contrast') {
+    const colors = () => page.$eval('.example-frame', (el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color].join(' on '));
+    await page.goto(`${address}?theme#/button`);
+    const own = await colors();
+    await page.locator('.page-bar win-button').click();
+    await page.waitForTimeout(100);
+    if ((await colors()) === own) unthemed.push(mode);
+  }
   const pages = wanted.length ? wanted : ['', 'settings', 'category/text', 'button/api', ...controls];
   for (const path of pages) {
     await page.goto(`${address}?${path}#/${path}`);
@@ -124,7 +136,7 @@ for (const [mode, options] of MODES) {
     }
   }
   await context.close();
-}
+}));
 await browser.close();
 server.close();
 
@@ -137,5 +149,6 @@ for (const [rule, list] of rules) {
 // An opener that no longer opens anything would pass without a look.
 const silent = wanted.length ? [] : MUST_OPEN.filter((name) => !opened.has(name));
 for (const name of silent) console.log(`\n${name}: nothing opened, so it was not checked`);
+for (const mode of unthemed) console.log(`\nIn ${mode}, the examples do not change to the other theme`);
 console.log(`${found.size ? '\n' : ''}${looks} looks at the gallery (opened: ${[...opened].map(([n, times]) => `${n} ${times}`).join(', ')}), ${found.size || 'no'} problems`);
-process.exitCode = found.size || silent.length ? 1 : 0;
+process.exitCode = found.size || silent.length || unthemed.length ? 1 : 0;

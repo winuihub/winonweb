@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -68,10 +69,14 @@ export const navigationViewStyles = css`
   .closed.expanded > .nav {
     width: var(--_compact);
   }
+  .root:not(.overlay, .minimal, .top) > .nav:not(.closing) {
+    background: ${brush('navigation-view-expanded-pane-background', 'solid-background-fill-color-transparent')};
+  }
   /* The border lies over the shadow and outside the acrylic, so it is no CSS border: both
      layers are 1px smaller, and the shadow falls under the ring. */
   .fill,
   .shadow {
+    z-index: -1; /* under what a page puts in the pane, which has no layer of its own */
     display: none;
     margin: var(--win-stroke-width-default);
     border-radius: 0;
@@ -82,8 +87,8 @@ export const navigationViewStyles = css`
   .overlay > .nav > .fill,
   .closing > .fill {
     display: block;
-    box-shadow: 0 0 0 var(--win-stroke-width-default) var(--win-divider-stroke-color-default);
-    background: var(--win-acrylic-in-app-fill-color-default-fallback);
+    box-shadow: 0 0 0 var(--win-stroke-width-default) ${brush('navigation-view-item-separator-foreground', 'divider-stroke-color-default')};
+    background: ${brush('navigation-view-default-pane-background', 'acrylic-in-app-fill-color-default-fallback')};
   }
   .overlay > .nav > .shadow,
   .closing > .shadow {
@@ -94,7 +99,7 @@ export const navigationViewStyles = css`
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .overlay > .nav > .fill,
     .closing > .fill {
-      background-color: var(--win-acrylic-in-app-fill-color-default);
+      background-color: ${brush('navigation-view-default-pane-background', 'acrylic-in-app-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }
@@ -140,8 +145,8 @@ export const navigationViewStyles = css`
     flex-direction: row;
   }
   .button {
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
+    --_bg: ${brush('navigation-view-item-background', 'subtle-fill-color-transparent')};
+    --_fg: ${brush('navigation-view-item-foreground', 'text-fill-color-primary')};
     flex: none;
     position: relative;
     display: flex;
@@ -168,17 +173,21 @@ export const navigationViewStyles = css`
   .minimal > .nav > .buttons > .back {
     margin-inline-end: 0;
   }
+  .back {
+    --_bg: ${brush('navigation-view-back-button-background', 'subtle-fill-color-transparent')};
+  }
   .button:hover {
-    --_bg: var(--win-subtle-fill-color-secondary);
+    --_bg: ${brush('navigation-view-button-background-pointer-over', 'subtle-fill-color-secondary')};
+    --_fg: ${brush('navigation-view-button-foreground-pointer-over', 'text-fill-color-primary')};
   }
   .button:active,
   .button.pressed {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
+    --_bg: ${brush('navigation-view-button-background-pressed', 'subtle-fill-color-tertiary')};
+    --_fg: ${brush('navigation-view-button-foreground-pressed', 'text-fill-color-secondary')};
   }
   .button:disabled {
     --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-disabled);
+    --_fg: ${brush('navigation-view-button-foreground-disabled', 'text-fill-color-disabled')};
   }
   .button-icon {
     flex: none;
@@ -315,7 +324,7 @@ export const navigationViewStyles = css`
     flex: none;
     height: 1px;
     margin: 3px 0 6px;
-    background: var(--win-divider-stroke-color-default);
+    background: ${brush('navigation-view-item-separator-foreground', 'divider-stroke-color-default')};
   }
   .split[hidden] {
     display: none;
@@ -335,6 +344,12 @@ export const navigationViewStyles = css`
     height: 48px;
     margin-inline: 4px;
     min-width: 0;
+  }
+  .root.top::before {
+    content: '';
+    grid-area: 1 / 1;
+    z-index: -1;
+    background: ${brush('navigation-view-top-pane-background', 'solid-background-fill-color-transparent')};
   }
   .root.top > .content {
     grid-area: 2 / 1;
@@ -397,11 +412,11 @@ export const navigationViewStyles = css`
     min-width: 0;
     min-height: 0;
     margin-inline-start: var(--_open);
-    border: 0 solid var(--win-card-stroke-color-default);
+    border: 0 solid ${brush('navigation-view-content-grid-border-brush', 'card-stroke-color-default')};
     border-block-start-width: var(--win-stroke-width-default);
     border-inline-start-width: var(--win-stroke-width-default);
     border-start-start-radius: ${strokedRadius('overlay')};
-    background: var(--win-layer-fill-color-default) padding-box;
+    background: ${brush('navigation-view-content-background', 'layer-fill-color-default')} padding-box;
     overflow: hidden;
     overflow: clip;
     -webkit-user-select: text;

@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { innerRadius, popupRing, strokedRadius } from '../base/styles.js';
 
 /**
@@ -60,8 +61,8 @@ export const numberBoxStyles = css`
     border: solid transparent;
     border-width: 1px 1px 1px 0;
     border-radius: ${strokedRadius('control')};
-    background: var(--_spin-bg, var(--win-subtle-fill-color-transparent)) padding-box;
-    color: var(--_spin-fg, var(--win-text-fill-color-secondary));
+    background: var(--_spin-bg, ${brush('text-control-button-background', 'subtle-fill-color-transparent')}) padding-box;
+    color: var(--_spin-fg, ${brush('text-control-button-foreground', 'text-fill-color-secondary')});
     font-family: var(--win-font-family-icons);
     font-size: 14px;
     line-height: 1;
@@ -74,12 +75,13 @@ export const numberBoxStyles = css`
     margin-right: 3px;
   }
   .spin:hover {
-    --_spin-bg: var(--win-subtle-fill-color-secondary);
+    --_spin-bg: ${brush('text-control-button-background-pointer-over', 'subtle-fill-color-secondary')};
+    --_spin-fg: ${brush('text-control-button-foreground-pointer-over', 'text-fill-color-secondary')};
   }
   .spin:active,
   .spin.pressed {
-    --_spin-bg: var(--win-subtle-fill-color-tertiary);
-    --_spin-fg: var(--win-text-fill-color-tertiary);
+    --_spin-bg: ${brush('text-control-button-background-pressed', 'subtle-fill-color-tertiary')};
+    --_spin-fg: ${brush('text-control-button-foreground-pressed', 'text-fill-color-tertiary')};
   }
   .spin:disabled {
     --_spin-bg: var(--win-control-fill-color-disabled);
@@ -95,7 +97,7 @@ export const numberBoxStyles = css`
     align-self: center;
     width: 12px;
     margin-right: 7px;
-    color: var(--win-text-fill-color-secondary);
+    color: ${brush('number-box-popup-indicator-foreground', 'text-fill-color-secondary')};
     font-family: var(--win-font-family-icons);
     font-size: 12px;
     line-height: 1;

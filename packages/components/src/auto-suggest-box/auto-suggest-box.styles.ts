@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -55,9 +56,8 @@ export const autoSuggestBoxStyles = css`
     max-width: 12px;
     max-height: 12px;
   }
-  :host(:focus-within) .query,
-  .query:hover {
-    color: var(--win-text-fill-color-secondary);
+  :host(:focus-within) .query {
+    color: ${brush('text-control-button-foreground', 'text-fill-color-secondary')};
   }
   .query:disabled {
     opacity: 0;
