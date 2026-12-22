@@ -41,9 +41,11 @@ npm run cdn:build
 npm run cdn:deploy                 # asks to sign in to Cloudflare, if this computer is not
 ```
 
-`publish.mjs` skips what npm has already. If it stops halfway, run it again.
+`publish.mjs` skips what npm has already. If it stops halfway, run it again. npm takes some minutes to show a
+version that it accepted. A new package has only the version `0.0.0-stage` until then, which is npm's own.
+Wait for all four before `cdn:build`.
 
-Then remove "Nothing is on npm yet" from the README, and make the GitHub release.
+Then make the GitHub release. All this was done for `0.1.0-beta.1`.
 
 ## Later releases, from GitHub
 

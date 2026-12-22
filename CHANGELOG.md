@@ -3,7 +3,7 @@
 The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
 released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
 
-## 0.1.0-beta.1 (not released yet)
+## 0.1.0-beta.1 (December 22, 2026)
 
 The first beta. Names and APIs may still change.
 

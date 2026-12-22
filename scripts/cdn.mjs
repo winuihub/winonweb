@@ -26,12 +26,24 @@ rmSync(`${root}cdn/local-build`, { force: true });
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(`${dist}/winonweb`, { recursive: true });
 
-const response = await fetch(`https://registry.npmjs.org/${NAME.replace('/', '%2f')}`);
-if (!response.ok && response.status !== 404) throw new Error(`npm answered ${response.status}`);
-const published = response.ok ? await response.json() : { versions: {}, 'dist-tags': {} };
+const ask = async () => {
+  const response = await fetch(`https://registry.npmjs.org/${NAME.replace('/', '%2f')}`);
+  if (!response.ok && response.status !== 404) throw new Error(`npm answered ${response.status}`);
+  return response.ok ? response.json() : { versions: {}, 'dist-tags': {} };
+};
+let published = await ask();
+
+// On GitHub, the version that was just released. npm takes some minutes to show a new one.
+const released = process.env.RELEASE_TAG?.replace(/^v/, '');
+for (let i = 0; released && !published.versions[released]; i++) {
+  if (i === 30) throw new Error(`npm does not show ${released} after 15 minutes: run this again later`);
+  await new Promise((done) => setTimeout(done, 30_000));
+  published = await ask();
+}
 
 const versions = [];
-for (const [version, { dist: file }] of Object.entries(published.versions)) {
+for (const [version, { dist: file, stub }] of Object.entries(published.versions)) {
+  if (stub) continue; // 0.0.0-stage: npm's own, from before the first release
   const bytes = Buffer.from(await (await fetch(file.tarball)).arrayBuffer());
   const [algorithm, hash] = file.integrity.split('-', 2);
   if (createHash(algorithm).update(bytes).digest('base64') !== hash) throw new Error(`${version}: not the file that npm describes`);
@@ -41,10 +53,6 @@ for (const [version, { dist: file }] of Object.entries(published.versions)) {
   execFileSync('tar', ['-xzf', '-', '--strip-components=3', 'package/dist/cdn'], { input: bytes, cwd: folder });
   versions.push(version);
 }
-
-// On GitHub, the version that was just released. npm can take a moment to show it: then run the job again.
-const released = process.env.RELEASE_TAG?.replace(/^v/, '');
-if (released && !versions.includes(released)) throw new Error(`npm does not show ${released} yet`);
 
 const tags = { ...published['dist-tags'] };
 if (local) {

@@ -20,15 +20,14 @@ and are checked pixel-for-pixel against the WinUI Gallery, not eyeballed from sc
 
 ## Quick start
 
+The first beta is on npm. Names and APIs may still change.
+
 ```sh
-npm install
-npm run build      # tokens first: the gallery uses their CSS
-npm run gallery    # every control at http://localhost:5175 (the components' source, reloads on change)
-npm run dev        # tokens at http://localhost:4173/site/ (rebuilds tokens and reloads on change)
-npm test           # all workspaces
+npm install @winonweb/react@beta @winonweb/tokens@beta        # or @winonweb/vue@beta
+npm install @winonweb/components@beta @winonweb/tokens@beta   # web components, for everything else
 ```
 
-Nothing is on npm yet. Once it is, an app imports the tokens once, and then the controls it uses:
+An app imports the tokens once, and then the controls it uses:
 
 ```jsx
 import '@winonweb/tokens/index.css';
@@ -47,8 +46,12 @@ In plain HTML, Angular, Svelte and the rest they are elements:
 <win-button appearance="accent">Save</win-button>
 ```
 
-Without a build, one script and one stylesheet have everything: see
-[`@winonweb/components`](packages/components/README.md#without-a-build).
+Without a build, one script and one stylesheet have everything:
+
+```html
+<link rel="stylesheet" href="https://cdn.winuihub.com/winonweb/beta/winonweb.css" />
+<script type="module" src="https://cdn.winuihub.com/winonweb/beta/winonweb.js"></script>
+```
 
 A build has only the controls that the app imports. Button alone is 9 kB gzipped with Lit, and all
 controls are 104 kB.
@@ -57,6 +60,16 @@ The theme follows the system. `<html data-win-theme="dark">` sets it.
 
 See [packages/tokens/README.md](packages/tokens/README.md) for usage, theming and accent
 colors.
+
+## Working on it
+
+```sh
+npm install
+npm run build      # tokens first: the gallery uses their CSS
+npm run gallery    # every control at http://localhost:5175 (the components' source, reloads on change)
+npm run dev        # tokens at http://localhost:4173/site/ (rebuilds tokens and reloads on change)
+npm test           # all workspaces
+```
 
 ## Why this stack
 

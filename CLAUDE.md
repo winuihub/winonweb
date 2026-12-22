@@ -65,5 +65,5 @@ Dev servers are in `.claude/launch.json`: `gallery` (5175), `components-demo` (5
   (it comes from `npm run sync:winui`).
 - Put temporary scripts and screenshots outside the repo.
 - A change that users notice goes in `CHANGELOG.md`, under the version that is not released yet.
-- Commit, push and publish only when asked. Nothing has been released yet.
+- Commit, push and publish only when asked. `0.1.0-beta.1` is on npm since December 22, 2026.
 - Report what was not checked (a real screen reader, for example) instead of implying that it was.
