@@ -2,7 +2,7 @@
 
 What comes next, in order within each section. Update this file in the same commit as the
 work: tick an item when it lands, and add any gap found on the way. What is already done is
-described in the [README](README.md#roadmap).
+described in [docs/controls.md](docs/controls.md).
 
 A control is done when it has:
 

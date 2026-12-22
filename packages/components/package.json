@@ -1,7 +1,7 @@
 {
   "name": "@winonweb/components",
   "version": "0.1.0-beta.1",
-  "description": "WinUI 3 (Windows 11 Fluent) controls as framework-agnostic web components, built with Lit.",
+  "description": "WinUI 3 controls as web components: the look and behavior of Windows 11 apps in plain HTML, Angular, Svelte or any framework.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -13,6 +13,11 @@
   "bugs": "https://github.com/winuihub/winonweb/issues",
   "keywords": [
     "winui",
+    "winui3",
+    "ui-library",
+    "electron",
+    "tauri",
+    "webview2",
     "fluent",
     "fluent-design",
     "windows-11",

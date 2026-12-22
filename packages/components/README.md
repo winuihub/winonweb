@@ -1,13 +1,18 @@
 # @winonweb/components
 
-Controls for the web that look and behave as WinUI 3's do, as standard web components. They work in
-plain HTML and in any framework. For React and Vue there are packages with typed components:
-[`@winonweb/react`](https://www.npmjs.com/package/@winonweb/react) and
-[`@winonweb/vue`](https://www.npmjs.com/package/@winonweb/vue).
+**WinUI 3 controls as web components.** Buttons, dialogs, navigation, pickers and more that look and behave like
+the ones in Windows 11 apps, for plain HTML, Angular, Svelte and any other framework.
 
-Every control, with live examples, code and API: [the gallery](https://winuihub.com/winonweb/).
+[![A settings page made with WinOnWeb](https://raw.githubusercontent.com/winuihub/winonweb/main/docs/images/winonweb-light.png)](https://winuihub.com/winonweb/)
 
-Not affiliated with Microsoft.
+**[Try every control in the gallery](https://winuihub.com/winonweb/)**, with code to copy and the API.
+
+**For React or Vue**, use [`@winonweb/react`](https://www.npmjs.com/package/@winonweb/react) or
+[`@winonweb/vue`](https://www.npmjs.com/package/@winonweb/vue): the same controls as components of the framework.
+
+> **Beta.** Names may still change before 0.1.0. [Report a problem](https://github.com/winuihub/winonweb/issues)
+
+## Install
 
 ```sh
 npm install @winonweb/components @winonweb/tokens
@@ -16,22 +21,23 @@ npm install @winonweb/components @winonweb/tokens
 ```js
 import '@winonweb/tokens/index.css'; // once, in the app
 import '@winonweb/components/button.js';
-import '@winonweb/components/text-box.js';
+import '@winonweb/components/toggle-switch.js';
+
+document.querySelector('win-toggle-switch').addEventListener('change', (e) => {
+  console.log(e.currentTarget.checked);
+});
 ```
 
 ```html
-<win-text-box header="Name"></win-text-box>
+<win-toggle-switch header="Wi-Fi"></win-toggle-switch>
 <win-button appearance="accent">Save</win-button>
 ```
 
-An import registers the control's elements. Import each control that you use, and a build has only
-those. `import '@winonweb/components'` registers all of them.
-
-The package is ES modules with types, for current browsers.
+Import each control that you use, and a build has only those. `import '@winonweb/components'` brings all of them.
 
 ## Without a build
 
-`dist/cdn` has every control in one script, and the tokens in one stylesheet:
+Every control in one script, and the tokens in one stylesheet:
 
 ```html
 <link rel="stylesheet" href="https://cdn.winuihub.com/winonweb/beta/winonweb.css" />
@@ -40,19 +46,66 @@ The package is ES modules with types, for current browsers.
 <win-button appearance="accent">Save</win-button>
 ```
 
-In place of `beta`, write the exact version (`0.1.0-beta.1`) for a page that should not change by itself.
-jsDelivr and unpkg have the same files, and the folder can also be copied to a server of your own.
+For a page that should not change by itself, write the exact version in place of `beta`: `0.1.0-beta.1`.
+jsDelivr and unpkg have the same files, and you can copy the folder `dist/cdn` to a server of your own.
 
 ## Using the controls
 
 - **Properties** are attributes too, where they are text, numbers or yes and no: `selected-index="1"`.
 - **Events** are DOM events in lowercase: `selectionchanged`, `itemclick`. `event.detail` has what they say.
+- **Methods** are on the element: `await dialog.show()` opens a dialog and waits for the answer.
 - **Slots** take other content: `<svg slot="icon">`.
 - **Forms**: the input controls have `name` and `value`, take part in validation, and are reset with
   their form.
 - **Theme**: it follows the system. `<html data-win-theme="dark">` sets it. High contrast works by itself.
 - **Types**: `document.querySelector('win-button')` is a `WinButton`.
 - `custom-elements.json` describes every property, event, slot and CSS part, for editors and tools.
+
+## Controls
+
+Each file is imported as `@winonweb/components/button.js`. The gallery has every property, event and slot.
+
+| File | Elements |
+| --- | --- |
+| `auto-suggest-box.js` | `<win-auto-suggest-box>`, `<win-auto-suggest-box-item>` |
+| `breadcrumb-bar.js` | `<win-breadcrumb-bar>`, `<win-breadcrumb-bar-item>` |
+| `button.js` | `<win-button>` |
+| `checkbox.js` | `<win-checkbox>` |
+| `command-bar.js` | `<win-command-bar>`, `<win-app-bar-button>`, `<win-app-bar-toggle-button>`, `<win-app-bar-separator>` |
+| `combo-box.js` | `<win-combo-box>`, `<win-combo-box-item>` |
+| `content-dialog.js` | `<win-content-dialog>` |
+| `calendar-date-picker.js` | `<win-calendar-date-picker>` |
+| `calendar-view.js` | `<win-calendar-view>` |
+| `date-picker.js` | `<win-date-picker>` |
+| `drop-down-button.js` | `<win-drop-down-button>` |
+| `expander.js` | `<win-expander>` |
+| `flyout.js` | `<win-flyout>` |
+| `hyperlink-button.js` | `<win-hyperlink-button>` |
+| `info-badge.js` | `<win-info-badge>` |
+| `info-bar.js` | `<win-info-bar>` |
+| `list-view.js` | `<win-list-view>`, `<win-list-view-group>`, `<win-list-view-item>` |
+| `menu-flyout.js` | `<win-menu-flyout>`, `<win-menu-flyout-item>`, `<win-menu-flyout-separator>`, `<win-menu-flyout-sub-item>` |
+| `navigation-view.js` | `<win-navigation-view>`, `<win-navigation-view-item>`, `<win-navigation-view-item-header>`, `<win-navigation-view-item-separator>` |
+| `number-box.js` | `<win-number-box>` |
+| `password-box.js` | `<win-password-box>` |
+| `progress-bar.js` | `<win-progress-bar>` |
+| `progress-ring.js` | `<win-progress-ring>` |
+| `radio-button.js` | `<win-radio-button>`, `<win-radio-group>` |
+| `rating-control.js` | `<win-rating-control>` |
+| `segmented.js` | `<win-segmented>`, `<win-segmented-item>` |
+| `selector-bar.js` | `<win-selector-bar>`, `<win-selector-bar-item>` |
+| `settings-card.js` | `<win-settings-card>` |
+| `settings-expander.js` | `<win-settings-expander>` |
+| `slider.js` | `<win-slider>` |
+| `split-button.js` | `<win-split-button>` |
+| `tab-view.js` | `<win-tab-view>`, `<win-tab-view-item>` |
+| `teaching-tip.js` | `<win-teaching-tip>` |
+| `text-box.js` | `<win-text-box>` |
+| `time-picker.js` | `<win-time-picker>` |
+| `toggle-button.js` | `<win-toggle-button>` |
+| `toggle-split-button.js` | `<win-toggle-split-button>` |
+| `toggle-switch.js` | `<win-toggle-switch>` |
+| `tooltip.js` | `<win-tooltip>` |
 
 ## Angular
 
@@ -125,51 +178,13 @@ Any other character is empty outside Windows. Use the `icon` slot for those, wit
 <win-navigation-view-item><svg slot="icon" viewBox="0 0 16 16">...</svg>Reports</win-navigation-view-item>
 ```
 
-## Controls
+## More
 
-| File | Elements |
-| --- | --- |
-| `auto-suggest-box.js` | `<win-auto-suggest-box>`, `<win-auto-suggest-box-item>` |
-| `breadcrumb-bar.js` | `<win-breadcrumb-bar>`, `<win-breadcrumb-bar-item>` |
-| `button.js` | `<win-button>` |
-| `checkbox.js` | `<win-checkbox>` |
-| `command-bar.js` | `<win-command-bar>`, `<win-app-bar-button>`, `<win-app-bar-toggle-button>`, `<win-app-bar-separator>` |
-| `combo-box.js` | `<win-combo-box>`, `<win-combo-box-item>` |
-| `content-dialog.js` | `<win-content-dialog>` |
-| `calendar-date-picker.js` | `<win-calendar-date-picker>` |
-| `calendar-view.js` | `<win-calendar-view>` |
-| `date-picker.js` | `<win-date-picker>` |
-| `drop-down-button.js` | `<win-drop-down-button>` |
-| `expander.js` | `<win-expander>` |
-| `flyout.js` | `<win-flyout>` |
-| `hyperlink-button.js` | `<win-hyperlink-button>` |
-| `info-badge.js` | `<win-info-badge>` |
-| `info-bar.js` | `<win-info-bar>` |
-| `list-view.js` | `<win-list-view>`, `<win-list-view-group>`, `<win-list-view-item>` |
-| `menu-flyout.js` | `<win-menu-flyout>`, `<win-menu-flyout-item>`, `<win-menu-flyout-separator>`, `<win-menu-flyout-sub-item>` |
-| `navigation-view.js` | `<win-navigation-view>`, `<win-navigation-view-item>`, `<win-navigation-view-item-header>`, `<win-navigation-view-item-separator>` |
-| `number-box.js` | `<win-number-box>` |
-| `password-box.js` | `<win-password-box>` |
-| `progress-bar.js` | `<win-progress-bar>` |
-| `progress-ring.js` | `<win-progress-ring>` |
-| `radio-button.js` | `<win-radio-button>`, `<win-radio-group>` |
-| `rating-control.js` | `<win-rating-control>` |
-| `segmented.js` | `<win-segmented>`, `<win-segmented-item>` |
-| `selector-bar.js` | `<win-selector-bar>`, `<win-selector-bar-item>` |
-| `settings-card.js` | `<win-settings-card>` |
-| `settings-expander.js` | `<win-settings-expander>` |
-| `slider.js` | `<win-slider>` |
-| `split-button.js` | `<win-split-button>` |
-| `tab-view.js` | `<win-tab-view>`, `<win-tab-view-item>` |
-| `teaching-tip.js` | `<win-teaching-tip>` |
-| `text-box.js` | `<win-text-box>` |
-| `time-picker.js` | `<win-time-picker>` |
-| `toggle-button.js` | `<win-toggle-button>` |
-| `toggle-split-button.js` | `<win-toggle-split-button>` |
-| `toggle-switch.js` | `<win-toggle-switch>` |
-| `tooltip.js` | `<win-tooltip>` |
+- [Changelog](https://github.com/winuihub/winonweb/blob/main/CHANGELOG.md) and
+  [what comes next](https://github.com/winuihub/winonweb/blob/main/todo.md)
+- [How close it is to WinUI](https://github.com/winuihub/winonweb/blob/main/docs/fidelity.md)
 
 ## License
 
-MIT. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) has the licenses of WinUI, the Windows Community
+MIT. Not affiliated with Microsoft. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) has the licenses of WinUI, the Windows Community
 Toolkit, Fluent UI System Icons and Lit.

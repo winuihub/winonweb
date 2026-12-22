@@ -1,7 +1,7 @@
 {
   "name": "@winonweb/react",
   "version": "0.1.0-beta.1",
-  "description": "WinOnWeb's controls as React components, with WinUI 3's names: Button, ListView, NavigationView and the others.",
+  "description": "WinUI 3 controls for React: the look and behavior of Windows 11 apps. Button, NavigationView, ContentDialog and 36 more.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -13,6 +13,11 @@
   "bugs": "https://github.com/winuihub/winonweb/issues",
   "keywords": [
     "winui",
+    "winui3",
+    "ui-library",
+    "electron",
+    "tauri",
+    "webview2",
     "fluent",
     "fluent-design",
     "windows-11",

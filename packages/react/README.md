@@ -1,11 +1,15 @@
 # @winonweb/react
 
-WinOnWeb's controls as React components, with the names that XAML uses. They look and behave as
-WinUI 3's do. For React 18 and later, in JavaScript or TypeScript.
+**WinUI 3 controls for React.** Buttons, dialogs, navigation, pickers and more that look and behave like the
+ones in Windows 11 apps. For React 18 and later, with TypeScript types.
 
-Every control, with live examples, code and API: [the gallery](https://winuihub.com/winonweb/).
+[![A settings page made with WinOnWeb](https://raw.githubusercontent.com/winuihub/winonweb/main/docs/images/winonweb-light.png)](https://winuihub.com/winonweb/)
 
-Not affiliated with Microsoft.
+**[Try every control in the gallery](https://winuihub.com/winonweb/)**, with code to copy and the API.
+
+> **Beta.** Names may still change before 0.1.0. [Report a problem](https://github.com/winuihub/winonweb/issues)
+
+## Install
 
 ```sh
 npm install @winonweb/react @winonweb/tokens
@@ -21,32 +25,82 @@ export function Form() {
   return (
     <>
       <TextBox header="Name" value={name} onInput={(e) => setName(e.currentTarget.value)} />
-      <Button appearance="accent" disabled={!name} onClick={() => save(name)}>Save</Button>
+      <Button appearance="accent" disabled={!name} onClick={() => alert(name)}>Save</Button>
     </>
   );
 }
 ```
 
-A build includes only the controls that you import.
+That is all the setup there is: no provider, and no theme to pass. A build includes only the controls that you
+import.
 
-- **Properties** have the names of the element's: `selectedIndex`, `paneDisplayMode`. `className`,
-  `style`, `id`, `aria-*` and React's own events work as on any element.
-- **Events** are `on` and the event's name: `onSelectionChanged`, `onItemClick`, `onClosed`. They get the
-  DOM event. Its `currentTarget` is the control, and `detail` has what the event says.
-- **`ref`** is the element itself, with its methods: `await ref.current.show()`.
-- **Slots** are children with a `slot`: `<Button><MyIcon slot="icon" />Save</Button>`. The component
-  has to pass `slot` on to its element.
-- **State.** A control changes by itself when it is used, and a property is set when its value
-  changes. So keep the two together with `onInput`, `onChange` or `onClosed`. A value that your
-  handler refuses stays in the control until you set another.
-- **Servers.** A page can be rendered on a server. A control takes its looks and its properties in the
-  browser.
-- **Next.js** needs no setup. Import the tokens in `app/layout.tsx`. The files are marked with
-  `'use client'`, so that a server component can use a control too. One with a handler such as
-  `onClick` has to be in a component of yours with `'use client'`.
+**Next.js:** import the tokens in `app/layout.tsx`. A component with a handler such as `onClick` needs
+`'use client'`, as always.
 
-The names are those of the elements without `win-`, as XAML writes them: `CheckBox`, `ToolTip`, and
-`RadioButtons` for `win-radio-group`.
+## Controls
 
-The components are made from the elements' own description by `scripts/build.mjs`. There is nothing to
-write for a new control.
+- **Basic input:** `Button`, `CheckBox`, `ComboBox`, `DropDownButton`, `HyperlinkButton`, `RadioButton` and
+  `RadioButtons`, `RatingControl`, `Slider`, `SplitButton`, `ToggleButton`, `ToggleSplitButton`, `ToggleSwitch`
+- **Text:** `AutoSuggestBox`, `NumberBox`, `PasswordBox`, `TextBox`
+- **Date and time:** `CalendarDatePicker`, `CalendarView`, `DatePicker`, `TimePicker`
+- **Navigation:** `BreadcrumbBar`, `NavigationView`, `SelectorBar`, `TabView`
+- **Dialogs and flyouts:** `ContentDialog`, `Flyout`, `TeachingTip`
+- **Menus and toolbars:** `CommandBar`, `MenuFlyout`
+- **Lists and layout:** `Expander`, `ListView`
+- **Status and info:** `InfoBadge`, `InfoBar`, `ProgressBar`, `ProgressRing`, `ToolTip`
+- **Windows Community Toolkit:** `Segmented`, `SettingsCard`, `SettingsExpander`
+
+## Using them
+
+**Events** are `on` and the event's name: `onChange`, `onSelectionChanged`, `onClosed`. `event.currentTarget` is
+the control, so read its value there. `event.detail` has anything more.
+
+**State.** A control changes by itself when it is used. To keep your state the same, handle the event that says
+so and set it, as the text box above does. A value that your handler ignores stays in the control until you set
+another.
+
+**A dialog** opens with a property, or with its method, which waits for the answer:
+
+```jsx
+import { useRef } from 'react';
+import { Button, ContentDialog } from '@winonweb/react';
+
+export function DeleteButton() {
+  const dialog = useRef(null);
+  const ask = async () => {
+    const answer = await dialog.current.show();
+    if (answer === 'primary') console.log('deleted');
+  };
+  return (
+    <>
+      <Button onClick={ask}>Delete</Button>
+      <ContentDialog ref={dialog} heading="Delete this file?" primaryButtonText="Delete" closeButtonText="Cancel">
+        You cannot undo this.
+      </ContentDialog>
+    </>
+  );
+}
+```
+
+`ref` is always the element itself, with its properties and methods.
+
+**Slots** are children with a `slot`: `<Button><MyIcon slot="icon" />Save</Button>`. `MyIcon` has to pass `slot`
+on to its element.
+
+**Theme.** It follows the system. `<html data-win-theme="dark">` sets it, and high contrast works by itself. For
+your own accent color: `import { applyAccent } from '@winonweb/tokens/accent'`, then `applyAccent('#e81123')`.
+
+**Icons.** `<AppBarButton icon={'\uE74E'} label="Save" />` takes a character of WinUI's icon font.
+[Which ones work outside Windows](https://github.com/winuihub/winonweb/blob/main/packages/components/README.md#icons)
+
+**Server rendering.** Pages can be rendered on a server. The controls get their looks in the browser.
+
+## More
+
+- [Changelog](https://github.com/winuihub/winonweb/blob/main/CHANGELOG.md) and
+  [what comes next](https://github.com/winuihub/winonweb/blob/main/todo.md)
+- [How close it is to WinUI](https://github.com/winuihub/winonweb/blob/main/docs/fidelity.md)
+- For [Vue](https://www.npmjs.com/package/@winonweb/vue), or for
+  [Angular, Svelte and plain HTML](https://www.npmjs.com/package/@winonweb/components)
+
+MIT license. Not affiliated with Microsoft.

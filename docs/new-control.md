@@ -50,7 +50,8 @@ earlier controls taught. `REF` is the reference store, `../../ref/winui3` from t
 - `scripts/lib/controls.mjs`*, for React and Vue: the words of a new event name in `EVENTS`, what
   `v-model` binds in `MODELS`, and XAML's name in `NAMES` where it is not the tag's. The components
   themselves are generated.
-- `README.md`*: the list and number of controls, the fidelity section and the roadmap
+- `README.md`*: the list and number of controls. The lists in the READMEs of React and Vue, too
+- `docs/controls.md`: what it does, and `docs/fidelity.md`: what was compared and what differs
 - `todo.md`: remove the control, and add each gap you found
 - `REF`: `controls/<Control>` (spec, `gallery.json`, screenshots), `controls/INDEX.md`,
   `controls/captures.tsv`, `gallery/measurements.md`, and the scenes in `tools/capture_app`.

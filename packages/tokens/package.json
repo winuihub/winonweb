@@ -1,7 +1,7 @@
 {
   "name": "@winonweb/tokens",
   "version": "0.1.0-beta.1",
-  "description": "WinUI 3 design tokens for the web: CSS custom properties (light, dark, high contrast), typed JS and DTCG JSON.",
+  "description": "WinUI 3's design tokens as CSS variables: the colors, type, spacing and motion of Windows 11 apps, in light, dark and high contrast.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -13,6 +13,7 @@
   "bugs": "https://github.com/winuihub/winonweb/issues",
   "keywords": [
     "winui",
+    "winui3",
     "fluent",
     "fluent-design",
     "windows-11",

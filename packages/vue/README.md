@@ -1,11 +1,15 @@
 # @winonweb/vue
 
-WinOnWeb's controls as Vue 3 components, with the names that XAML uses, `v-model` and slots. They look
-and behave as WinUI 3's do. For Vue 3.4 and later, in JavaScript or TypeScript.
+**WinUI 3 controls for Vue.** Buttons, dialogs, navigation, pickers and more that look and behave like the ones
+in Windows 11 apps, with `v-model` and slots. For Vue 3.4 and later, with TypeScript types.
 
-Every control, with live examples, code and API: [the gallery](https://winuihub.com/winonweb/).
+[![A settings page made with WinOnWeb](https://raw.githubusercontent.com/winuihub/winonweb/main/docs/images/winonweb-light.png)](https://winuihub.com/winonweb/)
 
-Not affiliated with Microsoft.
+**[Try every control in the gallery](https://winuihub.com/winonweb/)**, with code to copy and the API.
+
+> **Beta.** Names may still change before 0.1.0. [Report a problem](https://github.com/winuihub/winonweb/issues)
+
+## Install
 
 ```sh
 npm install @winonweb/vue @winonweb/tokens
@@ -18,39 +22,92 @@ import '@winonweb/tokens/index.css'; // once, in the app
 import { Button, TextBox } from '@winonweb/vue';
 
 const name = ref('');
+const save = () => alert(name.value);
 </script>
 
 <template>
   <TextBox v-model="name" header="Name" />
-  <Button appearance="accent" :disabled="!name" @click="save(name)">Save</Button>
+  <Button appearance="accent" :disabled="!name" @click="save">Save</Button>
 </template>
 ```
 
-A build includes only the controls that you import. `compilerOptions.isCustomElement` is not needed.
+That is all the setup there is: no plugin, and no `isCustomElement`. A build includes only the controls that you
+import.
 
-- **Properties** have the names of the element's: `selected-index`, `pane-display-mode`.
-- **Events** are `@selection-changed`, `@item-click`, `@closed`. They get the DOM event, and its
-  `detail` has what the event says.
-- **Slots** are Vue's: `<template #header>`, `<template #icon>`.
-- **The element** is `$el` of a template ref, with its methods: `await dialog.value.$el.show()`.
-- **Servers.** A page can be rendered on a server. A control takes its looks and its properties in the
-  browser.
-- **Nuxt** needs no setup. The tokens go in `nuxt.config.ts`: `css: ['@winonweb/tokens/index.css']`.
+**Nuxt:** put the tokens in `nuxt.config.ts`: `css: ['@winonweb/tokens/index.css']`.
 
-| `v-model` binds | of |
+## Controls
+
+- **Basic input:** `Button`, `CheckBox`, `ComboBox`, `DropDownButton`, `HyperlinkButton`, `RadioButton` and
+  `RadioButtons`, `RatingControl`, `Slider`, `SplitButton`, `ToggleButton`, `ToggleSplitButton`, `ToggleSwitch`
+- **Text:** `AutoSuggestBox`, `NumberBox`, `PasswordBox`, `TextBox`
+- **Date and time:** `CalendarDatePicker`, `CalendarView`, `DatePicker`, `TimePicker`
+- **Navigation:** `BreadcrumbBar`, `NavigationView`, `SelectorBar`, `TabView`
+- **Dialogs and flyouts:** `ContentDialog`, `Flyout`, `TeachingTip`
+- **Menus and toolbars:** `CommandBar`, `MenuFlyout`
+- **Lists and layout:** `Expander`, `ListView`
+- **Status and info:** `InfoBadge`, `InfoBar`, `ProgressBar`, `ProgressRing`, `ToolTip`
+- **Windows Community Toolkit:** `Segmented`, `SettingsCard`, `SettingsExpander`
+
+## What v-model binds
+
+| `v-model` is | on |
 | --- | --- |
-| `value` | TextBox, PasswordBox, AutoSuggestBox, NumberBox, Slider, ComboBox, RadioButtons |
-| `checked` | CheckBox, ToggleSwitch, ToggleButton, ToggleSplitButton, MenuFlyoutItem |
-| `selectedIndex` | ListView, TabView, SelectorBar, Segmented |
+| the value | TextBox, PasswordBox, AutoSuggestBox, NumberBox, Slider, RatingControl, ComboBox, RadioButtons, DatePicker, TimePicker, CalendarDatePicker, CalendarView |
+| on or off | CheckBox, ToggleSwitch, ToggleButton, ToggleSplitButton, AppBarToggleButton, MenuFlyoutItem |
+| the selected index | ListView, TabView, SelectorBar, Segmented |
 
-| With a name | of |
+| Open or closed | on |
 | --- | --- |
-| `v-model:open` | ContentDialog, InfoBar, Flyout, MenuFlyout, TeachingTip, ToolTip, ComboBox, AutoSuggestBox |
+| `v-model:open` | ContentDialog, InfoBar, Flyout, MenuFlyout, TeachingTip, ToolTip, CommandBar, ComboBox, AutoSuggestBox, DatePicker, TimePicker, CalendarDatePicker |
 | `v-model:expanded` | Expander, SettingsExpander |
 | `v-model:pane-open` | NavigationView |
 
-The names are those of the elements without `win-`, as XAML writes them: `CheckBox`, `ToolTip`, and
-`RadioButtons` for `win-radio-group`.
+## Using them
 
-The components are made from the elements' own description by `scripts/build.mjs`. A new control
-appears by itself, and what `v-model` binds is in `scripts/lib/controls.mjs` of the repo.
+**Events** are `@change`, `@selection-changed`, `@closed`. They get the DOM event, and its `detail` has anything
+more.
+
+**Slots** are Vue's: `<template #icon>`, `<template #header>`.
+
+**A dialog** opens with `v-model:open`, or with its method, which waits for the answer:
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Button, ContentDialog } from '@winonweb/vue';
+
+const dialog = ref();
+const ask = async () => {
+  const answer = await dialog.value.$el.show();
+  if (answer === 'primary') console.log('deleted');
+};
+</script>
+
+<template>
+  <Button @click="ask">Delete</Button>
+  <ContentDialog ref="dialog" heading="Delete this file?" primary-button-text="Delete" close-button-text="Cancel">
+    You cannot undo this.
+  </ContentDialog>
+</template>
+```
+
+`$el` of a template ref is always the element itself, with its properties and methods.
+
+**Theme.** It follows the system. `<html data-win-theme="dark">` sets it, and high contrast works by itself. For
+your own accent color: `import { applyAccent } from '@winonweb/tokens/accent'`, then `applyAccent('#e81123')`.
+
+**Icons.** `<AppBarButton icon="&#xE74E;" label="Save" />` takes a character of WinUI's icon font.
+[Which ones work outside Windows](https://github.com/winuihub/winonweb/blob/main/packages/components/README.md#icons)
+
+**Server rendering.** Pages can be rendered on a server. The controls get their looks in the browser.
+
+## More
+
+- [Changelog](https://github.com/winuihub/winonweb/blob/main/CHANGELOG.md) and
+  [what comes next](https://github.com/winuihub/winonweb/blob/main/todo.md)
+- [How close it is to WinUI](https://github.com/winuihub/winonweb/blob/main/docs/fidelity.md)
+- For [React](https://www.npmjs.com/package/@winonweb/react), or for
+  [Angular, Svelte and plain HTML](https://www.npmjs.com/package/@winonweb/components)
+
+MIT license. Not affiliated with Microsoft.

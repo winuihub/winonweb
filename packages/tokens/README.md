@@ -1,20 +1,27 @@
 # @winonweb/tokens
 
-WinUI 3 design tokens for the web: colors, type, geometry, elevation, materials, motion
-and control metrics, all taken from WinUI's own `generic.xaml` and checked
-pixel-for-pixel against the WinUI Gallery.
+**WinUI 3's design tokens as CSS variables.** The colors, type, spacing, corners, shadows and motion of Windows 11
+apps, for your own CSS and components.
 
-- **Plain CSS custom properties.** Works with any framework, or none.
-- **Light, dark and high contrast in one stylesheet.** Uses `light-dark()` with a fallback
-  for older browsers, and `forced-colors` maps tokens to system colors.
-- **Named after WinUI.** `AccentFillColorDefault` becomes `--win-accent-fill-color-default`.
-  Every token records the WinUI resource it mirrors.
-- **Any accent color.** The Windows default palette is reproduced exactly; other colors get
-  a palette generated in OKLCH.
-- **Also ships typed JS and W3C design-token JSON** (DTCG) for tools such as Figma
-  plugins and Style Dictionary.
+Looking for ready-made controls? They are in [`@winonweb/react`](https://www.npmjs.com/package/@winonweb/react),
+[`@winonweb/vue`](https://www.npmjs.com/package/@winonweb/vue) and
+[`@winonweb/components`](https://www.npmjs.com/package/@winonweb/components), and they need this package for their
+looks. [See them in the gallery](https://winuihub.com/winonweb/)
 
-## Install and use
+- **Plain CSS.** Works with any framework, or none.
+- **Light, dark and high contrast** in one stylesheet, following the system.
+- **Any accent color**, with its lighter and darker steps.
+- **WinUI's names and values.** `AccentFillColorDefault` becomes `--win-accent-fill-color-default`, and the values
+  come from WinUI's own resources.
+- **Typed JavaScript and design-token JSON** (DTCG) too, for CSS-in-JS and tools such as Style Dictionary.
+
+> **Beta.** Names may still change before 0.1.0. [Report a problem](https://github.com/winuihub/winonweb/issues)
+
+## Install
+
+```sh
+npm install @winonweb/tokens
+```
 
 ```css
 @import '@winonweb/tokens/index.css';   /* tokens + base styles */
@@ -81,28 +88,6 @@ Accent fills, accent text and focus colors derive from them. If you set those va
 yourself on an element other than `:root`, also add `data-win-scope` to it so the derived
 tokens recompute there. `applyAccent` does that for you.
 
-## Building controls with the tokens
-
-Things the Gallery measurements showed, which are easy to get wrong:
-
-- **Use `box-sizing: border-box`.** `--win-control-min-height` (32px) includes border and
-  padding, as WinUI's `MinHeight` does. The padding tokens assume this: their bottom is
-  1px less than WinUI's because CSS lays text in a 20px line box where WinUI uses the
-  text's natural 19px. With it, a button matches WinUI's height and text position exactly.
-- **Background sizing.** Most controls draw their fill inside the border
-  (`background-clip: padding-box`, WinUI `InnerBorderEdge`), so the translucent border
-  shows the page behind. Accent buttons, hyperlink buttons, radio buttons and toggle
-  switches use `OuterBorderEdge`: the fill runs under the border (`border-box`).
-- **Elevation edges.** Raised controls have a 1px bottom edge that differs from the other
-  three sides: `--win-control-elevation-border-color{,-top,-bottom}`, and the same for
-  `accent-control-` and `text-control-` (which adds `-focused-bottom`, a 2px accent line).
-- **Focus.** WinUI's focus visual is two strokes that do not overlap. Draw the 2px outer
-  one as `outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer);
-  outline-offset: var(--win-focus-stroke-width-inner)` and the 1px inner one as
-  `box-shadow: var(--win-focus-ring)`, or add the `.win-focus-ring` class. The inner
-  stroke is translucent and blends with what is under it, as WinUI's does. The outline
-  is what shows in forced-colors mode.
-
 ## Token groups
 
 | Group | Examples |
@@ -127,8 +112,7 @@ aliases of the local font, each with its optical size fixed: `--win-font-family-
 `@font-face` is ignored inside shadow roots. Off Windows the aliases are skipped and
 the stacks fall back to Segoe UI, Selawik and the system UI font.
 
-The full list, with light and dark values and WinUI keys, is on the showcase site
-(`npm run dev` at the repo root) and in `dist/js/tokens.d.ts`.
+The full list is in `dist/js/tokens.d.ts`, and in `dist/json` with the light and dark values and WinUI's names.
 
 Base styles (`base.css`, in `@layer win.base`) add type classes (`.win-body` ...
 `.win-display`), surfaces (`.win-mica`, `.win-layer`, `.win-card`, `.win-acrylic`,
@@ -143,8 +127,6 @@ Base styles (`base.css`, in `@layer win.base`) add type classes (`.win-body` ...
 | `./accent` | `accentPalette`, `applyAccent`, `clearAccent`, `systemAccentColor`, `DEFAULT_ACCENT` |
 | `./tokens.light.json`, `./tokens.dark.json` | W3C DTCG format, with aliases and the CSS variable and WinUI key under `$extensions` |
 
-A different prefix: `node scripts/build.mjs --prefix fx` gives `--fx-*`.
-
 ## Browser support
 
 Current Chrome, Edge, Firefox and Safari. `light-dark()` needs Chrome 123, Firefox 120
@@ -156,19 +138,34 @@ Acrylic needs `backdrop-filter` and otherwise shows WinUI's own solid fallback c
 `--win-font-family-icons` is [Segoe Fluent Icons](https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font), WinUI's icon font, which only Windows has.
 After it comes WinOnWeb Icons, a 9 kB file beside the stylesheet, which browsers load only where Segoe's
 fonts are missing. It has about 80 of the icons at the same code points, with the shapes of Microsoft's
-[Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT). `scripts/make-icon-font.py`
-makes it and has the list. Use SVG for any other icon.
+[Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT).
+[The list](https://github.com/winuihub/winonweb/blob/main/packages/tokens/scripts/make-icon-font.py). Use SVG for any other icon.
 
 A server of your own has to send the file with `Access-Control-Allow-Origin` to pages on other domains.
 
-## Development
+## Building controls with the tokens
 
-```sh
-npm run build -w @winonweb/tokens   # dist/
-npm test -w @winonweb/tokens        # build + node:test
-```
+Things the Gallery measurements showed, which are easy to get wrong:
 
-Sources are in `src/tokens/*.mjs`. WinUI's values come from `src/winui/snapshot.mjs`, which
-is generated and committed. To move to a newer WinUI release, extract its `generic.xaml`
-with `ref/winui3/tools/extract_winui_resources.py`, then run
-`npm run sync:winui -- <extracted folder>` and review the diff.
+- **Use `box-sizing: border-box`.** `--win-control-min-height` (32px) includes border and
+  padding, as WinUI's `MinHeight` does. The padding tokens assume this: their bottom is
+  1px less than WinUI's because CSS lays text in a 20px line box where WinUI uses the
+  text's natural 19px. With it, a button matches WinUI's height and text position exactly.
+- **Background sizing.** Most controls draw their fill inside the border
+  (`background-clip: padding-box`, WinUI `InnerBorderEdge`), so the translucent border
+  shows the page behind. Accent buttons, hyperlink buttons, radio buttons and toggle
+  switches use `OuterBorderEdge`: the fill runs under the border (`border-box`).
+- **Elevation edges.** Raised controls have a 1px bottom edge that differs from the other
+  three sides: `--win-control-elevation-border-color{,-top,-bottom}`, and the same for
+  `accent-control-` and `text-control-` (which adds `-focused-bottom`, a 2px accent line).
+- **Focus.** WinUI's focus visual is two strokes that do not overlap. Draw the 2px outer
+  one as `outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer);
+  outline-offset: var(--win-focus-stroke-width-inner)` and the 1px inner one as
+  `box-shadow: var(--win-focus-ring)`, or add the `.win-focus-ring` class. The inner
+  stroke is translucent and blends with what is under it, as WinUI's does. The outline
+  is what shows in forced-colors mode.
+
+## License
+
+MIT. Not affiliated with Microsoft. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) has the licenses of WinUI and
+Fluent UI System Icons.
