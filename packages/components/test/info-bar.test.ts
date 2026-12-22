@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import type { WinInfoBar } from '../src/index.js';
 import { cleanup, fixture, internals, part, rgba, shadow, settle, tokenValue, wait } from './helpers.js';
 
@@ -11,6 +12,22 @@ const rel = (el: Element, child: Element) => {
 };
 
 describe('win-info-bar', () => {
+  it("rounds the close button's focus ring as a Button's", async () => {
+    const root = await fixture<HTMLDivElement>(
+      '<div><win-button>OK</win-button><win-info-bar open heading="Title"></win-info-bar></div>',
+    );
+    const button = root.querySelector('win-button')!;
+    const close = part(root.querySelector('win-info-bar')!, 'close-button');
+    button.focus();
+    await userEvent.tab();
+    expect(close.matches(':focus-visible')).toBe(true);
+    const ring = getComputedStyle(close, '::after');
+    expect(ring.outlineStyle).toBe('solid');
+    expect(ring.borderTopRightRadius).toBe(getComputedStyle(shadow(button, '.focus-ring')).borderTopRightRadius);
+    expect([ring.width, ring.height]).toEqual(['38px', '38px']);
+    expect(getComputedStyle(close).outlineStyle).toBe('none');
+  });
+
   it('is hidden until open', async () => {
     const el = await fixture<WinInfoBar>('<win-info-bar heading="Title" message="Message"></win-info-bar>');
     expect(getComputedStyle(el).display).toBe('none');

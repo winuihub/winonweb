@@ -255,6 +255,20 @@ describe('win-teaching-tip', () => {
     expect(rect(part(tip, 'close-button')).top).toBe(rect(surface(tip)).top);
   });
 
+  it("rounds the close button's focus ring as a Button's", async () => {
+    const root = await fixture(middle(NARROW));
+    const tip = tipOf(root);
+    await open(tip);
+    const target = root.querySelector<HTMLElement>('#target')!;
+    target.focus();
+    await userEvent.tab();
+    expect(part(tip, 'close-button').matches(':focus-visible')).toBe(true);
+    const ring = getComputedStyle(shadow(tip, '.close-face'), '::after');
+    expect(ring.outlineStyle).toBe('solid');
+    expect(ring.borderTopRightRadius).toBe(getComputedStyle(shadow(target, '.focus-ring')).borderTopRightRadius);
+    expect([ring.width, ring.height]).toEqual(['32px', '32px']); // around the visible square
+  });
+
   it('untargeted: at the bottom of the window, 24 up and no tail', async () => {
     const root = await fixture(loose());
     const tip = tipOf(root);

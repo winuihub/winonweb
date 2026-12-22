@@ -215,6 +215,7 @@ export const teachingTipStyles = css`
     display: none;
   }
   .close-face {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -233,7 +234,12 @@ export const teachingTipStyles = css`
   }
   /* WinUI's ring is 3 outside the 40 square, where the tip's own edge cuts it off; around
      the visible square it is whole. */
-  .close:focus-visible .close-face {
+  .close:focus-visible .close-face::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--win-stroke-width-default));
+    border-radius: calc(var(--win-corner-radius-control) + 1px);
+    pointer-events: none;
     box-shadow: var(--win-focus-ring);
     outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer);
     outline-offset: var(--win-focus-stroke-width-inner);
@@ -330,7 +336,7 @@ export const teachingTipStyles = css`
       background: HighlightText;
       color: Highlight;
     }
-    .close:focus-visible .close-face {
+    .close:focus-visible .close-face::after {
       outline-color: Highlight;
     }
   }

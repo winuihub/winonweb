@@ -260,7 +260,13 @@ export const infoBarStyles = css`
     background-color: var(--win-subtle-fill-color-tertiary);
     color: var(--win-text-fill-color-secondary);
   }
-  .close:focus-visible {
+  /* The Button's FocusVisualMargin of -3: the ring's corner is rounder than the button's. */
+  .close:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--win-stroke-width-default));
+    border-radius: calc(var(--win-corner-radius-control) + 1px);
+    pointer-events: none;
     box-shadow: var(--win-focus-ring);
     outline: var(--win-focus-stroke-width-outer) solid var(--win-focus-stroke-color-outer);
     outline-offset: var(--win-focus-stroke-width-inner);

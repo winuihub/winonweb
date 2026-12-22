@@ -95,7 +95,7 @@ LayoutTransformControl (93k).
 - [ ] Flyouts, ComboBox, CommandBar and the date and time pickers: opened by script in the same moment
       as the page scrolls (`scrollIntoView()`, then `open`), they close at once, because the scroll is
       reported after. They could close only when their anchor has moved.
-- [ ] InfoBar: the close button's focus ring has too tight a corner
+- [x] InfoBar: the close button's focus ring has too tight a corner
 - [ ] ContentDialog: calibrate the shadow against the Gallery
 - [ ] ContentDialog: check the title's optical size (36 now; NavigationView's header suggests 15)
 - [ ] Acrylic: the fill is about 2 colour levels off the Gallery's
