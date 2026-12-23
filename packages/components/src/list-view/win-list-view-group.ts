@@ -104,6 +104,11 @@ export class WinListViewGroup extends WinElement {
     return [...this.children].filter((el): el is WinListViewItem => el instanceof WinListViewItem);
   }
 
+  /** What moves in the group when items are added or removed. @internal */
+  get rows(): WinListViewItem[] {
+    return this.items;
+  }
+
   /** The height of the header with the space below it, which covers that much of the list. @internal */
   get headerRoom(): number {
     return this.#header?.offsetHeight ? this.#header.offsetHeight + HEADER_SPACE : 0;

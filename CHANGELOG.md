@@ -8,6 +8,12 @@ released together, with the same version. [todo.md](todo.md#versioning) says wha
 - **Restyling a control** by WinUI's names works for every control: 805 names, where beta.3 had 177.
   `CheckBoxCheckBackgroundFillChecked` is `--win-check-box-check-background-fill-checked`. The gallery lists them on each
   control's API page, and its search finds them. The colors without them are the same as before.
+- **Page transitions**: `pageTransition()` of `@winonweb/tokens/motion` changes a page the way WinUI navigates:
+  `entrance`, `drill-in` and the slides, forward and back. NavigationView's `selectionchanged` says which one fits, in
+  `detail.transition`.
+- **ListView**: when items are added or removed, the others move to their new places, the new ones fade in and the removed
+  ones fade out, with WinUI's timing. The attribute `no-item-transitions` turns it off. For a tenth of a second a copy
+  of a removed item is still a child of the list, in the slot `win-leaving`: use `list.items` rather than its children.
 - **High contrast** ignores these names on every control. In beta.3 a few still came through, as the fill of a text box
   under the pointer.
 - **High contrast**: an item of a ComboBox has the highlight behind it under the pointer, as in WinUI. The text of a pressed

@@ -43,6 +43,10 @@
       "types": "./dist/js/accent.d.ts",
       "default": "./dist/js/accent.mjs"
     },
+    "./motion": {
+      "types": "./dist/js/motion.d.ts",
+      "default": "./dist/js/motion.mjs"
+    },
     "./theme": {
       "types": "./dist/js/theme.d.ts",
       "default": "./dist/js/theme.mjs"

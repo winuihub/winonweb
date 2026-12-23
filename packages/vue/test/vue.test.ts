@@ -140,6 +140,23 @@ describe('@winonweb/vue', () => {
     expect(get('win-navigation-view-item').textContent).toContain('Mail');
   });
 
+  it('adds, removes and sorts the items of a list while they move', async () => {
+    const items = ref(['a', 'b', 'c']);
+    await mount(`<ListView aria-label="Things"><ListViewItem v-for="i in items" :key="i">{{ i }}</ListViewItem></ListView>`, { items });
+    const names = () => get('win-list-view').items.map((i) => i.textContent);
+    items.value = ['a', 'c'];
+    await settle();
+    // What fades out is a copy at the end, which Vue does not know.
+    expect(get('win-list-view').children.length).toBe(3);
+    expect(names()).toEqual(['a', 'c']);
+    items.value = ['c', 'a', 'd'];
+    await settle();
+    expect(names()).toEqual(['c', 'a', 'd']);
+    items.value = [];
+    await settle();
+    expect(names()).toEqual([]);
+  });
+
   it('renders on a server, and takes over from it', async () => {
     const page = () => h(Button, { disabled: true, class: 'x' }, () => 'Save');
     const html = await renderToString(createSSRApp(page));

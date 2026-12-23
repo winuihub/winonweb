@@ -27310,6 +27310,238 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/list-view/list-motion.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "LEAVING",
+          "type": {
+            "text": "string"
+          },
+          "default": "'win-leaving'",
+          "description": "The slot of a row on its way out, which is a copy: the page has already taken the row itself away."
+        },
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ListMotion",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#before",
+              "privacy": "private",
+              "type": {
+                "text": "Picture | null"
+              },
+              "default": "null",
+              "description": "Where the rows were when they last stood still."
+            },
+            {
+              "kind": "field",
+              "name": "#joined",
+              "privacy": "private",
+              "type": {
+                "text": "Picture | null"
+              },
+              "default": "null",
+              "description": "The same for a change in this frame, so that another change in the frame joins it."
+            },
+            {
+              "kind": "field",
+              "name": "#animations",
+              "privacy": "private",
+              "type": {
+                "text": "Animation[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#copies",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#changed",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-Infinity"
+            },
+            {
+              "kind": "field",
+              "name": "#previous",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-Infinity"
+            },
+            {
+              "kind": "field",
+              "name": "#size",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "connect",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Start to follow the rows, after they have rendered."
+            },
+            {
+              "kind": "method",
+              "name": "disconnect",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scrolled",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Scrolling moves all rows alike."
+            },
+            {
+              "kind": "method",
+              "name": "#all",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "[ListRow, ListRow | null][]"
+                }
+              },
+              "description": "Every row with the group it is in, in order."
+            },
+            {
+              "kind": "method",
+              "name": "#take",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Picture"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#play",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "before",
+                  "type": {
+                    "text": "Picture"
+                  }
+                },
+                {
+                  "name": "after",
+                  "type": {
+                    "text": "Picture"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#animate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Animation"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "frames",
+                  "type": {
+                    "text": "Keyframe[]"
+                  }
+                },
+                {
+                  "name": "duration",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "delay",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "easing",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#stop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Everything is at its place at once."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LEAVING",
+          "declaration": {
+            "name": "LEAVING",
+            "module": "src/list-view/list-motion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ListMotion",
+          "declaration": {
+            "name": "ListMotion",
+            "module": "src/list-view/list-motion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/list-view/list-view-item.styles.ts",
       "declarations": [
         {
@@ -28137,6 +28369,18 @@
             },
             {
               "kind": "field",
+              "name": "itemTransitions",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether items move when others are added or removed (WinUI's ItemContainerTransitions). Default true; the `no-item-transitions` attribute turns it off.",
+              "default": "true",
+              "attribute": "no-item-transitions",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -28232,6 +28476,35 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#motion",
+              "privacy": "private",
+              "type": {
+                "text": "ListMotion"
+              },
+              "readonly": true,
+              "default": "new ListMotion({ get scroller() { return list.#scroller!; }, get holder() { return list.renderRoot.querySelector<HTMLElement>('.items')!; }, get rows() { return list.#rows; }, copy: (row) => this.#copyOf(row), })"
+            },
+            {
+              "kind": "field",
+              "name": "#usual",
+              "privacy": "private",
+              "type": {
+                "text": "ListViewItemPlace | undefined"
+              },
+              "description": "What all items have in common."
+            },
+            {
+              "kind": "field",
+              "name": "#rows",
+              "privacy": "private",
+              "type": {
+                "text": "(WinListViewItem | WinListViewGroup)[]"
+              },
+              "description": "The items and groups, without the copies of those that are leaving.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -28336,6 +28609,25 @@
             },
             {
               "kind": "method",
+              "name": "#copyOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "What fades out for a row that the page has removed. Media would start anew in it."
+            },
+            {
+              "kind": "method",
               "name": "#focusable",
               "privacy": "private",
               "return": {
@@ -28384,6 +28676,12 @@
               "type": {
                 "text": "HTMLElement | null"
               },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onScroll",
+              "privacy": "private",
               "readonly": true
             },
             {
@@ -28810,6 +29108,15 @@
               "fieldName": "selectionFollowsFocus"
             },
             {
+              "name": "no-item-transitions",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether items move when others are added or removed (WinUI's ItemContainerTransitions). Default true; the `no-item-transitions` attribute turns it off.",
+              "default": "true",
+              "fieldName": "itemTransitions"
+            },
+            {
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -28823,7 +29130,7 @@
             "name": "WinElement",
             "module": "/src/base/win-element.js"
           },
-          "summary": "Shows items in a column, to select one or more of them or to click on. Matches WinUI ListView.\n\n```html\n<win-list-view aria-label=\"Contacts\" selected-index=\"0\">\n<win-list-view-item>Kendall Collins</win-list-view-item>\n<win-list-view-item>Henry Ross</win-list-view-item>\n</win-list-view>\n```\n\n```js\nlist.addEventListener('selectionchanged', (e) => show(e.detail.item));\n```\n\nGive it a `height` or a `max-height` and the list scrolls. It draws all of its items, so for\nthousands of them show a page at a time.\n\n`selection-mode` says what a click does:\n\n- `single`: selects the item. Ctrl+click takes the selection away.\n- `multiple`: turns the item on or off, with a check box in front of each. Shift+click does the\nsame for a range.\n- `extended`: selects only that item. Ctrl+click adds or removes one, Shift+click selects a range.\n- `none`: nothing. Together with `item-click-enabled` the items are still commands.\n\nThe keyboard does the same with Enter and Space (and Ctrl+Space). Up, Down, Home, End, Page Up\nand Page Down move focus, and the selection with it in the single and the extended mode, unless\nCtrl is held. Shift extends a range. Ctrl+A selects everything, or nothing. Disabled items are\nskipped.\n\nGive it an `aria-label`. Screen readers announce it as a list box, or as a plain list when its\nitems can be neither selected nor clicked.",
+          "summary": "Shows items in a column, to select one or more of them or to click on. Matches WinUI ListView.\n\n```html\n<win-list-view aria-label=\"Contacts\" selected-index=\"0\">\n<win-list-view-item>Kendall Collins</win-list-view-item>\n<win-list-view-item>Henry Ross</win-list-view-item>\n</win-list-view>\n```\n\n```js\nlist.addEventListener('selectionchanged', (e) => show(e.detail.item));\n```\n\nGive it a `height` or a `max-height` and the list scrolls. It draws all of its items, so for\nthousands of them show a page at a time.\n\n`selection-mode` says what a click does:\n\n- `single`: selects the item. Ctrl+click takes the selection away.\n- `multiple`: turns the item on or off, with a check box in front of each. Shift+click does the\nsame for a range.\n- `extended`: selects only that item. Ctrl+click adds or removes one, Shift+click selects a range.\n- `none`: nothing. Together with `item-click-enabled` the items are still commands.\n\nThe keyboard does the same with Enter and Space (and Ctrl+Space). Up, Down, Home, End, Page Up\nand Page Down move focus, and the selection with it in the single and the extended mode, unless\nCtrl is held. Shift extends a range. Ctrl+A selects everything, or nothing. Disabled items are\nskipped.\n\nWhen items are added or removed, the others move to their new places, the new ones fade in and the\nremoved ones fade out. As in WinUI, changes less than a second after the last ones show at once. The\nlist does this on the page's own elements, whatever added or removed them. An item that is removed is\ngone from the page at once: what fades out is a copy, for a tenth of a second, in the slot `win-leaving`.\n\nGive it an `aria-label`. Screen readers announce it as a list box, or as a plain list when its\nitems can be neither selected nor clicked.",
           "tagName": "win-list-view",
           "customElement": true
         }
@@ -34096,6 +34403,31 @@
             },
             {
               "kind": "method",
+              "name": "#transition",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "NavigationViewSelectionChangedDetail['transition']"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "WinNavigationViewItem | null"
+                  }
+                },
+                {
+                  "name": "previous",
+                  "type": {
+                    "text": "WinNavigationViewItem | null"
+                  }
+                }
+              ],
+              "description": "From the right for an item in the overflow menu, and for one after the item before it."
+            },
+            {
+              "kind": "method",
               "name": "#report",
               "privacy": "private",
               "return": {
@@ -34114,6 +34446,13 @@
                   "name": "previous",
                   "type": {
                     "text": "WinNavigationViewItem | null"
+                  }
+                },
+                {
+                  "name": "transition",
+                  "default": "'entrance'",
+                  "type": {
+                    "text": "NavigationViewSelectionChangedDetail['transition']"
                   }
                 }
               ]
@@ -34476,7 +34815,7 @@
               "type": {
                 "text": "CustomEvent<NavigationViewSelectionChangedDetail>"
               },
-              "description": "Another item is selected. `detail`: `{ item, previous, isSettings }`.",
+              "description": "Another item is selected. `detail`: `{ item, previous, isSettings, transition }`, the last for `pageTransition()` of `@winonweb/tokens/motion`.",
               "name": "selectionchanged"
             },
             {

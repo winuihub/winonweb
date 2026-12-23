@@ -44,6 +44,11 @@ export interface NavigationViewSelectionChangedDetail {
   item: WinNavigationViewItem | null;
   previous: WinNavigationViewItem | null;
   isSettings: boolean;
+  /**
+   * How the new page should come in, for `pageTransition()` of `@winonweb/tokens/motion` (WinUI's
+   * RecommendedNavigationTransitionInfo): with the pane at the top from the side the item is on, else from below.
+   */
+  transition: 'entrance' | 'from-left' | 'from-right';
 }
 
 /** Where things were before a change, for the animations that follow it. */
@@ -97,7 +102,7 @@ const outerWidth = (el: Element): number => {
  * @csspart body - The page's box; it scrolls.
  *
  * @fires {CustomEvent<NavigationViewItemInvokedDetail>} iteminvoked - An item was pressed, selected or not. `detail`: `{ item, isSettings }`.
- * @fires {CustomEvent<NavigationViewSelectionChangedDetail>} selectionchanged - Another item is selected. `detail`: `{ item, previous, isSettings }`.
+ * @fires {CustomEvent<NavigationViewSelectionChangedDetail>} selectionchanged - Another item is selected. `detail`: `{ item, previous, isSettings, transition }`, the last for `pageTransition()` of `@winonweb/tokens/motion`.
  * @fires backrequested - The back button was pressed.
  * @fires {CustomEvent<{ displayMode: NavigationViewDisplayMode }>} displaymodechanged - The layout in effect changed. `detail`: `{ displayMode }`.
  * @fires paneopening - The pane is about to open.
@@ -780,13 +785,30 @@ export class WinNavigationView extends WinElement implements NavigationItemOwner
     if (marked) this.#select(marked);
   }
 
-  #report(item: WinNavigationViewItem | null, previous: WinNavigationViewItem | null): void {
-    if (this.#started) this.#emit('selectionchanged', { item, previous, isSettings: item !== null && item === this.#settings });
+  /** From the right for an item in the overflow menu, and for one after the item before it. */
+  #transition(
+    item: WinNavigationViewItem | null,
+    previous: WinNavigationViewItem | null,
+  ): NavigationViewSelectionChangedDetail['transition'] {
+    if (this.#mode !== 'top' || !item || !previous || item === this.#settings || previous === this.#settings) return 'entrance';
+    if (this.#overflow.has(this.#pathTo(item)[0])) return 'from-right';
+    const place = item.compareDocumentPosition(previous);
+    return place & Node.DOCUMENT_POSITION_PRECEDING ? 'from-right' : place & Node.DOCUMENT_POSITION_FOLLOWING ? 'from-left' : 'entrance';
+  }
+
+  #report(
+    item: WinNavigationViewItem | null,
+    previous: WinNavigationViewItem | null,
+    transition: NavigationViewSelectionChangedDetail['transition'] = 'entrance',
+  ): void {
+    if (this.#started) this.#emit('selectionchanged', { item, previous, isSettings: item !== null && item === this.#settings, transition });
   }
 
   #select(item: WinNavigationViewItem | null, previous = this.#selected): void {
     if (item === this.#selected) return;
     if (item && this.hasUpdated && !this.#owns(item)) return;
+    // Before the item leaves the overflow menu.
+    const transition = this.#transition(item, previous);
     this.#snapshot();
     this.#selected = item;
     if (previous) previous.selected = false;
@@ -795,7 +817,7 @@ export class WinNavigationView extends WinElement implements NavigationItemOwner
     if (!this.hasUpdated) return;
     this.#refreshTabStops();
     this.#settle();
-    this.#report(item, previous);
+    this.#report(item, previous, transition);
   }
 
   /** The item that shows the indicator: the selected one, or the parent that hides it. */

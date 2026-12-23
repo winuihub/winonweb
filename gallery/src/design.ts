@@ -380,14 +380,103 @@ const motion: Control = {
   id: 'motion',
   name: 'Motion',
   glyph: 0xe768,
-  summary: "WinUI's durations and easings for your own transitions.",
+  summary: "WinUI's page transitions, and its durations and easings for your own.",
   about:
-    'What comes in slows down, and what goes speeds up. For people who ask their system for less motion, the durations are 0, so what uses them stops moving too.',
+    'What comes in slows down, and what goes speeds up. For people who ask their system for less motion, the durations are 0, so what uses them stops moving too. Pages change the way WinUI navigates with pageTransition() of @winonweb/tokens/motion. The items of a ListView move by themselves when others are added or removed.',
   tags: [],
-  keywords: 'animation transition duration easing KeySpline',
+  keywords: 'animation transition duration easing KeySpline page navigate Frame slide drill entrance NavigationTransitionInfo',
   isNew: true,
   resources: ['motion/duration', 'motion/easing'],
   examples: [
+    {
+      title: 'From page to page',
+      options: [
+        {
+          name: 'transition',
+          label: 'Transition',
+          type: 'choice',
+          value: 'entrance',
+          choices: [
+            ['entrance', 'Entrance'],
+            ['drill-in', 'Drill in'],
+            ['from-right', 'Slide from right'],
+            ['from-left', 'Slide from left'],
+            ['from-bottom', 'Slide from bottom'],
+            ['none', 'None'],
+          ],
+        },
+      ],
+      html: (v) => `
+        <div class="app">
+          <div class="buttons">
+            <win-button id="back" disabled>Back</win-button>
+            <win-button id="next" appearance="accent">Next page</win-button>
+          </div>
+          <div class="view" data-transition="${v.transition}">
+            <div class="page-body"><h3>Page 1</h3><p>The first page.</p></div>
+          </div>
+        </div>
+      `,
+      css: `
+        .app {
+          width: min(420px, 100%);
+        }
+        .buttons {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        /* The page moves behind the edge of what it is in. */
+        .view {
+          overflow: clip;
+          height: 220px;
+          border: 1px solid var(--win-card-stroke-color-default);
+          border-radius: var(--win-corner-radius-overlay);
+          background: var(--win-layer-fill-color-default);
+        }
+        .page-body {
+          box-sizing: border-box;
+          height: 100%;
+          padding: 24px;
+        }
+        h3 {
+          margin: 0 0 8px;
+          font: var(--win-type-subtitle);
+        }
+        p {
+          margin: 0;
+        }
+      `,
+      js: `
+        import { pageTransition } from '@winonweb/tokens/motion';
+
+        const view = document.querySelector('.view');
+        const page = document.querySelector('.page-body');
+        const back = document.querySelector('#back');
+        const names = ['first', 'second', 'third', 'fourth'];
+        const visited = [];
+
+        function show(number) {
+          page.querySelector('h3').textContent = 'Page ' + number;
+          page.querySelector('p').textContent = 'The ' + (names[number - 1] ?? 'next') + ' page.';
+          back.disabled = number === 1;
+        }
+
+        document.querySelector('#next').addEventListener('click', () => {
+          const transition = view.dataset.transition;
+          visited.push(transition);
+          const number = visited.length + 1;
+          pageTransition(page, () => show(number), { transition });
+        });
+
+        // Back is the same transition, the other way.
+        back.addEventListener('click', () => {
+          const transition = visited.pop();
+          const number = visited.length + 1;
+          pageTransition(page, () => show(number), { transition, back: true });
+        });
+      `,
+    },
     {
       title: 'A move',
       options: [

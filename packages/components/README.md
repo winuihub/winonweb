@@ -59,6 +59,8 @@ jsDelivr and unpkg have the same files, and you can copy the folder `dist/cdn` t
   their form.
 - **Theme**: it follows the system. `<html data-win-theme="dark">` sets it. High contrast works by itself.
   [`@winonweb/tokens/theme`](https://www.npmjs.com/package/@winonweb/tokens#let-people-choose) remembers what someone chose.
+- **Motion.** The items of a ListView move when others are added or removed. Pages change the way WinUI navigates with
+  [`pageTransition()`](https://www.npmjs.com/package/@winonweb/tokens#page-transitions) of `@winonweb/tokens/motion`.
 - **Types**: `document.querySelector('win-button')` is a `WinButton`.
 - `custom-elements.json` describes every property, event, slot, CSS part and CSS property, for editors and tools.
 

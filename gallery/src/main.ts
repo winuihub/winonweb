@@ -8,6 +8,7 @@ import type {
   WinNavigationViewItem,
 } from '@winonweb/components';
 import '@winonweb/components';
+import { pageTransition } from '@winonweb/tokens/motion';
 import { html, nothing, render, type TemplateResult } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { categoryPage, controlPage, homePage, notFoundPage, pageFoot, pages, search, searchPage, sections } from './pages.js';
@@ -108,13 +109,19 @@ function onSelection(e: CustomEvent): void {
 }
 
 let last = route();
+/** Where the page is in the browser's history, in browsers that tell. */
+const place = (): number => (window as { navigation?: { currentEntry?: { index: number } | null } }).navigation?.currentEntry?.index ?? 0;
+let lastPlace = place();
 addEventListener('hashchange', () => {
   query = '';
   box.value = '';
-  show();
-  // A tab of the same page stays where it is.
-  if (route().split('/')[0] !== last.split('/')[0] || route().startsWith('category')) main.scrollIntoView({ block: 'start' });
+  const other = route().split('/')[0] !== last.split('/')[0] || route().startsWith('category');
+  const back = place() < lastPlace;
   last = route();
+  lastPlace = place();
+  // A tab of the same page stays where it is.
+  if (!other) return show();
+  void pageTransition(main, () => (show(), main.scrollIntoView({ block: 'start' })), { back });
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', show);
 

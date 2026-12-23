@@ -160,6 +160,23 @@ describe('@winonweb/react', () => {
     expect(get<HTMLElementTagNameMap['win-tooltip']>('win-tooltip').htmlFor).toBe('save');
   });
 
+  it('adds, removes and sorts the items of a list while they move', async () => {
+    const names = () => get<WinListView>('win-list-view').items.map((i) => i.textContent);
+    const list = (...items: string[]) => (
+      <ListView aria-label="Things">{items.map((i) => <ListViewItem key={i}>{i}</ListViewItem>)}</ListView>
+    );
+    await render(list('a', 'b', 'c'));
+    await render(list('a', 'c'));
+    // What fades out is a copy at the end, which React does not know.
+    expect(get('win-list-view').children.length).toBe(3);
+    expect(names()).toEqual(['a', 'c']);
+    await render(list('c', 'a', 'd'));
+    expect(names()).toEqual(['c', 'a', 'd']);
+    await vi.waitFor(() => expect(get('win-list-view').children.length).toBe(3));
+    await render(list('d'));
+    await render(null);
+  });
+
   it('renders on a server, and takes over from it', async () => {
     const page = <Button disabled className="x">Save</Button>;
     const html = renderToString(page);

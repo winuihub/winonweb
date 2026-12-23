@@ -353,8 +353,22 @@ describe('win-navigation-view', () => {
       nav.addEventListener('selectionchanged', (e) => details.push((e as CustomEvent).detail));
       const home = item(nav, 'Home');
       await userEvent.click(row(nav.settingsItem));
-      expect(details).toEqual([{ item: nav.settingsItem, previous: home, isSettings: true }]);
+      expect(details).toEqual([{ item: nav.settingsItem, previous: home, isSettings: true, transition: 'entrance' }]);
       expect(nav.selectedItem).toBe(nav.settingsItem);
+    });
+
+    it('says from which side the page should come, with the pane at the top', async () => {
+      const seen: string[] = [];
+      for (const mode of ['top', 'left']) {
+        const nav = await view(`pane-display-mode="${mode}"`);
+        nav.addEventListener('selectionchanged', (e) => seen.push((e as CustomEvent).detail.transition));
+        const [first, second] = items(nav).filter((i) => i.slot === 'menu' && i.selectsOnInvoked) as WinNavigationViewItem[];
+        nav.selectedItem = second;
+        nav.selectedItem = first;
+        nav.selectedItem = nav.settingsItem;
+        nav.selectedItem = second;
+      }
+      expect(seen).toEqual(['from-right', 'from-left', 'entrance', 'entrance', 'entrance', 'entrance', 'entrance', 'entrance']);
     });
 
     it('is set by the view or by the item', async () => {

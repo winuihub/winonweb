@@ -126,13 +126,14 @@ export const collections: Category = {
         },
         {
           title: 'Adding and removing items',
-          html: `
+          options: [{ name: 'motion', label: 'The items move', type: 'boolean', value: true }],
+          html: (v) => `
             <div>
               <div class="row">
                 <win-button id="add">Add</win-button>
                 <win-button id="remove" disabled>Remove selected</win-button>
               </div>
-              <win-list-view aria-label="Tasks" selection-mode="extended">
+              <win-list-view aria-label="Tasks" selection-mode="extended"${attrs({ 'no-item-transitions': !v.motion })}>
                 <win-list-view-item>Task 1</win-list-view-item>
                 <win-list-view-item>Task 2</win-list-view-item>
                 <win-list-view-item>Task 3</win-list-view-item>
@@ -158,7 +159,8 @@ export const collections: Category = {
             document.querySelector('#add').addEventListener('click', () => {
               const item = document.createElement('win-list-view-item');
               item.textContent = 'Task ' + ++count;
-              list.append(item);
+              if (list.selectedItem) list.selectedItem.after(item);
+              else list.append(item);
               item.scrollIntoView({ block: 'nearest' });
             });
             remove.addEventListener('click', () => {

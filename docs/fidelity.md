@@ -103,6 +103,12 @@ half-pixel offsets) and compared with 2x Gallery captures:
   items with their own layout, in headers and in footers. Some behavior is not copied: WinUI's
   arrow keys also stop at group headers, its ranges and Ctrl+A include disabled items, and it
   does not fade an item that is disabled from the start.
+  Items that are added, removed or reordered: the times, distances and curves are those of WinUI's source, and a film of
+  the running control has the same to within a frame. Not copied: the entrance of a list when it first shows, and the
+  fade when all of its items are replaced. Both show at once here.
+- Page transitions (`@winonweb/tokens/motion`): the values are those of WinUI's source, and a film of a running Frame has
+  the same to within a frame, in all five transitions, forward and back. In `drill-in` the new page starts when the old
+  one is gone, 100 ms later than in WinUI, which shows both.
 - CommandBar: compared with the running control in 26 scenes, light and dark: the three label
   positions, minimal and hidden bars, open with its menu (with and without icons, checks and
   shortcuts), hover, press, checked, disabled and focus in the bar and in the menu, content,

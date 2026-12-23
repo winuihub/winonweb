@@ -3,8 +3,9 @@ import { inverted } from '../base/inverted.js';
 import { roundUpHeights } from '../base/layout-round.js';
 import { LayoutRounding } from '../base/layout-rounding.js';
 import { WinElement } from '../base/win-element.js';
+import { LEAVING, ListMotion } from './list-motion.js';
 import { WinListViewGroup, type ListViewGroupOwner } from './win-list-view-group.js';
-import { WinListViewItem, type ListViewItemOwner } from './win-list-view-item.js';
+import { WinListViewItem, type ListViewItemOwner, type ListViewItemPlace } from './win-list-view-item.js';
 
 export type ListViewSelectionMode = 'none' | 'single' | 'multiple' | 'extended';
 
@@ -44,6 +45,20 @@ const listViewStyles = css`
   .items {
     display: flex;
     flex-direction: column;
+    position: relative;
+  }
+  .scroller.changing {
+    overflow-anchor: none;
+  }
+  /* Rows on their way up from below a list that does not scroll. */
+  .scroller.moving {
+    overflow: visible;
+  }
+  ::slotted([slot='win-leaving']) {
+    position: absolute !important;
+    inset-inline: 0;
+    margin: 0 !important;
+    pointer-events: none;
   }
   .header,
   .footer {
@@ -83,6 +98,11 @@ const listViewStyles = css`
  * Ctrl is held. Shift extends a range. Ctrl+A selects everything, or nothing. Disabled items are
  * skipped.
  *
+ * When items are added or removed, the others move to their new places, the new ones fade in and the
+ * removed ones fade out. As in WinUI, changes less than a second after the last ones show at once. The
+ * list does this on the page's own elements, whatever added or removed them. An item that is removed is
+ * gone from the page at once: what fades out is a copy, for a tenth of a second, in the slot `win-leaving`.
+ *
  * Give it an `aria-label`. Screen readers announce it as a list box, or as a plain list when its
  * items can be neither selected nor clicked.
  *
@@ -105,6 +125,7 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
     itemClickEnabled: { type: Boolean, attribute: 'item-click-enabled', reflect: true },
     checkBoxesVisible: { attribute: 'no-check-boxes', converter: inverted, reflect: true },
     selectionFollowsFocus: { attribute: 'no-selection-follows-focus', converter: inverted, reflect: true },
+    itemTransitions: { attribute: 'no-item-transitions', converter: inverted, reflect: true },
     disabled: { type: Boolean, reflect: true },
   };
 
@@ -118,6 +139,8 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
   declare checkBoxesVisible: boolean;
   /** Whether the arrow keys select in the single mode (WinUI's SingleSelectionFollowsFocus). Default true; the `no-selection-follows-focus` attribute turns it off. */
   declare selectionFollowsFocus: boolean;
+  /** Whether items move when others are added or removed (WinUI's ItemContainerTransitions). Default true; the `no-item-transitions` attribute turns it off. */
+  declare itemTransitions: boolean;
   /** Disables all items. */
   declare disabled: boolean;
 
@@ -135,6 +158,9 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
   #current: WinListViewItem | null = null;
   #currentIndex = -1;
   #hasFocus = false;
+  readonly #motion: ListMotion;
+  /** What all items have in common. */
+  #usual: ListViewItemPlace | undefined;
 
   constructor() {
     super();
@@ -143,7 +169,21 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
     this.itemClickEnabled = false;
     this.checkBoxesVisible = true;
     this.selectionFollowsFocus = true;
+    this.itemTransitions = true;
     this.disabled = false;
+    const list = this;
+    this.#motion = new ListMotion({
+      get scroller() {
+        return list.#scroller!;
+      },
+      get holder() {
+        return list.renderRoot.querySelector<HTMLElement>('.items')!;
+      },
+      get rows() {
+        return list.#rows;
+      },
+      copy: (row) => this.#copyOf(row),
+    });
     const parts = '.header, .footer';
     new LayoutRounding(this, parts, () => roundUpHeights(this.renderRoot.querySelectorAll<HTMLElement>(parts)));
     this.addEventListener('click', this.#onClick);
@@ -154,11 +194,17 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
 
   // --- Items and selection -------------------------------------------------------------------
 
+  /** The items and groups, without the copies of those that are leaving. */
+  get #rows(): (WinListViewItem | WinListViewGroup)[] {
+    return [...this.children].filter(
+      (el): el is WinListViewItem | WinListViewGroup =>
+        (el instanceof WinListViewItem || el instanceof WinListViewGroup) && el.slot !== LEAVING,
+    );
+  }
+
   /** The items, in order, those in groups too. */
   get items(): WinListViewItem[] {
-    return [...this.children].flatMap((el) =>
-      el instanceof WinListViewItem ? [el] : el instanceof WinListViewGroup ? el.items : [],
-    );
+    return this.#rows.flatMap((el) => (el instanceof WinListViewItem ? [el] : el.items));
   }
 
   /** The selected item, the first one if there are several. */
@@ -235,9 +281,9 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
       mark: mode === 'multiple' ? (this.checkBoxesVisible ? 'check-box' : 'none') : mode === 'none' ? 'none' : 'indicator',
       selectable: mode !== 'none',
     } as const;
-    const usual = { ...common, tabStop: false };
+    const usual = (this.#usual = { ...common, tabStop: false });
     for (const item of items) item.place(this, item === stop ? { ...common, tabStop: true } : usual);
-    const groups = [...this.children].filter((el): el is WinListViewGroup => el instanceof WinListViewGroup);
+    const groups = this.#rows.filter((el) => el instanceof WinListViewGroup);
     for (const group of this.#groups) if (!groups.includes(group)) group.place(null);
     for (const group of (this.#groups = groups)) group.place(this);
   }
@@ -268,15 +314,32 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
   }
 
   override render() {
-    return html`<div part="scroller" class="scroller" tabindex="-1" @scroll=${this.#cover}>
+    return html`<div part="scroller" class="scroller" tabindex="-1" @scroll=${this.#onScroll}>
       <div class="header"><slot name="header"></slot></div>
-      <div part="items" class="items"><slot @slotchange=${this.itemsChanged}></slot></div>
+      <div part="items" class="items"><slot @slotchange=${this.itemsChanged}></slot><slot name="win-leaving"></slot></div>
       <div class="footer"><slot name="footer"></slot></div>
     </div>`;
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (this.hasUpdated) this.#motion.connect();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#motion.disconnect();
+  }
+
+  protected override firstUpdated(changed: PropertyValues): void {
+    super.firstUpdated(changed);
+    this.#motion.connect();
+  }
+
   protected override updated(changed: PropertyValues): void {
     super.updated(changed);
+    // While the page is still being read, its items come in one by one.
+    this.#motion.update(this.itemTransitions && document.readyState !== 'loading');
     const mode = this.#mode;
     this.internals.role = mode === 'none' && !this.itemClickEnabled ? 'list' : 'listbox';
     this.internals.ariaMultiSelectable = this.#selectsMany ? 'true' : null;
@@ -295,6 +358,20 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
         detail: { item: now[0] ?? null, previous: before[0] ?? null, added, removed },
       }),
     );
+  }
+
+  /** What fades out for a row that the page has removed. Media would start anew in it. */
+  #copyOf(row: HTMLElement): HTMLElement | null {
+    if (row.querySelector('iframe, video, audio, object, embed')) return null;
+    const copy = row.cloneNode(true) as HTMLElement;
+    for (const el of [copy, ...copy.querySelectorAll('*')]) for (const name of ['id', 'name', 'autofocus']) el.removeAttribute(name);
+    copy.slot = LEAVING;
+    copy.inert = true;
+    copy.ariaHidden = 'true';
+    this.append(copy);
+    for (const item of copy instanceof WinListViewGroup ? copy.items : [copy])
+      if (item instanceof WinListViewItem) item.place(null, this.#usual);
+    return copy;
   }
 
   // --- Focus -----------------------------------------------------------------------------------
@@ -356,6 +433,11 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
   get #scroller(): HTMLElement | null {
     return this.renderRoot.querySelector<HTMLElement>('.scroller');
   }
+
+  readonly #onScroll = (): void => {
+    this.#motion.scrolled();
+    this.#cover();
+  };
 
   readonly #cover = (): void => {
     for (const group of this.#groups) group.cover();

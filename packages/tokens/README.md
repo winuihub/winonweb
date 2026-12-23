@@ -120,6 +120,38 @@ Accent fills, accent text and focus colors derive from them. If you set those va
 yourself on an element other than `:root`, also add `data-win-scope` to it so the derived
 tokens recompute there. `applyAccent` does that for you.
 
+### Page transitions
+
+```js
+import { pageTransition } from '@winonweb/tokens/motion';
+
+// The old page leaves, the new one is put in its place, and that comes in.
+pageTransition(main, () => showPage('settings'));
+pageTransition(main, () => showPage('song', 42), { transition: 'drill-in' });
+pageTransition(main, () => showPage('songs'), { transition: 'drill-in', back: true });
+```
+
+`main` is the element that a page is in, and it stays the same. The second argument puts the new page in it. It may
+return a promise, and nothing shows until it is settled. The transitions are WinUI's:
+
+| `transition` | WinUI | For |
+|---|---|---|
+| `entrance` (default) | `EntranceNavigationTransitionInfo` | another page of the app |
+| `drill-in` | `DrillInNavigationTransitionInfo` | from a list to one of its items |
+| `from-right`, `from-left` | `SlideNavigationTransitionInfo` | the page beside it, as with tabs |
+| `from-bottom` | `SlideNavigationTransitionInfo` | a page over the others |
+| `none` | `SuppressNavigationTransitionInfo` | at once |
+
+- Going back plays the same transition the other way, with `back: true`.
+- A `NavigationView` says which one fits: `detail.transition` of its `selectionchanged` event.
+- In React, `pageTransition(ref.current, () => flushSync(() => setPage(next)))`, with `flushSync` of `react-dom`. In
+  Vue, `pageTransition(main.value, () => { page.value = next; return nextTick(); })`.
+- The page moves up to 200px. Give what it is in `overflow: clip`, if that does not scroll or clip already.
+- For people who ask their system for less motion, the page changes at once.
+
+One thing differs: a WinUI app shows both pages at once in `drill-in`, for the 100 ms that the old one takes to fade.
+Here the new one starts after them.
+
 ## Token groups
 
 | Group | Examples |
@@ -174,6 +206,7 @@ They set the border and where the fill ends. The fill, as `background-color`, an
 | `tokens.css` / `base.css` / `index.css` | The stylesheets (`@layer win.tokens`, `win.base`) |
 | `.` (`dist/js/tokens.mjs`) | `cssVars`, `cssNames`, resolved `light` / `dark` values, `winui` keys, `meta` |
 | `./accent` | `accentPalette`, `applyAccent`, `clearAccent`, `systemAccentColor`, `DEFAULT_ACCENT` |
+| `./motion` | `pageTransition` |
 | `./theme` | `applyTheme`, `savedTheme`, `actualTheme`, `onThemeChange`, `themeScript`, `THEME_KEY` |
 | `./tokens.light.json`, `./tokens.dark.json` | W3C DTCG format, with aliases and the CSS variable and WinUI key under `$extensions` |
 

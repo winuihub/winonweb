@@ -164,9 +164,27 @@ Taken from WinUI's templates and source, not yet compared with the running Galle
 What else a WinUI app is made of. The colors, border brushes, type, materials, shadows and the remembered theme are done.
 
 - [x] Restyling names (WinUI's lightweight styling) for every control: `src/base/brushes.ts`
-- [ ] Motion: page transitions, and lists whose items move. To be measured in the Gallery first.
-- [ ] Icons by name, and more of them outside Windows
-- [ ] A title bar, and WinUI's thin scroll bars for a page's own content
+In the suggested order. First what makes an app feel like WinUI:
+
+- [x] Motion: page transitions (`@winonweb/tokens/motion`), and a ListView whose items move
+- [ ] More motion: the same moves for a list or grid of one's own, WinUI's first entrance of a list, and an image that
+  travels from one page to the next (ConnectedAnimation)
+- [ ] Icons by name (`icon="Save"`, as WinUI's Symbol), and more of them outside Windows
+- [ ] Compact sizing: WinUI's compact mode (`Compact.xaml`), with tighter controls and lists
+- [ ] A title bar that also works in an installed web app, and WinUI's thin scroll bars for a page's own content
+
+What real apps need:
+
+- [ ] NavigationView: items as real links (see the known gaps)
+- [ ] ListView: large lists, dragging to reorder and loading more (see the known gaps)
+- [ ] Keyboard: accelerators that also run their command where they only show it now, and access keys (Alt, then a letter)
+- [ ] Languages: one place to translate the texts of all controls ("See more", "Close"), not one on each control
+
+What helps people start with it, and trust it:
+
+- [ ] Starter templates: an app shell, a settings page, and a list with details, in HTML, React and Vue. The
+      plugin's skills could start from them.
+- [ ] Pictures compared with the Gallery's by a script, and an hour with Narrator (see Project). Before 0.1.0.
 
 ## Versioning
 

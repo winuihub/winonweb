@@ -1,3 +1,4 @@
+import { pageTransition } from '@winonweb/tokens/motion';
 import { html, LitElement, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { dedent, highlight, type Language } from './code.js';
@@ -154,7 +155,8 @@ export class GalleryExample extends LitElement {
       querySelectorAll: (s: string) => stage.querySelectorAll(s),
       createElement: (name: string) => document.createElement(name),
     };
-    new Function('document', code)(scope);
+    // What the examples import is here already.
+    new Function('document', 'pageTransition', code.replace(/^import .*;\n+/gm, ''))(scope, pageTransition);
   }
 
   async #copy(): Promise<void> {
