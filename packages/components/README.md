@@ -78,9 +78,8 @@ Set them on one control, on a part of the page, or on `:root` for the whole app:
 As in WinUI, each state has its own: the color at rest does not change the one under the pointer. For a color per theme
 use `light-dark(#fff, #000)`. High contrast keeps the colors of the system.
 
-The buttons (Button, ToggleButton, HyperlinkButton, DropDownButton, SplitButton, ToggleSplitButton), the text boxes
-(TextBox, PasswordBox, NumberBox, AutoSuggestBox) and NavigationView have such names. Each control's API page in
-[the gallery](https://winuihub.com/winonweb/#/restyling) lists its own. For the others there is `::part()`.
+Every control has such names. Its API page in [the gallery](https://winuihub.com/winonweb/#/restyling) lists them, and
+so does `custom-elements.json`. For what no name covers there is `::part()`.
 
 ## Controls
 

@@ -3,6 +3,18 @@
 The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
 released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
 
+## 0.1.0-beta.4 (not released)
+
+- **Restyling a control** by WinUI's names works for every control: 805 names, where beta.3 had 177.
+  `CheckBoxCheckBackgroundFillChecked` is `--win-check-box-check-background-fill-checked`. The gallery lists them on each
+  control's API page, and its search finds them. The colors without them are the same as before.
+- **High contrast** ignores these names on every control. In beta.3 a few still came through, as the fill of a text box
+  under the pointer.
+- **High contrast**: an item of a ComboBox has the highlight behind it under the pointer, as in WinUI. The text of a pressed
+  item of a Segmented and of a disabled tab under the pointer can be read.
+- **ListView**: the check mark is a little lighter while an item is pressed, as in WinUI.
+- **SettingsCard**: a disabled card that can be clicked no longer lights up under the pointer.
+
 ## 0.1.0-beta.3 (December 23, 2026)
 
 More of WinUI than its controls: border brushes, restyling by WinUI's names and a theme that is remembered. Also a

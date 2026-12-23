@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { states } from '../base/brushes.js';
 
 /**
  * WinUI DefaultListViewItemStyle (generic.xaml, WinAppSDK WinUI 2.3.9) and what
@@ -40,13 +41,7 @@ export const listViewItemStyles = css`
     white-space: nowrap;
     color: var(--_fg);
 
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
-    --_indicator: var(--win-accent-fill-color-default);
     --_indicator-height: max(16px, 100% - 40px);
-    --_box: var(--win-control-alt-fill-color-secondary);
-    --_box-stroke: var(--win-control-strong-stroke-color-default);
-    --_check: var(--win-text-on-accent-fill-color-primary);
   }
 
   .fill {
@@ -138,33 +133,63 @@ export const listViewItemStyles = css`
 
   /* --- States ---------------------------------------------------------------- */
 
-  :host([selected]) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-    --_box: var(--win-accent-fill-color-default);
-  }
-  :host(:hover:state(interactive)) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  :host([selected]:hover:state(interactive)) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_box: var(--win-accent-fill-color-secondary);
-  }
-  /* Not when a control inside the item is what is pressed. */
-  :host(:active:state(interactive):not(:state(control-pressed))) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-  }
+  /* Pressed, but not when a control inside the item is what is pressed. */
+  ${states(
+    [':host', ':host(:hover:state(interactive))', ':host(:active:state(interactive):not(:state(control-pressed)))', ':host(:state(disabled))'],
+    {
+      '--_bg': ['list-view-item-background', 'subtle-fill-color-transparent', 'subtle-fill-color-secondary', 'subtle-fill-color-tertiary', ''],
+      '--_fg': ['list-view-item-foreground', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-primary', ''],
+      '--_box': ['list-view-item-check-box*-brush', 'control-alt-fill-color-secondary'],
+      '--_box-stroke': [
+        'list-view-item-check-box*-border-brush',
+        'control-strong-stroke-color-default',
+        'control-strong-stroke-color-default',
+        'control-strong-stroke-color-default',
+        'control-strong-stroke-color-disabled',
+      ],
+      '--_check': [
+        'list-view-item-check*-brush',
+        'text-on-accent-fill-color-primary',
+        '',
+        'text-on-accent-fill-color-secondary',
+        'text-on-accent-fill-color-disabled',
+      ],
+      '--_indicator': [
+        'list-view-item-selection-indicator*-brush',
+        'accent-fill-color-default',
+        'accent-fill-color-default',
+        'accent-fill-color-default',
+        'accent-fill-color-disabled',
+      ],
+    },
+  )}
+  ${states(
+    [
+      ':host([selected])',
+      ':host([selected]:hover:state(interactive))',
+      ':host([selected]:active:state(interactive):not(:state(control-pressed)))',
+      ':host([selected]:state(disabled))',
+    ],
+    {
+      '--_bg': [
+        'list-view-item-background-selected',
+        'subtle-fill-color-secondary',
+        'subtle-fill-color-tertiary',
+        'subtle-fill-color-secondary',
+        'subtle-fill-color-secondary',
+      ],
+      '--_fg': ['list-view-item-foreground-selected', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-primary', ''],
+      '--_box': [
+        'list-view-item-check-box-selected*-brush',
+        'accent-fill-color-default',
+        'accent-fill-color-secondary',
+        'accent-fill-color-tertiary',
+        'accent-fill-color-disabled',
+      ],
+    },
+  )}
   :host([selected]:active:state(interactive):not(:state(control-pressed))) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-    --_box: var(--win-accent-fill-color-tertiary);
     --_indicator-height: calc(max(16px, 100% - 40px) - 6px);
-  }
-  :host(:state(disabled)) {
-    --_indicator: var(--win-accent-fill-color-disabled);
-    --_box-stroke: var(--win-control-strong-stroke-color-disabled);
-    --_check: var(--win-text-on-accent-fill-color-disabled);
-  }
-  :host([selected]:state(disabled)) {
-    --_box: var(--win-accent-fill-color-disabled);
   }
   :host(:state(disabled)) .content {
     opacity: 0.3;
@@ -186,11 +211,16 @@ export const listViewItemStyles = css`
     :host(:active:state(interactive):not(:state(control-pressed))) {
       --_bg: Highlight;
       --_fg: HighlightText;
+      --_indicator: HighlightText;
+      --_box: ButtonFace;
+      --_box-stroke: ButtonText;
+      --_check: CanvasText;
     }
     :host([selected]),
     :host([selected]:hover:state(interactive)),
     :host([selected]:active:state(interactive):not(:state(control-pressed))) {
       --_bg: Highlight;
+      --_fg: HighlightText;
       --_box: Canvas;
       --_check: CanvasText;
     }
@@ -202,6 +232,7 @@ export const listViewItemStyles = css`
     }
     :host([selected]:state(disabled)) {
       --_bg: transparent;
+      --_fg: GrayText;
       --_box: Canvas;
     }
     :host(:state(disabled)) .content {

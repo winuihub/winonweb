@@ -2,7 +2,7 @@ import { html, nothing, type PropertyValues } from 'lit';
 import { outerBox, snapToDevicePixel } from '../base/layout-round.js';
 import { WinElement } from '../base/win-element.js';
 import { WinMenuFlyoutItemBase } from './menu-flyout-item-base.js';
-import { menuFlyoutItemStyles, menuPopupStyles } from './menu-flyout-item.styles.js';
+import { menuFlyoutSubItemStyles, menuPopupStyles } from './menu-flyout-item.styles.js';
 import { isSubMenuOwner, MenuLevel, type SubMenuOwner } from './menu-level.js';
 
 /** Segoe Fluent Icons ChevronRight (MenuFlyoutSubItem's SubItemChevron), mirrored in RTL. */
@@ -32,7 +32,7 @@ const supportsPopover = typeof HTMLElement !== 'undefined' && 'showPopover' in H
  * @cssstate submenu-open - The sub-menu is showing (WinUI SubMenuOpened).
  */
 export class WinMenuFlyoutSubItem extends WinMenuFlyoutItemBase implements SubMenuOwner {
-  static override styles = [WinElement.styles, menuFlyoutItemStyles, menuPopupStyles];
+  static override styles = [WinElement.styles, menuFlyoutSubItemStyles, menuPopupStyles];
 
   static override properties = {
     ...WinMenuFlyoutItemBase.properties,

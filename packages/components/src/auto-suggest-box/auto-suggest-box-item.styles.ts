@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { states } from '../base/brushes.js';
 
 /**
  * WinUI DefaultListViewItemStyle (generic.xaml, WinAppSDK WinUI 2.3.9), as the suggestions
@@ -16,9 +17,6 @@ import { css } from 'lit';
  */
 export const autoSuggestBoxItemStyles = css`
   :host {
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
-    --_indicator: var(--win-accent-fill-color-default);
     display: flex;
     position: relative;
     align-items: center;
@@ -56,21 +54,20 @@ export const autoSuggestBoxItemStyles = css`
     white-space: nowrap;
   }
 
-  :host(:hover) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  :host(:active) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-  }
-  :host(:state(selected)) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  :host(:state(selected):hover) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-  }
-  :host(:state(selected):active) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
+  ${states([':host', ':host(:hover)', ':host(:active)'], {
+    '--_bg': ['list-view-item-background', 'subtle-fill-color-transparent', 'subtle-fill-color-secondary', 'subtle-fill-color-tertiary'],
+    '--_fg': ['list-view-item-foreground', 'text-fill-color-primary'],
+    '--_indicator': ['list-view-item-selection-indicator*-brush', 'accent-fill-color-default'],
+  })}
+  ${states([':host(:state(selected))', ':host(:state(selected):hover)', ':host(:state(selected):active)'], {
+    '--_bg': [
+      'list-view-item-background-selected',
+      'subtle-fill-color-secondary',
+      'subtle-fill-color-tertiary',
+      'subtle-fill-color-secondary',
+    ],
+    '--_fg': ['list-view-item-foreground-selected', 'text-fill-color-primary'],
+  })}
   :host(:active) .indicator {
     top: calc(50% - 5px);
     height: 10px;
@@ -84,7 +81,9 @@ export const autoSuggestBoxItemStyles = css`
       --_fg: ButtonText;
       --_indicator: HighlightText;
     }
-    :host(:is(:hover, :active, :state(selected))) {
+    :host(:is(:hover, :active, :state(selected))),
+    :host(:state(selected):is(:hover, :active)) {
+      --_indicator: HighlightText;
       --_bg: Highlight;
       --_fg: HighlightText;
     }

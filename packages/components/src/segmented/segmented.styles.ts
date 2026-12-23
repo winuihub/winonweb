@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { CONTROL_ELEVATION, brush, edges } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -30,9 +31,9 @@ export const segmentedStyles = css`
     content: '';
     position: absolute;
     inset: 0;
-    border: var(--win-stroke-width-default) solid var(--win-control-stroke-color-default);
+    border: var(--win-stroke-width-default) solid ${brush('segmented-border-brush', 'control-stroke-color-default')};
     border-radius: inherit;
-    background: var(--win-control-alt-fill-color-secondary) padding-box;
+    background: ${brush('segmented-background', 'control-alt-fill-color-secondary')} padding-box;
     pointer-events: none;
   }
 
@@ -100,9 +101,9 @@ export const segmentedStyles = css`
  */
 export const segmentedItemStyles = css`
   :host {
-    --_fg: var(--win-text-fill-color-primary);
-    --_bg: transparent;
-    --_pill: var(--win-accent-fill-color-default);
+    --_fg: ${brush('segmented-item-foreground', 'text-fill-color-primary')};
+    --_bg: ${brush('segmented-item-background', 'control-fill-color-transparent')};
+    --_pill: ${brush('segmented-pill-background', 'accent-fill-color-default')};
     display: grid;
     position: relative;
     border-radius: var(--win-corner-radius-control);
@@ -127,7 +128,7 @@ export const segmentedItemStyles = css`
     color: var(--_fg);
   }
   .standard {
-    border: var(--win-stroke-width-default) solid transparent;
+    border: var(--win-stroke-width-default) solid ${brush('segmented-item-border-brush', 'control-fill-color-transparent')};
   }
   .standard,
   .button {
@@ -231,54 +232,78 @@ export const segmentedItemStyles = css`
   /* --- States --------------------------------------------------------------------------- */
 
   :host([selected]) .standard {
-    --_bg: var(--win-control-fill-color-default);
-    border-color: var(--win-control-elevation-border-color-top) var(--win-control-elevation-border-color)
-      var(--win-control-elevation-border-color-bottom);
+    --_fg: ${brush('segmented-item-foreground-selected', 'text-fill-color-primary')};
+    --_bg: ${brush('segmented-item-background-selected', 'control-fill-color-default')};
+    border-color: ${edges('segmented-item-border-brush-selected', CONTROL_ELEVATION)};
   }
   :host([selected]:hover) .standard.enabled {
-    --_pill: var(--win-accent-fill-color-secondary);
+    --_pill: ${brush('segmented-pill-background-pointer-over', 'accent-fill-color-secondary')};
   }
   :host([selected]:active) .standard.enabled {
-    --_pill: var(--win-accent-fill-color-tertiary);
+    --_pill: ${brush('segmented-pill-background-pressed', 'accent-fill-color-tertiary')};
   }
   :host(:not([selected]):hover) .standard.enabled .hover {
-    background-color: var(--win-subtle-fill-color-secondary);
+    background-color: ${brush('segmented-item-background-pointer-over', 'subtle-fill-color-secondary')};
+  }
+  :host(:not([selected]):hover) .standard.enabled {
+    --_fg: ${brush('segmented-item-foreground-pointer-over', 'text-fill-color-primary')};
   }
   :host(:not([selected]):active) .standard.enabled {
-    --_fg: var(--win-text-fill-color-secondary);
+    --_fg: ${brush('segmented-item-foreground-pressed', 'text-fill-color-secondary')};
   }
   :host(:not([selected]):active) .standard.enabled .hover {
-    background-color: var(--win-subtle-fill-color-tertiary);
+    background-color: ${brush('segmented-item-background-pressed', 'subtle-fill-color-tertiary')};
     transform: scale(0.96);
     transition:
       background-color var(--win-duration-faster) var(--win-easing-linear),
       transform var(--win-duration-fast) cubic-bezier(0, 0, 0, 1);
   }
 
+  .pivot {
+    --_fg: ${brush('pivot-item-foreground', 'text-fill-color-primary')};
+    --_bg: ${brush('pivot-item-background', 'control-fill-color-transparent')};
+    --_pill: ${brush('pivot-item-pill-background', 'accent-fill-color-default')};
+  }
   :host(:hover) .pivot.enabled {
-    --_fg: var(--win-text-fill-color-secondary);
+    --_bg: ${brush('pivot-item-background-pointer-over', 'control-fill-color-transparent')};
   }
   :host(:active) .pivot.enabled {
-    --_fg: var(--win-text-fill-color-tertiary);
+    --_bg: ${brush('pivot-item-background-pressed', 'control-fill-color-transparent')};
+  }
+  :host([selected]) .root.pivot {
+    --_fg: ${brush('pivot-item-foreground-selected', 'text-fill-color-primary')};
+    --_bg: ${brush('pivot-item-background-selected', 'control-fill-color-transparent')};
+  }
+  :host(:hover) .root.pivot.enabled {
+    --_fg: ${brush('pivot-item-foreground-pointer-over', 'text-fill-color-secondary')};
+  }
+  :host(:active) .root.pivot.enabled {
+    --_fg: ${brush('pivot-item-foreground-pressed', 'text-fill-color-tertiary')};
   }
 
+  .button {
+    --_fg: ${brush('button-item-foreground', 'text-fill-color-primary')};
+    --_bg: ${brush('button-item-background', 'control-fill-color-transparent')};
+  }
   :host(:hover) .button.enabled {
-    --_bg: var(--win-subtle-fill-color-secondary);
+    --_fg: ${brush('button-item-foreground-pointer-over', 'text-fill-color-primary')};
+    --_bg: ${brush('button-item-background-pointer-over', 'subtle-fill-color-secondary')};
   }
   :host(:active) .button.enabled {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
+    --_fg: ${brush('button-item-foreground-pressed', 'text-fill-color-secondary')};
+    --_bg: ${brush('button-item-background-pressed', 'subtle-fill-color-tertiary')};
   }
   :host([selected]) .root.button {
-    --_bg: var(--win-accent-fill-color-default);
-    --_fg: var(--win-text-on-accent-fill-color-primary);
+    --_fg: ${brush('button-item-foreground-selected', 'text-on-accent-fill-color-primary')};
+    --_bg: ${brush('button-item-background-selected', 'accent-fill-color-default')};
   }
   :host([selected]:hover) .button.enabled {
-    --_bg: var(--win-accent-fill-color-secondary);
+    --_fg: ${brush('button-item-foreground-selected-pointer-over', 'text-on-accent-fill-color-primary')};
+    --_bg: ${brush('button-item-background-selected-pointer-over', 'accent-fill-color-secondary')};
   }
   :host([selected]:active) .button.enabled {
-    --_bg: var(--win-accent-fill-color-tertiary);
-    --_fg: var(--win-text-on-accent-fill-color-secondary);
+    --_fg: ${brush('button-item-foreground-selected-pressed', 'text-on-accent-fill-color-secondary')};
+    --_bg: ${brush('button-item-background-selected-pressed', 'accent-fill-color-tertiary')};
   }
 
   /* The toolkit's HighContrast dictionary, with two changes. It paints the pill in the color
@@ -295,6 +320,7 @@ export const segmentedItemStyles = css`
     }
     :host([selected]) .root,
     :host(:hover) .root.enabled,
+    :host(:not([selected]):hover) .root.enabled,
     :host(:active) .root.enabled {
       --_bg: Highlight;
       --_fg: HighlightText;

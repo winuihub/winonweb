@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { CONTROL_ELEVATION, brush, states } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -16,17 +17,10 @@ export const calendarDatePickerStyles = css`
     flex-direction: column;
     align-items: flex-start;
     vertical-align: middle;
-
-    --_bg: var(--win-control-fill-color-default);
-    --_fg: var(--win-text-fill-color-primary);
-    --_glyph: var(--win-text-fill-color-secondary);
-    --_border-top: var(--win-control-elevation-border-color-top);
-    --_border-side: var(--win-control-elevation-border-color);
-    --_border-bottom: var(--win-control-elevation-border-color-bottom);
   }
   .header {
     margin: 0 0 calc(var(--win-space-8) - 1px);
-    color: var(--win-text-fill-color-primary);
+    color: ${brush('calendar-date-picker-header-foreground', 'text-fill-color-primary')};
     overflow-wrap: anywhere;
   }
   .header[hidden],
@@ -74,7 +68,7 @@ export const calendarDatePickerStyles = css`
     font: 12px/1 var(--win-font-family-icons);
   }
   .base.has-value .glyph {
-    --_glyph: var(--win-text-fill-color-primary);
+    --_glyph: ${brush('calendar-date-picker-text-foreground-selected', 'text-fill-color-primary')};
   }
   .focus-ring {
     inset: calc(-1 * var(--win-stroke-width-default));
@@ -89,29 +83,44 @@ export const calendarDatePickerStyles = css`
     overflow-wrap: anywhere;
   }
 
-  .base:hover:not(:disabled) {
-    --_bg: var(--win-control-fill-color-secondary);
-  }
-  .base:active:not(:disabled),
-  .base.pressed:not(:disabled) {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-  }
-  .base:disabled {
-    --_bg: var(--win-control-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+  ${states(['.base', '.base:hover:not(:disabled)', '.base:active:not(:disabled), .base.pressed:not(:disabled)', '.base:disabled'], {
+    '--_bg': [
+      'calendar-date-picker-background',
+      'control-fill-color-default',
+      'control-fill-color-secondary',
+      'control-fill-color-tertiary',
+      'control-fill-color-disabled',
+    ],
+    '--_fg': [
+      'calendar-date-picker-text-foreground',
+      'text-fill-color-primary',
+      'text-fill-color-primary',
+      'text-fill-color-secondary',
+      'text-fill-color-disabled',
+    ],
+    '--_glyph': [
+      'calendar-date-picker-calendar-glyph-foreground',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-disabled',
+    ],
+    '--_border': [
+      'calendar-date-picker-border-brush',
+      CONTROL_ELEVATION,
+      CONTROL_ELEVATION,
+      'control-stroke-color-default',
+      'control-stroke-color-default',
+    ],
+  })}
+  .base.has-value:not(:hover, :active, .pressed, :disabled) {
+    --_fg: ${brush('calendar-date-picker-text-foreground-selected', 'text-fill-color-primary')};
   }
   .base:disabled .glyph {
-    --_glyph: var(--win-text-fill-color-disabled);
+    --_glyph: ${brush('calendar-date-picker-calendar-glyph-foreground-disabled', 'text-fill-color-disabled')};
   }
   :host(:disabled) .header {
-    color: var(--win-text-fill-color-disabled);
+    color: ${brush('calendar-date-picker-header-foreground-disabled', 'text-fill-color-disabled')};
   }
 
   /* The flyout: no padding or border of its own. Its acrylic is under the calendar, whose
@@ -138,6 +147,9 @@ export const calendarDatePickerStyles = css`
     }
     .glyph {
       color: ButtonText;
+    }
+    .header {
+      color: CanvasText;
     }
     .base:hover:not(:disabled),
     .base:active:not(:disabled) {

@@ -47,6 +47,6 @@ Write `--win-` before each name: `var(--win-text-fill-color-primary)`. The color
 
 Seldom right: people expect Windows' own. Where it is, as for a button that deletes, use the name of WinUI's brush, on the
 control or around it: ButtonForegroundPointerOver is `--win-button-foreground-pointer-over`. Each state has its own, so set
-those for `-pointer-over` and `-pressed` too. The buttons (`button`, `accent-button`, `subtle-button`,
-`toggle-button`, `hyperlink-button`, `split-button`), the text boxes (`text-control`) and `navigation-view-item` have
-`-background`, `-foreground` and `-border-brush`. In XAML the same names go in the control's `Resources`.
+those for `-pointer-over` and `-pressed` too. Every control has such names, for each key of
+WinUI's template: CheckBoxCheckBackgroundFillChecked is `--win-check-box-check-background-fill-checked`. The text boxes
+share theirs (`text-control`). In XAML the same names go in the control's `Resources`.

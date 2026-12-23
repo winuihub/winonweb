@@ -97,14 +97,26 @@ const all: Resource[] = [...resources, ...new Map(Object.keys(api).flatMap(brush
 /** What the names start with, in WinUI as here. */
 const FAMILIES = [
   'button', 'accent-button', 'subtle-button', 'toggle-button', 'hyperlink-button', 'drop-down-button', 'split-button',
-  'text-control', 'number-box', 'navigation-view', 'top-navigation-view',
+  'text-control', 'number-box', 'auto-suggest-box', 'navigation-view', 'top-navigation-view', 'check-box', 'radio-button',
+  'radio-buttons', 'toggle-switch', 'slider', 'combo-box', 'combo-box-item', 'rating-control', 'list-view-item',
+  'list-view-header-item', 'calendar-view', 'calendar-date-picker', 'date-picker', 'time-picker', 'looping-selector',
+  'date-time-picker-flyout-button', 'flyout', 'menu-flyout', 'menu-flyout-item', 'menu-flyout-sub-item', 'menu-flyout-separator',
+  'tool-tip', 'teaching-tip', 'content-dialog', 'info-bar', 'info-badge', 'progress-bar', 'progress-ring', 'expander',
+  'breadcrumb-bar', 'selector-bar-item', 'tab-view', 'command-bar', 'app-bar-button', 'app-bar-toggle-button',
+  'app-bar-separator', 'segmented', 'segmented-item', 'segmented-pill', 'pivot-item', 'button-item', 'settings-card',
 ];
+/** The longest that fits: `--win-button-item-background` is no name of `button`. */
+const familyOf = (css: string): string | undefined =>
+  FAMILIES.filter((f) => css.startsWith(`--win-${f}-`)).sort((a, b) => b.length - a.length)[0];
 
 /** The controls with such names, and the families of names that each has. */
 export const restylable = Object.keys(api)
   .filter((tag) => api[tag].brushes.length)
   .sort()
-  .map((tag) => ({ tag, families: FAMILIES.filter((f) => api[tag].brushes.some((b) => b.css.startsWith(`--win-${f}-`))) }));
+  .map((tag) => {
+    const used = new Set(api[tag].brushes.map((b) => familyOf(b.css)));
+    return { tag, families: FAMILIES.filter((f) => used.has(f)) };
+  });
 
 /** As it may be typed or pasted: `var(--win-x)`, `{ThemeResource XBrush}`, or a part of either. */
 const bare = (text: string): string =>
@@ -129,9 +141,9 @@ function preview({ css, group, type, look }: Resource): TemplateResult | typeof 
   const value = look ?? `var(${css})`;
   if (type === 'color') {
     const swatch = (theme: string) => html`<span class="swatch" data-win-theme=${theme} style="background-color: ${backdrop(value)}">
-      ${group === 'color/text' || (look && /foreground/.test(css) && !/separator|indicator/.test(css))
+      ${group === 'color/text' || (look && /foreground/.test(css) && !/separator|indicator|progress-/.test(css))
         ? html`<span style="color: ${value}">Aa</span>`
-        : group === 'color/stroke' || group === 'color/elevation-border' || (look && /border-brush/.test(css))
+        : group === 'color/stroke' || group === 'color/elevation-border' || (look && /border-brush|stroke/.test(css))
           ? html`<span class="line" style="border-color: ${value}"></span>`
           : html`<span class="fill" style="background-color: ${value}"></span>`}
     </span>`;

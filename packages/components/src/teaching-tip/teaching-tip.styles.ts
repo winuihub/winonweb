@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, states } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -31,7 +32,8 @@ export const teachingTipStyles = css`
   .popup {
     --_border: var(--win-stroke-width-default);
     --_gutter: 8px;
-    --_fill: var(--win-solid-background-fill-color-tertiary);
+    --_fill: ${brush('teaching-tip-background-brush', 'solid-background-fill-color-tertiary')};
+    --_edge: ${brush('teaching-tip-border-brush', 'surface-stroke-color-default')};
     position: fixed;
     inset: auto;
     margin: 0;
@@ -46,7 +48,7 @@ export const teachingTipStyles = css`
     border: 0;
     background: none;
     outline: none;
-    color: var(--win-text-fill-color-primary);
+    color: ${brush('teaching-tip-foreground-brush', 'text-fill-color-primary')};
     font: var(--win-type-body);
     text-align: start;
     z-index: 2147483647;
@@ -60,7 +62,7 @@ export const teachingTipStyles = css`
     display: flex;
   }
   .popup[data-dismiss='light'] {
-    --_fill: var(--win-acrylic-in-app-fill-color-default-fallback);
+    --_fill: ${brush('teaching-tip-transient-background', 'acrylic-in-app-fill-color-default-fallback')};
   }
 
   .surface {
@@ -75,7 +77,7 @@ export const teachingTipStyles = css`
     background: var(--_fill);
     /* --win-elevation-flyout, spread by the border so that it is the outer box's shadow. */
     box-shadow:
-      0 0 0 var(--_border) var(--win-surface-stroke-color-default),
+      0 0 0 var(--_border) var(--_edge),
       0 8px 10px var(--_border) var(--win-shadow-color-flyout);
     pointer-events: auto;
     -webkit-user-select: text;
@@ -84,7 +86,7 @@ export const teachingTipStyles = css`
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .popup[data-dismiss='light'] {
-      --_fill: var(--win-acrylic-in-app-fill-color-default);
+      --_fill: ${brush('teaching-tip-transient-background', 'acrylic-in-app-fill-color-default')};
     }
     .popup[data-dismiss='light'] .surface {
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
@@ -155,7 +157,11 @@ export const teachingTipStyles = css`
     top: 0.5px;
   }
   .title {
+    color: ${brush('teaching-tip-title-foreground-brush', 'text-fill-color-primary')};
     font-weight: var(--win-font-weight-semibold);
+  }
+  .subtitle {
+    color: ${brush('teaching-tip-subtitle-foreground-brush', 'text-fill-color-primary')};
   }
   .title:empty,
   .subtitle:empty {
@@ -201,7 +207,7 @@ export const teachingTipStyles = css`
     padding: 4px;
     border: 0;
     background: none;
-    color: var(--win-text-fill-color-primary);
+    color: inherit;
     font-family: var(--win-font-family-icons);
     font-size: 16px;
     line-height: 1;
@@ -223,15 +229,23 @@ export const teachingTipStyles = css`
     height: 32px;
     border: var(--win-stroke-width-default) solid transparent;
     border-radius: ${strokedRadius('control')};
-    background: var(--win-subtle-fill-color-transparent);
+    background: var(--_close-bg);
+    color: var(--_close-fg);
   }
-  .close:hover .close-face {
-    background: var(--win-subtle-fill-color-secondary);
-  }
-  .close:active .close-face {
-    background: var(--win-subtle-fill-color-tertiary);
-    color: var(--win-text-fill-color-secondary);
-  }
+  ${states(['.close-face', '.close:hover .close-face', '.close:active .close-face'], {
+    '--_close-bg': [
+      'teaching-tip-alternate-close-button-background',
+      'subtle-fill-color-transparent',
+      'subtle-fill-color-secondary',
+      'subtle-fill-color-tertiary',
+    ],
+    '--_close-fg': [
+      'teaching-tip-alternate-close-button-foreground',
+      'text-fill-color-primary',
+      'text-fill-color-primary',
+      'text-fill-color-secondary',
+    ],
+  })}
   /* WinUI's ring is 3 outside the 40 square, where the tip's own edge cuts it off; around
      the visible square it is whole. */
   .close:focus-visible .close-face::after {
@@ -254,7 +268,7 @@ export const teachingTipStyles = css`
     display: none;
     overflow: hidden;
     fill: var(--_fill);
-    stroke: var(--win-surface-stroke-color-default);
+    stroke: var(--_edge);
     stroke-width: 1;
     stroke-miterlimit: 10;
   }
@@ -324,11 +338,13 @@ export const teachingTipStyles = css`
     .tail {
       stroke: CanvasText;
     }
-    .close {
-      color: ButtonText;
+    .title,
+    .subtitle {
+      color: CanvasText;
     }
     .close-face {
       background: ButtonFace;
+      color: ButtonText;
     }
     .close:hover .close-face,
     .close:active .close-face {

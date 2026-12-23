@@ -85,7 +85,7 @@ export const autoSuggestBoxStyles = css`
     padding: 2px 0;
     flex-direction: column;
     overflow: visible;
-    border: var(--win-stroke-width-default) solid var(--win-surface-stroke-color-flyout);
+    border: var(--win-stroke-width-default) solid ${brush('auto-suggest-box-suggestions-list-border-brush', 'surface-stroke-color-flyout')};
     border-radius: 0 0 ${strokedRadius('overlay')} ${strokedRadius('overlay')};
     background: none;
     color: var(--win-text-fill-color-primary);
@@ -100,7 +100,7 @@ export const autoSuggestBoxStyles = css`
     inset: 0;
     z-index: -1;
     border-radius: 0 0 var(--_radius) var(--_radius);
-    background: var(--win-acrylic-background-fill-color-default-fallback);
+    background: ${brush('auto-suggest-box-suggestions-list-background', 'acrylic-background-fill-color-default-fallback')};
     box-shadow: var(--win-elevation-flyout);
   }
   .popup.above {
@@ -117,7 +117,7 @@ export const autoSuggestBoxStyles = css`
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .popup::before {
-      background-color: var(--win-acrylic-background-fill-color-default);
+      background-color: ${brush('auto-suggest-box-suggestions-list-background', 'acrylic-background-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }

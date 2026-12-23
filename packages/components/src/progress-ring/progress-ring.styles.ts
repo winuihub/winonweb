@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 
 /**
  * WinUI ProgressRing: an AnimatedVisualPlayer (Stretch Fill) playing one of two LottieGen
@@ -29,8 +30,8 @@ export const progressRingStyles = css`
     height: 32px;
     min-width: 16px;
     min-height: 16px;
-    color: var(--win-accent-fill-color-default);
-    --_track: transparent;
+    color: ${brush('progress-ring-foreground-theme-brush', 'accent-fill-color-default')};
+    --_track: ${brush('progress-ring-background-theme-brush', 'control-fill-color-transparent')};
   }
   :host([hidden]) {
     display: none;

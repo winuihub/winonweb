@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, states } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -14,13 +15,18 @@ import { strokedRadius } from '../base/styles.js';
  * Its fill is as wide as the tab, with corners of 8 and feet of 4 that turn outwards into
  * the line; its border lies outside the fill and ends where the feet begin.
  */
+const closeFill = ['subtle-fill-color-transparent', 'subtle-fill-color-secondary', 'subtle-fill-color-tertiary'] as const;
+const closeText = ['text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-secondary'] as const;
+const buttonFill = [...closeFill, 'subtle-fill-color-transparent'] as const;
+const buttonText = [...closeText, 'text-fill-color-disabled'] as const;
+
 export const tabViewStyles = css`
   :host {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    --_line: var(--win-card-stroke-color-default);
-    --_selected: var(--win-solid-background-fill-color-tertiary);
+    --_line: ${brush('tab-view-border-brush', 'card-stroke-color-default')};
+    --_selected: ${brush('tab-view-item-header-background-selected', 'solid-background-fill-color-tertiary')};
   }
 
   .strip {
@@ -28,6 +34,7 @@ export const tabViewStyles = css`
     flex: none;
     display: flex;
     min-width: 0;
+    background: ${brush('tab-view-background', 'subtle-fill-color-transparent')};
   }
 
   /* --- The line along the bottom --- */
@@ -127,8 +134,6 @@ export const tabViewStyles = css`
     padding-inline: 3px 8px;
   }
   .button {
-    --_bg: transparent;
-    --_fg: var(--win-text-fill-color-primary);
     position: relative;
     display: grid;
     place-items: center;
@@ -146,22 +151,26 @@ export const tabViewStyles = css`
     -webkit-appearance: none;
     appearance: none;
   }
-  .button:hover {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  .button:active {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-  }
-  .button:disabled {
-    --_bg: transparent;
-    --_fg: var(--win-text-fill-color-disabled);
-  }
+  ${states(['.add', '.add:hover', '.add:active', '.add:disabled'], {
+    '--_bg': ['tab-view-button-background', ...buttonFill],
+    '--_fg': ['tab-view-button-foreground', ...buttonText],
+  })}
+  ${states(['.close', '.close:hover', '.close:active', '.close:disabled'], {
+    '--_bg': ['tab-view-item-header-close-button-background', ...closeFill],
+    '--_fg': ['tab-view-item-header-close-button-foreground', ...closeText],
+  })}
+  ${states(['.scroll', '.scroll:hover', '.scroll:active', '.scroll:disabled'], {
+    '--_bg': ['tab-view-scroll-button-background', ...buttonFill],
+    '--_fg': [
+      'tab-view-scroll-button-foreground',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-disabled',
+    ],
+  })}
   .scroll {
     font-size: 8px;
-  }
-  .scroll:enabled {
-    --_fg: var(--win-text-fill-color-secondary);
   }
   .scroll > span:dir(rtl) {
     scale: -1 1;
@@ -193,7 +202,8 @@ export const tabViewStyles = css`
   }
 
   .tab {
-    --_fg: var(--win-text-fill-color-secondary);
+    --_fg: ${brush('tab-view-item-header-foreground', 'text-fill-color-secondary')};
+    --_icon: ${brush('tab-view-item-icon-foreground', 'text-fill-color-secondary')};
     grid-area: 1 / 1;
     align-self: stretch;
     position: relative;
@@ -204,26 +214,32 @@ export const tabViewStyles = css`
     /* The fills stay inside it. */
     border: 1px solid transparent;
     border-radius: ${strokedRadius('overlay')} ${strokedRadius('overlay')} 0 0;
+    background-color: ${brush('tab-view-item-header-background', 'layer-on-mica-base-alt-fill-color-transparent')};
     background-clip: padding-box;
     outline: none;
     color: var(--_fg);
   }
   .selected > .tab {
-    --_fg: var(--win-text-fill-color-primary);
+    --_fg: ${brush('tab-view-item-header-foreground-selected', 'text-fill-color-primary')};
+    --_icon: ${brush('tab-view-item-icon-foreground-selected', 'text-fill-color-primary')};
     margin-inline: -1px;
   }
   .item:not(.selected):hover > .tab {
-    background-color: var(--win-layer-on-mica-base-alt-fill-color-secondary);
+    --_fg: ${brush('tab-view-item-header-foreground-pointer-over', 'text-fill-color-secondary')};
+    --_icon: ${brush('tab-view-item-icon-foreground-pointer-over', 'text-fill-color-secondary')};
+    background-color: ${brush('tab-view-item-header-background-pointer-over', 'layer-on-mica-base-alt-fill-color-secondary')};
   }
   .item:not(.selected) > .tab:active {
-    --_fg: var(--win-text-fill-color-tertiary);
-    background-color: var(--win-layer-on-mica-base-alt-fill-color-default);
+    --_fg: ${brush('tab-view-item-header-foreground-pressed', 'text-fill-color-tertiary')};
+    --_icon: ${brush('tab-view-item-icon-foreground-pressed', 'text-fill-color-tertiary')};
+    background-color: ${brush('tab-view-item-header-background-pressed', 'layer-on-mica-base-alt-fill-color-default')};
   }
-  .item.disabled > .tab {
-    --_fg: var(--win-text-fill-color-disabled);
+  .item.disabled > .tab.tab {
+    --_fg: ${brush('tab-view-item-header-foreground-disabled', 'text-fill-color-disabled')};
+    --_icon: var(--_fg);
   }
   .item.disabled:not(.selected) > .tab {
-    background-color: transparent;
+    background-color: ${brush('tab-view-item-header-background-disabled', 'layer-on-mica-base-alt-fill-color-transparent')};
   }
   .dragged > .tab {
     border-inline-width: 0;
@@ -236,6 +252,7 @@ export const tabViewStyles = css`
     width: 16px;
     height: 16px;
     margin-inline-end: 10px;
+    color: var(--_icon);
     font: 400 16px/1 var(--win-font-family-icons);
   }
   .icon img,
@@ -294,7 +311,7 @@ export const tabViewStyles = css`
     inset-block: 8px;
     inset-inline-end: 0;
     width: var(--win-stroke-width-default);
-    background: var(--win-divider-stroke-color-default);
+    background: ${brush('tab-view-item-separator', 'divider-stroke-color-default')};
   }
   .selected > .separator,
   .before-selected > .separator,
@@ -316,7 +333,7 @@ export const tabViewStyles = css`
     content: '';
     position: absolute;
     inset: 0 calc(-1 * var(--win-stroke-width-default)) 5px;
-    border: var(--win-stroke-width-default) solid var(--_line);
+    border: var(--win-stroke-width-default) solid ${brush('tab-view-selected-item-border-brush', 'card-stroke-color-default')};
     border-bottom: 0;
     border-radius: ${strokedRadius('overlay')} ${strokedRadius('overlay')} 0 0;
   }
@@ -343,11 +360,33 @@ export const tabViewStyles = css`
   .dragged > .shape {
     border: var(--win-stroke-width-default) solid var(--_line);
     border-radius: ${strokedRadius('overlay')};
+    background-color: ${brush('tab-view-item-header-drag-background', 'solid-background-fill-color-tertiary')};
     background-clip: padding-box;
   }
   .dragged > .shape::before,
   .dragged > .shape > .foot {
     display: none;
+  }
+
+  /* --- A tab's close button follows the tab --- */
+
+  @media not (forced-colors: active) {
+    .item:hover > .close:not(:hover) {
+      --_bg: ${brush('tab-view-item-header-pointer-over-close-button-background', 'subtle-fill-color-transparent')};
+      --_fg: ${brush('tab-view-item-header-pointer-over-close-button-foreground', 'text-fill-color-primary')};
+    }
+    .item > .tab:active ~ .close:not(:hover) {
+      --_bg: ${brush('tab-view-item-header-pressed-close-button-background', 'subtle-fill-color-transparent')};
+      --_fg: ${brush('tab-view-item-header-pressed-close-button-foreground', 'text-fill-color-primary')};
+    }
+    .item.selected > .close:not(:hover) {
+      --_bg: ${brush('tab-view-item-header-selected-close-button-background', 'subtle-fill-color-transparent')};
+      --_fg: ${brush('tab-view-item-header-selected-close-button-foreground', 'text-fill-color-primary')};
+    }
+    .item > .close.close.close:disabled {
+      --_bg: ${brush('tab-view-item-header-disabled-close-button-background', 'subtle-fill-color-transparent')};
+      --_fg: ${brush('tab-view-item-header-disabled-close-button-foreground', 'text-fill-color-disabled')};
+    }
   }
 
   /* --- Focus --- */
@@ -405,8 +444,24 @@ export const tabViewStyles = css`
     .button {
       forced-color-adjust: none;
     }
+    .strip {
+      background: none;
+    }
     .tab {
       --_fg: CanvasText;
+      background-color: transparent;
+    }
+    .icon {
+      color: inherit;
+    }
+    .item.disabled:not(.selected) > .tab {
+      background-color: transparent;
+    }
+    .shape::before {
+      border-color: Highlight;
+    }
+    .dragged > .shape {
+      background-color: Canvas;
     }
     .separator {
       background: CanvasText;
@@ -419,7 +474,7 @@ export const tabViewStyles = css`
       --_fg: HighlightText;
       background-color: Highlight;
     }
-    .item.disabled > .tab {
+    .item.disabled > .tab.tab {
       --_fg: GrayText;
     }
     .button {

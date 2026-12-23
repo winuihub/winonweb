@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { CONTROL_ELEVATION, brush, states } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -25,13 +26,8 @@ export const settingsCardStyles = css`
     display: block;
     min-width: 148px;
 
-    --_bg: var(--win-card-background-fill-color-default);
-    --_fg: var(--win-text-fill-color-primary);
     --_description-fg: var(--win-text-fill-color-secondary);
-    --_action-fg: var(--win-text-fill-color-primary);
-    --_border-top: var(--win-card-stroke-color-default);
-    --_border-side: var(--win-card-stroke-color-default);
-    --_border-bottom: var(--win-card-stroke-color-default);
+    --_action-fg: ${brush('settings-card-foreground', 'text-fill-color-primary')};
   }
   /* The next item starts where this one ends, and the ring lies outside it. */
   :host(:focus-within) {
@@ -114,24 +110,31 @@ export const settingsCardStyles = css`
 
   /* --- States ------------------------------------------------------------------ */
 
-  .fit:hover > .clickable {
-    --_bg: var(--win-control-fill-color-secondary);
-    --_border-top: var(--win-control-elevation-border-color-top);
-    --_border-side: var(--win-control-elevation-border-color);
-    --_border-bottom: var(--win-control-elevation-border-color-bottom);
-  }
-  .fit > .clickable.pressed {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-  }
-  .root.disabled {
-    --_fg: var(--win-text-fill-color-disabled);
-    --_description-fg: var(--win-text-fill-color-disabled);
-    --_action-fg: var(--win-text-fill-color-disabled);
-  }
+  ${states([':host', '.fit:hover > .clickable:where(:not(.disabled))', '.fit > .clickable.pressed', '.root.disabled'], {
+    '--_bg': [
+      'settings-card-background',
+      'card-background-fill-color-default',
+      'control-fill-color-secondary',
+      'control-fill-color-tertiary',
+      '',
+    ],
+    '--_fg': [
+      'settings-card-foreground',
+      'text-fill-color-primary',
+      'text-fill-color-primary',
+      'text-fill-color-secondary',
+      'text-fill-color-disabled',
+    ],
+    '--_description-fg': ['settings-card-foreground', '', '', 'text-fill-color-secondary', 'text-fill-color-disabled'],
+    '--_action-fg': ['settings-card-foreground', '', '', '', 'text-fill-color-disabled'],
+    '--_border': [
+      'settings-card-border-brush',
+      'card-stroke-color-default',
+      CONTROL_ELEVATION,
+      'control-stroke-color-default',
+      '',
+    ],
+  })}
   /* SettingsCardBitmapIconDisabledOpacity */
   .root.disabled > .icon ::slotted(img) {
     opacity: 0.4;
@@ -149,7 +152,7 @@ export const settingsCardStyles = css`
       --_border-side: ButtonText;
       --_border-bottom: ButtonText;
     }
-    .fit:hover > .clickable,
+    .fit:hover > .clickable:where(:not(.disabled)),
     .fit > .clickable.pressed {
       --_bg: HighlightText;
       --_fg: Highlight;

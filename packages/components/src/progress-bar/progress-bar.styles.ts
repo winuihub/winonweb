@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 
 /**
  * WinUI ProgressBar (Microsoft.UI.Xaml.Controls, generic.xaml WinAppSDK WinUI 2.3.9).
@@ -23,15 +24,15 @@ export const progressBarStyles = css`
   :host {
     display: block;
     min-height: 3px;
-    --_track: var(--win-control-strong-stroke-color-default);
-    --_indicator: var(--win-accent-fill-color-default);
+    --_track: ${brush('progress-bar-background', 'control-strong-stroke-color-default')};
+    --_indicator: ${brush('progress-bar-foreground', 'accent-fill-color-default')};
     --_dir: 1;
   }
   :host([paused]) {
-    --_indicator: var(--win-system-fill-color-caution);
+    --_indicator: ${brush('progress-bar-paused-foreground-color', 'system-fill-color-caution')};
   }
   :host([error]) {
-    --_indicator: var(--win-system-fill-color-critical);
+    --_indicator: ${brush('progress-bar-error-foreground-color', 'system-fill-color-critical')};
   }
 
   .base {

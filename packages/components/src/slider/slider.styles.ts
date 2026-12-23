@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { CONTROL_ELEVATION, brush, edges, states } from '../base/brushes.js';
 
 /**
  * WinUI DefaultSliderStyle (generic.xaml, WinAppSDK WinUI 2.3.9).
@@ -31,14 +32,10 @@ export const sliderStyles = css`
     width: 200px;
     touch-action: pan-y;
 
-    --_track: var(--win-control-strong-fill-color-default);
-    --_value: var(--win-accent-fill-color-default);
-    --_tick: var(--win-control-strong-fill-color-default);
-    --_inline-tick: var(--win-control-fill-color-input-active);
+    --_inline-tick: ${brush('slider-inline-tick-bar-fill', 'control-fill-color-input-active')};
     --_scale: 0.86;
     --_scale-duration: var(--win-duration-fast);
     --_tick-width: 1px;
-    --_header: var(--win-text-fill-color-primary);
   }
   :host([orientation='vertical']) {
     width: auto;
@@ -70,6 +67,7 @@ export const sliderStyles = css`
   .container {
     position: relative;
     height: var(--win-control-min-height);
+    background-color: var(--_container);
   }
   :host([orientation='vertical']) .container {
     flex: 1 1 auto;
@@ -123,10 +121,9 @@ export const sliderStyles = css`
     width: 22px;
     height: 22px;
     border: var(--win-stroke-width-default) solid;
-    border-color: var(--win-control-elevation-border-color-top) var(--win-control-elevation-border-color)
-      var(--win-control-elevation-border-color-bottom);
+    border-color: ${edges('slider-thumb-border-brush', CONTROL_ELEVATION)};
     border-radius: 10px;
-    background: var(--win-control-solid-fill-color-default) padding-box;
+    background: ${brush('slider-outer-thumb-background', 'control-solid-fill-color-default')} padding-box;
   }
   :host([orientation='vertical']) .thumb {
     top: auto;
@@ -140,7 +137,7 @@ export const sliderStyles = css`
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: var(--_value);
+    background-color: var(--_dot);
     translate: -50% -50%;
     scale: var(--_scale);
     transition: scale var(--_scale-duration) var(--win-easing-fast-out-slow-in);
@@ -186,28 +183,49 @@ export const sliderStyles = css`
 
   /* --- States ---------------------------------------------------------------- */
 
+  ${states([':host', ':host(:hover:not(:disabled))', ':host(:state(pressed):not(:disabled))', ':host(:disabled)'], {
+    '--_track': [
+      'slider-track-fill',
+      'control-strong-fill-color-default',
+      'control-strong-fill-color-default',
+      'control-strong-fill-color-default',
+      'control-strong-fill-color-disabled',
+    ],
+    '--_value': [
+      'slider-track-value-fill',
+      'accent-fill-color-default',
+      'accent-fill-color-secondary',
+      'accent-fill-color-tertiary',
+      'accent-fill-color-disabled',
+    ],
+    '--_dot': [
+      'slider-thumb-background',
+      'accent-fill-color-default',
+      'accent-fill-color-secondary',
+      'accent-fill-color-tertiary',
+      'accent-fill-color-disabled',
+    ],
+    '--_tick': ['slider-tick-bar-fill', 'control-strong-fill-color-default', '', '', 'control-strong-fill-color-disabled'],
+    '--_header': ['slider-header-foreground', 'text-fill-color-primary', '', '', 'text-fill-color-disabled'],
+    '--_container': ['slider-container-background', 'control-fill-color-transparent'],
+  })}
   :host(:hover:not(:disabled)) {
-    --_value: var(--win-accent-fill-color-secondary);
     --_scale: 1.167;
     --_scale-duration: var(--win-duration-normal);
   }
   :host(:state(pressed):not(:disabled)) {
-    --_value: var(--win-accent-fill-color-tertiary);
     --_scale: 0.71;
     --_scale-duration: var(--win-duration-normal);
   }
   :host(:disabled) {
-    --_track: var(--win-control-strong-fill-color-disabled);
-    --_value: var(--win-accent-fill-color-disabled);
-    --_tick: var(--win-control-strong-fill-color-disabled);
     --_scale: 1.167;
-    --_header: var(--win-text-fill-color-disabled);
   }
 
   /* High contrast: WinUI's HighContrast Slider brushes. */
   @media (forced-colors: active) {
     .container {
       forced-color-adjust: none;
+      --_container: transparent;
       --_track: ButtonText;
       --_value: Highlight;
       --_tick: ButtonText;

@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 
 /**
  * WinUI DefaultFlyoutPresenterStyle: a Border (BackgroundSizing InnerBorderEdge) around a
@@ -45,10 +46,10 @@ export const flyoutSurfaceStyles = css`
     overscroll-behavior: contain;
     /* WinUI centres CornerRadius on the border: 8 is 7.5 inside it and 8.5 outside. */
     border-radius: calc(var(--win-corner-radius-overlay) - var(--_border) / 2);
-    background: var(--win-acrylic-in-app-fill-color-default-fallback);
+    background: ${brush('flyout-presenter-background', 'acrylic-in-app-fill-color-default-fallback')};
     /* --win-elevation-flyout, spread by the border so that it is the outer box's shadow. */
     box-shadow:
-      0 0 0 var(--_border) var(--win-surface-stroke-color-flyout),
+      0 0 0 var(--_border) ${brush('flyout-border-theme-brush', 'surface-stroke-color-flyout')},
       0 8px 10px var(--_border) var(--win-shadow-color-flyout);
     color: var(--win-text-fill-color-primary);
     font: var(--win-type-body);
@@ -100,7 +101,7 @@ export const flyoutSurfaceStyles = css`
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .surface {
-      background-color: var(--win-acrylic-in-app-fill-color-default);
+      background-color: ${brush('flyout-presenter-background', 'acrylic-in-app-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }

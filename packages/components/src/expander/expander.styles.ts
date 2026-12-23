@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -33,13 +34,13 @@ export const expanderStyles = css`
     --_min-height: var(--win-expander-min-height, 48px);
     --_stroke: var(--win-stroke-width-default);
     --_r: ${strokedRadius('control')};
-    --_header-bg: var(--win-card-background-fill-color-default);
-    --_header-fg: var(--win-text-fill-color-primary);
-    --_header-border: var(--win-card-stroke-color-default);
-    --_chevron-bg: var(--win-subtle-fill-color-transparent);
-    --_chevron-fg: var(--win-text-fill-color-primary);
-    --_content-bg: var(--win-card-background-fill-color-secondary);
-    --_content-border: var(--win-card-stroke-color-default);
+    --_header-bg: ${brush('expander-header-background', 'card-background-fill-color-default')};
+    --_header-fg: ${brush('expander-header-foreground', 'text-fill-color-primary')};
+    --_header-border: ${brush('expander-header-border-brush', 'card-stroke-color-default')};
+    --_chevron-bg: ${brush('expander-chevron-background', 'subtle-fill-color-transparent')};
+    --_chevron-fg: ${brush('expander-chevron-foreground', 'text-fill-color-primary')};
+    --_content-bg: ${brush('expander-content-background', 'card-background-fill-color-secondary')};
+    --_content-border: ${brush('expander-content-border-brush', 'card-stroke-color-default')};
   }
 
   /* The header row is as tall as the header; the content takes what is left. */
@@ -195,15 +196,22 @@ export const expanderStyles = css`
   /* --- States ------------------------------------------------------------------ */
 
   .header:hover {
-    --_chevron-bg: var(--win-subtle-fill-color-secondary);
+    --_header-fg: ${brush('expander-header-foreground-pointer-over', 'text-fill-color-primary')};
+    --_header-border: ${brush('expander-header-border-pointer-over-brush', 'card-stroke-color-default')};
+    --_chevron-bg: ${brush('expander-chevron-pointer-over-background', 'subtle-fill-color-secondary')};
+    --_chevron-fg: ${brush('expander-chevron-pointer-over-foreground', 'text-fill-color-primary')};
   }
   .header.pressed {
-    --_chevron-bg: var(--win-subtle-fill-color-tertiary);
+    --_header-fg: ${brush('expander-header-foreground-pressed', 'text-fill-color-primary')};
+    --_header-border: ${brush('expander-header-border-pressed-brush', 'card-stroke-color-default')};
+    --_chevron-bg: ${brush('expander-chevron-pressed-background', 'subtle-fill-color-tertiary')};
+    --_chevron-fg: ${brush('expander-chevron-pressed-foreground', 'text-fill-color-primary')};
   }
   :host([disabled]) .header {
-    --_header-fg: var(--win-text-fill-color-disabled);
-    --_chevron-bg: var(--win-subtle-fill-color-transparent);
-    --_chevron-fg: var(--win-text-fill-color-disabled);
+    --_header-fg: ${brush('expander-header-disabled-foreground', 'text-fill-color-disabled')};
+    --_header-border: ${brush('expander-header-disabled-border-brush', 'card-stroke-color-default')};
+    --_chevron-bg: ${brush('expander-chevron-background', 'subtle-fill-color-transparent')};
+    --_chevron-fg: ${brush('expander-header-disabled-foreground', 'text-fill-color-disabled')};
   }
 
   /* High contrast: the HighContrast dictionary's system colors and 2px header border. */

@@ -70,7 +70,7 @@ function formatter(locale: string, options: Intl.DateTimeFormatOptions): Intl.Da
  * @fires close - The flyout closed.
  */
 export class WinDatePicker extends WinPickerBase {
-  static override styles = [WinElement.styles, ...pickerStyles, css`
+  static override styles = [WinElement.styles, ...pickerStyles('date-picker'), css`
     :host {
       min-width: 296px;
     }

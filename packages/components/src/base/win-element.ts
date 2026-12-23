@@ -1,5 +1,6 @@
-import { LitElement, type CSSResultGroup, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { LitElement, type CSSResultGroup, type CSSResultOrNative, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { accessibleText, referencedText } from './accessible-text.js';
+import { systemColorsOnly } from './brushes.js';
 import { baseStyles } from './styles.js';
 
 /** What names or describes a control from the page. They are on the host. */
@@ -19,6 +20,12 @@ const NAMING = ['aria-label', 'aria-labelledby', 'aria-describedby'];
  */
 export class WinElement extends LitElement {
   static override styles: CSSResultGroup = baseStyles;
+
+  protected static override finalizeStyles(styles?: CSSResultGroup): CSSResultOrNative[] {
+    const sheets = super.finalizeStyles(styles);
+    const last = systemColorsOnly(sheets.map((sheet) => ('cssText' in sheet ? sheet.cssText : '')).join(''));
+    return last ? [...sheets, last] : sheets;
+  }
 
   protected readonly internals: ElementInternals;
 

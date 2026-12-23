@@ -1,4 +1,5 @@
 import { css, html } from 'lit';
+import { brush } from '../base/brushes.js';
 import { WinElement } from '../base/win-element.js';
 import type { AppBarPlacement } from './win-app-bar-button.js';
 
@@ -28,7 +29,7 @@ const styles = css`
     width: 1px;
     height: 100%;
     border-radius: 0.5px;
-    background: var(--win-divider-stroke-color-default);
+    background: ${brush('app-bar-separator-foreground', 'divider-stroke-color-default')};
   }
   :host(:state(overflow)) {
     display: block;

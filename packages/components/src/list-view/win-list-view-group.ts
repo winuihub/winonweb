@@ -18,7 +18,7 @@ const HEADER_SPACE = 4;
 const listViewGroupStyles = css`
   :host {
     display: block;
-    --_line: light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.2));
+    --_line: var(--win-list-view-header-item-divider-stroke, light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.2)));
   }
   /* It has no background: what would be behind it is cut off instead (see cover). */
   .header {

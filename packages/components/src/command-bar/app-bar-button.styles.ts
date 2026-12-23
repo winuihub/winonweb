@@ -1,4 +1,5 @@
-import { css } from 'lit';
+import { css, type CSSResult } from 'lit';
+import { ACCENT_CONTROL_ELEVATION, hostStates, states } from '../base/brushes.js';
 import { transition } from '../base/styles.js';
 
 /**
@@ -31,7 +32,31 @@ import { transition } from '../base/styles.js';
  *
  * The accelerator is TextFillColorSecondary (Tertiary pressed, Disabled disabled).
  */
-export const appBarButtonStyles = css`
+const NO_BORDER = 'control-fill-color-transparent';
+const TEXT = ['text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-secondary', 'text-fill-color-disabled'] as const;
+const OVERFLOW_TEXT = ['', 'text-fill-color-primary', 'text-fill-color-secondary', 'text-fill-color-disabled'] as const;
+const buttonStates = (button: 'app-bar-button' | 'app-bar-toggle-button'): CSSResult =>
+  states(hostStates(), {
+    '--_bg': [
+      `${button}-background`,
+      'subtle-fill-color-transparent',
+      'subtle-fill-color-secondary',
+      'subtle-fill-color-tertiary',
+      'subtle-fill-color-disabled',
+    ],
+    '--_fg': [`${button}-foreground`, ...TEXT],
+    '--_accel-fg': [
+      `${button}-keyboard-accelerator-text-foreground`,
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-tertiary',
+      'text-fill-color-disabled',
+    ],
+    /* The button's own has a name too, and no thickness to show it with. */
+    ...(button === 'app-bar-toggle-button' && { '--_border': [`${button}-border-brush`, NO_BORDER] }),
+  });
+
+const appBarButtonBox = css`
   :host {
     display: inline-flex;
     flex-direction: column;
@@ -43,13 +68,6 @@ export const appBarButtonStyles = css`
     min-height: 64px;
     outline: none;
     color: var(--_fg);
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
-    --_accel-fg: var(--win-text-fill-color-secondary);
-    --_check-fg: var(--win-text-fill-color-primary);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
     --_border-width: 0px;
     --_clip: padding-box;
   }
@@ -206,23 +224,9 @@ export const appBarButtonStyles = css`
     white-space: nowrap;
   }
 
-  :host(:hover:not(:disabled)) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  :host(:active:not(:disabled)),
-  :host(:state(pressed):not(:disabled)) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_accel-fg: var(--win-text-fill-color-tertiary);
-    --_check-fg: var(--win-text-fill-color-secondary);
-  }
-  :host(:disabled) {
-    --_bg: var(--win-subtle-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_accel-fg: var(--win-text-fill-color-disabled);
-    --_check-fg: var(--win-text-fill-color-disabled);
-  }
+`;
 
+const appBarButtonForcedColors = css`
   /* High contrast: WinUI's HighContrast AppBarButton brushes. */
   @media (forced-colors: active) {
     :host {
@@ -252,6 +256,8 @@ export const appBarButtonStyles = css`
   }
 `;
 
+export const appBarButtonStyles = [appBarButtonBox, buttonStates('app-bar-button'), appBarButtonForcedColors];
+
 /**
  * The toggle's own rules on top of `appBarButtonStyles` (DefaultAppBarToggleButtonStyle).
  * BorderThickness 1 (AppBarToggleButtonBorderThemeThickness).
@@ -270,46 +276,70 @@ export const appBarButtonStyles = css`
  * InnerBorder, so a checked row at rest has the accent button's thin edge: the WinUI capture
  * shows it, and so does this.
  */
-export const appBarToggleButtonStyles = css`
+const appBarToggleButtonBox = css`
   :host {
     --_border-width: var(--win-stroke-width-default);
   }
+  ${states(hostStates('[checked]:not(:state(overflow))'), {
+    '--_bg': [
+      'app-bar-toggle-button-background-checked',
+      'accent-fill-color-default',
+      'accent-fill-color-secondary',
+      'accent-fill-color-tertiary',
+      'accent-fill-color-disabled',
+    ],
+    '--_fg': [
+      'app-bar-toggle-button-foreground-checked',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-secondary',
+      'text-on-accent-fill-color-disabled',
+    ],
+    '--_border': [
+      'app-bar-toggle-button-border-brush-checked',
+      ACCENT_CONTROL_ELEVATION,
+      ACCENT_CONTROL_ELEVATION,
+      NO_BORDER,
+      NO_BORDER,
+    ],
+  })}
   :host([checked]:not(:state(overflow))) {
-    --_bg: var(--win-accent-fill-color-default);
-    --_fg: var(--win-text-on-accent-fill-color-primary);
-    --_border-top: var(--win-accent-control-elevation-border-color);
-    --_border-side: var(--win-accent-control-elevation-border-color);
-    --_border-bottom: var(--win-accent-control-elevation-border-color-bottom);
     --_clip: border-box;
   }
-  :host([checked]:not(:state(overflow)):hover:not(:disabled)) {
-    --_bg: var(--win-accent-fill-color-secondary);
-  }
+  /* Pressed, the fill stops inside the edge, as in the capture: 1px smaller all round. */
   :host([checked]:not(:state(overflow)):active:not(:disabled)),
-  :host([checked]:not(:state(overflow)):state(pressed):not(:disabled)) {
-    --_bg: var(--win-accent-fill-color-tertiary);
-    --_fg: var(--win-text-on-accent-fill-color-secondary);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
-    /* The fill stops inside the edge, as in the capture: 1px smaller all round. */
-    --_clip: padding-box;
-  }
+  :host([checked]:not(:state(overflow)):state(pressed):not(:disabled)),
   :host([checked]:not(:state(overflow)):disabled) {
-    --_bg: var(--win-accent-fill-color-disabled);
-    --_fg: var(--win-text-on-accent-fill-color-disabled);
-    --_border-top: var(--win-control-fill-color-transparent);
-    --_border-side: var(--win-control-fill-color-transparent);
-    --_border-bottom: var(--win-control-fill-color-transparent);
     --_clip: padding-box;
   }
 
-  /* OverflowChecked has the accent edge; OverflowCheckedPointerOver and Pressed do not. */
-  :host([checked]:state(overflow):not(:disabled):not(:hover):not(:active):not(:state(pressed))) {
-    --_border-top: var(--win-accent-control-elevation-border-color);
-    --_border-side: var(--win-accent-control-elevation-border-color);
-    --_border-bottom: var(--win-accent-control-elevation-border-color-bottom);
+  /* In the menu the row under the pointer, its label and its check mark have names of their own. */
+  @media not (forced-colors: active) {
+    ${states(hostStates(':state(overflow)'), {
+      '--_bg': ['app-bar-toggle-button-background-high-light-overlay', '', 'subtle-fill-color-secondary', 'subtle-fill-color-tertiary', ''],
+      '--_label-fg': ['app-bar-toggle-button-overflow-label-foreground', ...OVERFLOW_TEXT],
+      '--_check-fg': ['app-bar-toggle-button-check-glyph-foreground', ...TEXT],
+    })}
+    ${states(hostStates('[checked]:state(overflow)'), {
+      '--_bg': [
+        'app-bar-toggle-button-background-high-light-overlay-checked',
+        '',
+        'subtle-fill-color-secondary',
+        'subtle-fill-color-tertiary',
+        '',
+      ],
+      '--_label-fg': ['app-bar-toggle-button-overflow-label-foreground-checked', ...OVERFLOW_TEXT],
+      '--_check-fg': ['app-bar-toggle-button-overflow-label-foreground-checked', ...OVERFLOW_TEXT],
+    })}
+    :host(:state(overflow)) .label {
+      color: var(--_label-fg, var(--_fg));
+    }
   }
+
+  /* OverflowChecked has the accent edge; OverflowCheckedPointerOver and Pressed do not. */
+  ${states([':host([checked]:state(overflow):not(:disabled):not(:hover):not(:active):not(:state(pressed)))'], {
+    '--_border': ['app-bar-toggle-button-border-brush-checked', ACCENT_CONTROL_ELEVATION],
+  })}
 
   :host(:state(overflow):state(checks)) .check {
     display: block;
@@ -326,6 +356,9 @@ export const appBarToggleButtonStyles = css`
     opacity: 1;
   }
 
+`;
+
+const appBarToggleButtonForcedColors = css`
   @media (forced-colors: active) {
     /* AppBarToggleButtonBackground and BorderBrush in the HighContrast dictionary. */
     :host {
@@ -380,3 +413,11 @@ export const appBarToggleButtonStyles = css`
     }
   }
 `;
+
+export const appBarToggleButtonStyles = [
+  appBarButtonBox,
+  buttonStates('app-bar-toggle-button'),
+  appBarToggleButtonBox,
+  appBarButtonForcedColors,
+  appBarToggleButtonForcedColors,
+];

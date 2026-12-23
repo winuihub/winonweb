@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -31,11 +32,11 @@ export const tooltipStyles = css`
     max-width: min(320px, 100vw);
     width: max-content;
     padding: 6px 9px 8px;
-    border: var(--win-stroke-width-default) solid var(--win-surface-stroke-color-flyout);
+    border: var(--win-stroke-width-default) solid ${brush('tool-tip-border-brush', 'surface-stroke-color-flyout')};
     border-radius: ${strokedRadius('control')};
-    background: var(--win-acrylic-in-app-fill-color-default-fallback) padding-box;
+    background: ${brush('tool-tip-background-brush', 'acrylic-in-app-fill-color-default-fallback')} padding-box;
     box-shadow: var(--win-elevation-tooltip);
-    color: var(--win-text-fill-color-primary);
+    color: ${brush('tool-tip-foreground-brush', 'text-fill-color-primary')};
     font: var(--win-font-weight-regular) var(--win-font-size-caption) / var(--win-line-height-caption)
       var(--win-font-family-caption);
     overflow-wrap: anywhere;
@@ -50,7 +51,7 @@ export const tooltipStyles = css`
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .base {
-      background-color: var(--win-acrylic-in-app-fill-color-default);
+      background-color: ${brush('tool-tip-background-brush', 'acrylic-in-app-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }

@@ -1,6 +1,6 @@
 import type { PropertyDeclarations, PropertyValues } from 'lit';
 import { WinElement } from '../base/win-element.js';
-import { appBarButtonStyles, appBarToggleButtonStyles } from './app-bar-button.styles.js';
+import { appBarToggleButtonStyles } from './app-bar-button.styles.js';
 import { WinAppBarButton } from './win-app-bar-button.js';
 
 /** Segoe Fluent Icons CheckMark, AppBarToggleButton's OverflowCheckGlyph. */
@@ -36,7 +36,7 @@ const CHECK_GLYPH = '';
  * @fires click - The command was chosen; `checked` has already changed. A command bar closes.
  */
 export class WinAppBarToggleButton extends WinAppBarButton {
-  static override styles = [WinElement.styles, appBarButtonStyles, appBarToggleButtonStyles];
+  static override styles = [WinElement.styles, appBarToggleButtonStyles];
 
   static override properties: PropertyDeclarations = {
     checked: { type: Boolean, reflect: true },

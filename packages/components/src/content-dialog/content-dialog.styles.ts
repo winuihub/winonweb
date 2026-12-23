@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -35,10 +36,10 @@ export const contentDialogStyles = css`
     max-width: min(548px, 100vw);
     min-height: min(184px, 100vh);
     max-height: min(756px, 100vh);
-    border: var(--win-stroke-width-default) solid var(--win-surface-stroke-color-default);
+    border: var(--win-stroke-width-default) solid ${brush('content-dialog-border-brush', 'surface-stroke-color-default')};
     border-radius: ${strokedRadius('overlay')};
-    background: var(--win-solid-background-fill-color-base) padding-box;
-    color: var(--win-text-fill-color-primary);
+    background: ${brush('content-dialog-background', 'solid-background-fill-color-base')} padding-box;
+    color: ${brush('content-dialog-foreground', 'text-fill-color-primary')};
     box-shadow: var(--win-elevation-dialog);
     overflow: hidden;
     font: var(--win-type-body);
@@ -53,7 +54,7 @@ export const contentDialogStyles = css`
     flex-direction: column;
   }
   .dialog::backdrop {
-    background: var(--win-smoke-fill-color-default, rgb(0 0 0 / 0.3));
+    background: var(--win-content-dialog-smoke-fill, var(--win-smoke-fill-color-default, rgb(0 0 0 / 0.3)));
   }
   /* FullDialogSizing: the dialog stretches to its maximum height. */
   :host([full-size]) .dialog {
@@ -65,9 +66,9 @@ export const contentDialogStyles = css`
     min-height: 0;
     overflow: auto;
     padding: 24px;
-    border-bottom: var(--win-stroke-width-default) solid var(--win-card-stroke-color-default);
+    border-bottom: var(--win-stroke-width-default) solid ${brush('content-dialog-separator-border-brush', 'card-stroke-color-default')};
     /* InnerBorderEdge: the separator composites over the dialog's base colour (#E5E5E5 in light). */
-    background: var(--win-layer-fill-color-alt) padding-box;
+    background: ${brush('content-dialog-top-overlay', 'layer-fill-color-alt')} padding-box;
   }
   .body.last {
     border-bottom: 0;

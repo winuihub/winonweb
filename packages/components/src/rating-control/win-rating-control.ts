@@ -1,4 +1,5 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
+import { brush } from '../base/brushes.js';
 import { inverted } from '../base/inverted.js';
 import { WinElement, WinFormElement } from '../base/win-element.js';
 
@@ -46,7 +47,7 @@ export class WinRatingControl extends WinFormElement {
         position: relative;
         height: 32px;
         outline: none;
-        color: var(--win-text-fill-color-secondary);
+        color: ${brush('rating-control-unselected-foreground', 'text-fill-color-secondary')};
         -webkit-tap-highlight-color: transparent;
         user-select: none;
       }
@@ -123,16 +124,19 @@ export class WinRatingControl extends WinFormElement {
       }
 
       .base {
-        --_front: var(--win-accent-fill-color-default);
+        --_front: ${brush('rating-control-selected-foreground', 'accent-fill-color-default')};
       }
       .base.placeholder {
-        --_front: var(--win-text-fill-color-primary);
+        --_front: ${brush('rating-control-placeholder-foreground', 'text-fill-color-primary')};
       }
       .base.hover-unset {
-        --_front: var(--win-control-alt-fill-color-tertiary);
+        --_front: ${brush('rating-control-pointer-over-unselected-foreground', 'control-alt-fill-color-tertiary')};
+      }
+      .base.hover-placeholder {
+        --_front: ${brush('rating-control-pointer-over-placeholder-foreground', 'control-alt-fill-color-tertiary')};
       }
       :host(:disabled) .base {
-        --_front: var(--win-text-fill-color-disabled);
+        --_front: ${brush('rating-control-disabled-selected-foreground', 'text-fill-color-disabled')};
       }
 
       /* Caption text, 12 after the last star, its ink centred on the stars. */
@@ -140,6 +144,7 @@ export class WinRatingControl extends WinFormElement {
         position: relative;
         top: -0.5px; /* WinUI snaps the Tight caption half a DIP up (measured at 2x) */
         margin-inline-start: 12px;
+        color: ${brush('rating-control-caption-foreground', 'text-fill-color-secondary')};
         font: var(--win-type-caption);
         white-space: nowrap;
       }
@@ -153,8 +158,12 @@ export class WinRatingControl extends WinFormElement {
         }
         .base,
         .base.placeholder,
-        .base.hover-unset {
+        .base.hover-unset,
+        .base.hover-placeholder {
           --_front: Highlight;
+        }
+        .caption {
+          color: inherit;
         }
         :host(:disabled) {
           color: GrayText;
@@ -262,7 +271,7 @@ export class WinRatingControl extends WinFormElement {
     const hover = this._hover;
     // UpdateRatingItemsAppearance: the hovered rating, else the rating, else the placeholder.
     const shown = hover !== null ? hover : value !== UNSET ? value : placeholder !== UNSET ? placeholder : 0;
-    const state = hover !== null ? (value === UNSET ? 'hover-unset' : '') : value === UNSET && placeholder !== UNSET ? 'placeholder' : '';
+    const state = hover !== null ? (value !== UNSET ? '' : placeholder === UNSET ? 'hover-unset' : 'hover-placeholder') : value === UNSET && placeholder !== UNSET ? 'placeholder' : '';
     const stars = Array.from({ length: max }, (_, i) => i);
     const fill = (i: number) => (i + 1 <= shown ? 1 : i < shown ? shown - Math.floor(shown) : 0);
     return html`<div part="base" class="base ${state}">

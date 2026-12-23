@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, hostStates, states } from '../base/brushes.js';
 import { halfStrokeFill } from '../base/styles.js';
 
 /**
@@ -39,12 +40,7 @@ export const toggleSwitchStyles = css`
     vertical-align: middle;
     min-width: var(--_switch-min-width, 154px);
 
-    --_off-fill: var(--win-control-alt-fill-color-secondary);
-    --_off-stroke: var(--win-control-strong-stroke-color-default);
-    --_on-fill: var(--win-accent-fill-color-default);
     --_on-stroke: transparent;
-    --_knob: var(--win-text-fill-color-secondary);
-    --_fg: var(--win-text-fill-color-primary);
     --_off-opacity: 1;
     --_on-opacity: 0;
     --_knob-w: 12px;
@@ -59,7 +55,11 @@ export const toggleSwitchStyles = css`
 
   .header {
     padding-bottom: var(--win-space-4);
+    color: ${brush('toggle-switch-header-foreground', 'text-fill-color-primary')};
     overflow-wrap: anywhere;
+  }
+  :host(:disabled) .header {
+    color: ${brush('toggle-switch-header-foreground-disabled', 'text-fill-color-disabled')};
   }
   .header[hidden] {
     display: none;
@@ -70,6 +70,7 @@ export const toggleSwitchStyles = css`
     display: inline-grid;
     grid-template-columns: var(--_switch-columns, 40px var(--win-space-12) auto);
     grid-template-rows: var(--_switch-rows, 10px auto 10px);
+    background-color: var(--_area-bg);
   }
 
   /* SwitchAreaGrid Margin 0,5 plus FocusVisualMargin -7,-3,-7,-3; the ring adds 3px. */
@@ -150,31 +151,60 @@ export const toggleSwitchStyles = css`
 
   /* --- States ----------------------------------------------------------------- */
 
+  ${states(hostStates(), {
+    '--_off-fill': [
+      'toggle-switch-fill-off',
+      'control-alt-fill-color-secondary',
+      'control-alt-fill-color-tertiary',
+      'control-alt-fill-color-quarternary',
+      'control-alt-fill-color-disabled',
+    ],
+    '--_off-stroke': [
+      'toggle-switch-stroke-off',
+      'control-strong-stroke-color-default',
+      'control-strong-stroke-color-default',
+      'control-strong-stroke-color-default',
+      'control-strong-stroke-color-disabled',
+    ],
+    '--_on-fill': [
+      'toggle-switch-fill-on',
+      'accent-fill-color-default',
+      'accent-fill-color-secondary',
+      'accent-fill-color-tertiary',
+      'accent-fill-color-disabled',
+    ],
+    '--_knob': [
+      'toggle-switch-knob-fill-off',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-disabled',
+    ],
+    '--_area-bg': ['toggle-switch-container-background', 'subtle-fill-color-transparent'],
+    '--_fg': ['toggle-switch-content-foreground', 'text-fill-color-primary', '', '', 'text-fill-color-disabled'],
+  })}
+  ${states(hostStates('[checked]'), {
+    '--_knob': [
+      'toggle-switch-knob-fill-on',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-disabled',
+    ],
+  })}
   :host(:hover:not(:disabled)) {
-    --_off-fill: var(--win-control-alt-fill-color-tertiary);
-    --_on-fill: var(--win-accent-fill-color-secondary);
     --_knob-w: 14px;
     --_knob-h: 14px;
     --_knob-cx: var(--_switch-knob-hover, 9.5px);
   }
   :host(:active:not(:disabled)),
   :host(:state(pressed):not(:disabled)) {
-    --_off-fill: var(--win-control-alt-fill-color-quarternary);
-    --_on-fill: var(--win-accent-fill-color-tertiary);
     --_knob-w: 17px;
     --_knob-h: 14px;
     --_knob-cx: 11.5px;
   }
-  :host(:disabled) {
-    --_off-fill: var(--win-control-alt-fill-color-disabled);
-    --_off-stroke: var(--win-control-strong-stroke-color-disabled);
-    --_on-fill: var(--win-accent-fill-color-disabled);
-    --_knob: var(--win-text-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-  }
 
   :host([checked]) {
-    --_knob: var(--win-text-on-accent-fill-color-primary);
     --_off-opacity: 0;
     --_on-opacity: 1;
     --_knob-cx: var(--_switch-knob-on, 9.5px);
@@ -183,9 +213,6 @@ export const toggleSwitchStyles = css`
   :host([checked]:active:not(:disabled)),
   :host([checked]:state(pressed):not(:disabled)) {
     --_knob-cx: 8.5px;
-  }
-  :host([checked]:disabled) {
-    --_knob: var(--win-text-on-accent-fill-color-disabled);
   }
 
   /* Only the Off -> On direction animates opacity and the knob brush. */
@@ -218,7 +245,7 @@ export const toggleSwitchStyles = css`
     .knob {
       forced-color-adjust: none;
     }
-    :host {
+    .track {
       --_off-fill: ButtonFace;
       --_off-stroke: ButtonText;
       --_on-fill: Highlight;
@@ -226,22 +253,22 @@ export const toggleSwitchStyles = css`
       --_on-stroke-width: 1px;
       --_knob: ButtonText;
     }
-    :host(:hover:not(:disabled)) {
+    :host(:hover:not(:disabled)) .track {
       --_off-fill: HighlightText;
       --_off-stroke: Highlight;
       --_on-fill: ButtonFace;
       --_on-stroke: ButtonText;
     }
-    :host(:hover:not(:disabled):not([checked])) {
+    :host(:hover:not(:disabled):not([checked])) .track {
       --_knob: Highlight;
     }
-    :host([checked]) {
+    :host([checked]) .track {
       --_knob: HighlightText;
     }
-    :host([checked]:hover:not(:disabled)) {
+    :host([checked]:hover:not(:disabled)) .track {
       --_knob: ButtonText;
     }
-    :host(:disabled) {
+    :host(:disabled) .track {
       --_off-fill: Canvas;
       --_off-stroke: GrayText;
       --_on-fill: Canvas;

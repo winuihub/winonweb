@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { userEvent } from 'vitest/browser';
-import { cleanup, fixture, internals, part, rgba, settle, shadow, tokenValue, wait } from './helpers.js';
+import { cdp, userEvent } from 'vitest/browser';
+import * as components from '../src/index.js';
+import { cleanup, fixture, internals, isChromium, part, rgba, settle, shadow, tokenValue, wait } from './helpers.js';
 
 afterEach(cleanup);
 
@@ -189,5 +190,102 @@ describe('restyling by the names of WinUI', () => {
     expect(color(shadow(one, '.row'), 'backgroundColor')).toEqual(LIME);
     expect(color(shadow(two, '.row'), 'color')).toEqual(RED);
     expect(rgba(getComputedStyle(shadow(view, '.root'), '::before').backgroundColor)).toEqual(BLUE);
+  });
+
+  /** [markup with STYLE, name, where it shows, as what] */
+  type Row = readonly [markup: string, name: string, selector: string, property?: string, pseudo?: string];
+  const BG = 'background-color';
+  const rows: Row[] = [
+    ['<win-checkbox checked STYLE>T</win-checkbox>', 'check-box-check-background-stroke-checked', '.box', 'border-top-color'],
+    ['<win-checkbox STYLE>T</win-checkbox>', 'check-box-check-background-stroke-unchecked', '.box', 'border-top-color'],
+    ['<win-checkbox disabled STYLE>T</win-checkbox>', 'check-box-foreground-unchecked-disabled', '.base'],
+    ['<win-radio-button STYLE>T</win-radio-button>', 'radio-button-foreground', '.base'],
+    ['<win-toggle-switch checked STYLE></win-toggle-switch>', 'toggle-switch-fill-on', '.track', BG, '::after'],
+    ['<win-toggle-switch disabled header="H" STYLE></win-toggle-switch>', 'toggle-switch-header-foreground-disabled', '.header'],
+    ['<win-combo-box header="H" STYLE></win-combo-box>', 'combo-box-background', '.base', BG],
+    ['<win-combo-box disabled STYLE></win-combo-box>', 'combo-box-background-disabled', '.base', BG],
+    ['<win-info-badge value="3" STYLE></win-info-badge>', 'info-badge-foreground', '.badge'],
+    ['<win-info-bar open severity="error" heading="H" STYLE>T</win-info-bar>', 'info-bar-error-severity-background-brush', '.base', BG],
+    ['<win-info-bar open severity="warning" heading="H" STYLE>T</win-info-bar>', 'info-bar-title-foreground', '.title'],
+    ['<win-progress-bar value="40" paused STYLE></win-progress-bar>', 'progress-bar-paused-foreground-color', '.indicator', BG],
+    ['<win-calendar-view STYLE></win-calendar-view>', 'calendar-view-background', '.base', BG],
+    ['<win-calendar-view STYLE></win-calendar-view>', 'calendar-view-today-background', '.cell.today .item', BG],
+    ['<win-calendar-view disabled STYLE></win-calendar-view>', 'calendar-view-week-day-foreground-disabled', '.weekdays .name'],
+    ['<win-segmented STYLE></win-segmented>', 'segmented-background', ':host', BG, '::before'],
+    ['<win-settings-card header="H" STYLE></win-settings-card>', 'settings-card-background', '.root', BG],
+    ['<win-app-bar-toggle-button label="L" checked STYLE></win-app-bar-toggle-button>', 'app-bar-toggle-button-foreground-checked', ':host'],
+  ];
+  for (const [markup, name, selector, property = 'color', pseudo] of rows) it(`${markup.replace(' STYLE', '')}: ${name}`, async () => {
+    const read = async (style: string) => {
+      const el = await fixture(markup.replace('STYLE', `style="${still} ${style}"`));
+      await wait(50);
+      const where = selector === ':host' ? el : shadow(el, selector);
+      return rgba(getComputedStyle(where, pseudo).getPropertyValue(property));
+    };
+    expect(await read('')).not.toEqual(RED);
+    expect(await read(`--win-${name}: #f00`)).toEqual(RED);
+  });
+
+  it('win-tab-view: a close button follows its tab, and has colors of its own under the pointer', async () => {
+    const style = names({
+      'tab-view-item-header-selected-close-button-foreground': '#0f0',
+      'tab-view-item-header-pointer-over-close-button-foreground': '#00f',
+      'tab-view-item-header-close-button-foreground-pointer-over': '#f00',
+    });
+    const el = await fixture(`<win-tab-view style="width: 600px; ${still} ${style}">
+      <win-tab-view-item header="One" selected>1</win-tab-view-item><win-tab-view-item header="Two">2</win-tab-view-item>
+    </win-tab-view>`);
+    const [one, two] = [...el.shadowRoot!.querySelectorAll('.close')];
+    const color = (close: Element) => rgba(getComputedStyle(close).color);
+    expect(color(one)).toEqual(LIME);
+    expect(color(two)).not.toEqual(BLUE);
+    await userEvent.hover(two.closest('.item')!.querySelector('.tab')!);
+    expect(color(two)).toEqual(BLUE);
+    await userEvent.hover(two);
+    expect(color(two)).toEqual(RED);
+    await userEvent.unhover(two);
+  });
+
+  it('win-breadcrumb-bar: the names of its menu are not those of a MenuFlyout', async () => {
+    const style = names({ 'breadcrumb-bar-foreground-brush': '#f00', 'menu-flyout-item-foreground': '#0f0' });
+    const el = await fixture(`<win-breadcrumb-bar style="width: 120px; ${style}">
+      ${['Documents', 'Pictures', 'Holidays', 'Summer'].map((n) => `<win-breadcrumb-bar-item>${n}</win-breadcrumb-bar-item>`).join('')}
+    </win-breadcrumb-bar>`);
+    await wait(100);
+    shadow(el, '.more .button').click();
+    await wait(100);
+    const item = el.shadowRoot!.querySelector('.menu win-menu-flyout-item')!;
+    expect(rgba(getComputedStyle(part(item, 'base')).color)).toEqual(RED);
+  });
+
+  // Chrome can be asked for high contrast. The rule is the same in every browser.
+  it.runIf(isChromium)('high contrast uses none of the names, on any control', async () => {
+    const session = cdp() as unknown as { send(method: string, params: object): Promise<unknown> };
+    const tags = Object.values(components).flatMap((c) => {
+      const tag = typeof c === 'function' && c.prototype instanceof HTMLElement && customElements.getName(c as CustomElementConstructor);
+      return tag ? [{ tag, css: (c as typeof components.WinButton).elementStyles.map((s) => (s as { cssText: string }).cssText).join('') }] : [];
+    });
+    expect(tags.length).toBeGreaterThan(35);
+    const red = [...new Set(tags.flatMap(({ css }) => [...css.matchAll(/(--win-[\w-]+): initial !important/g)].map((m) => m[1])))];
+    expect(red.length).toBeGreaterThan(700);
+
+    const all = (root: ParentNode): Element[] => [...root.querySelectorAll('*')].flatMap((el) => [el, ...(el.shadowRoot ? all(el.shadowRoot) : [])]);
+    const page = await fixture(`<div style="${red.map((n) => `${n}: rgb(255, 0, 1)`).join(';')}">
+      ${tags.flatMap(({ tag }) => ['', 'checked selected open', 'disabled'].map((more) => (/dialog|flyout$|tip$/.test(tag) && more ? '' : `<${tag} ${more} header="H" heading="H">T</${tag}>`))).join('')}
+    </div>`);
+    await wait(100);
+    const colored = () => new Set(all(page).filter((el) => {
+      const s = getComputedStyle(el);
+      return [s.color, s.backgroundColor, s.borderTopColor, s.fill, s.stroke].includes('rgb(255, 0, 1)');
+    }).map((el) => ((el.getRootNode() as ShadowRoot).host ?? el).localName));
+    expect(colored().size).toBeGreaterThan(25);
+    await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
+    try {
+      await wait(400);
+      expect(matchMedia('(forced-colors: active)').matches).toBe(true);
+      expect([...colored()]).toEqual([]);
+    } finally {
+      await session.send('Emulation.setEmulatedMedia', { features: [] });
+    }
   });
 });

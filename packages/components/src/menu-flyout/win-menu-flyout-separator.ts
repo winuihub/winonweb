@@ -1,4 +1,5 @@
 import { css, html } from 'lit';
+import { brush } from '../base/brushes.js';
 import { WinElement } from '../base/win-element.js';
 
 /**
@@ -21,7 +22,7 @@ export class WinMenuFlyoutSeparator extends WinElement {
       }
       .line {
         height: 1px;
-        background-color: var(--win-divider-stroke-color-default);
+        background-color: ${brush('menu-flyout-separator-background', 'divider-stroke-color-default')};
       }
       @media (forced-colors: active) {
         .line {

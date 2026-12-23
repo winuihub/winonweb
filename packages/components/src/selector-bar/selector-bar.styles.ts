@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 
 /**
  * WinUI DefaultSelectorBarStyle (generic.xaml, WinAppSDK WinUI 2.3.9): the items in a row,
@@ -41,8 +42,8 @@ export const selectorBarStyles = css`
  */
 export const selectorBarItemStyles = css`
   :host {
-    --_fg: var(--win-text-fill-color-primary);
-    --_pill: var(--win-accent-fill-color-default);
+    --_fg: ${brush('selector-bar-item-foreground', 'text-fill-color-primary')};
+    --_pill: ${brush('selector-bar-item-pill-fill', 'accent-fill-color-default')};
     display: block;
     position: relative;
     flex: none;
@@ -95,35 +96,40 @@ export const selectorBarItemStyles = css`
     inset-inline-end: 3px;
   }
 
-  :host(:hover) .enabled,
-  :host(:active) .enabled {
-    --_fg: var(--win-text-fill-color-secondary);
+  :host([selected]) .layout {
+    --_fg: ${brush('selector-bar-item-foreground-selected', 'text-fill-color-primary')};
   }
-  :host(:not([selected]):active) .enabled {
-    --_fg: var(--win-text-fill-color-tertiary);
+  :host(:hover) .enabled.enabled,
+  :host(:active) .enabled.enabled {
+    --_fg: ${brush('selector-bar-item-foreground-pointer-over', 'text-fill-color-secondary')};
+  }
+  :host(:not([selected]):active) .enabled.enabled {
+    --_fg: ${brush('selector-bar-item-foreground-pressed', 'text-fill-color-tertiary')};
   }
   .disabled {
-    --_pill: var(--win-accent-fill-color-disabled);
+    --_pill: ${brush('selector-bar-item-disabled-pill-fill', 'accent-fill-color-disabled')};
   }
   :host(:not([selected])) .disabled {
-    --_fg: var(--win-text-fill-color-disabled);
+    --_fg: ${brush('selector-bar-item-foreground-disabled', 'text-fill-color-disabled')};
   }
 
   /* WinUI's HighContrast dictionary. It gives a disabled item's pill the color of the window,
      which hides it: GrayText instead. */
   @media (forced-colors: active) {
-    .layout {
+    .layout,
+    :host([selected]) .layout {
       forced-color-adjust: none;
       --_fg: ButtonText;
       --_pill: Highlight;
     }
-    :host(:hover) .enabled,
-    :host(:active) .enabled,
-    :host(:not([selected]):active) .enabled,
+    :host(:hover) .enabled.enabled,
+    :host(:active) .enabled.enabled,
+    :host(:not([selected]):active) .enabled.enabled,
     :host(:not([selected])) .disabled {
       --_fg: GrayText;
     }
-    .disabled {
+    .layout.disabled,
+    :host([selected]) .layout.disabled {
       --_pill: GrayText;
     }
   }

@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 
 /**
  * WinUI InfoBadge (generic.xaml, WinAppSDK WinUI 2.3.9, and InfoBadge.cpp):
@@ -24,8 +25,8 @@ export const infoBadgeStyles = css`
   }
 
   .badge {
-    --_bg: var(--win-accent-fill-color-default);
-    --_fg: var(--win-text-on-accent-fill-color-primary);
+    --_bg: ${brush('info-badge-background', 'accent-fill-color-default')};
+    --_fg: ${brush('info-badge-foreground', 'text-on-accent-fill-color-primary')};
     display: flex;
     justify-content: center;
     width: max-content;

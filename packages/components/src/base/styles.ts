@@ -113,9 +113,9 @@ export function strokedRadius(token: 'control' | 'overlay'): CSSResult {
  * the page show through and not the shadow. The popup needs a margin as wide as the ring, `--_border`, and
  * `border-radius: innerRadius('overlay')`.
  */
-export const popupRing = unsafeCSS(
-  '0 0 0 var(--_border) var(--win-surface-stroke-color-flyout), 0 8px 10px var(--_border) var(--win-shadow-color-flyout)',
-);
+export function popupRing(border: CSSResult): CSSResult {
+  return unsafeCSS(`0 0 0 var(--_border) ${border}, 0 8px 10px var(--_border) var(--win-shadow-color-flyout)`);
+}
 
 /** The corner radius inside a border: WinUI centres CornerRadius on the stroke (see `strokedRadius`). */
 export function innerRadius(token: 'control' | 'overlay'): CSSResult {

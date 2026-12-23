@@ -17,7 +17,7 @@ const tokens = new Set(Object.values(cssNames));
 const NAMED = /var\((--win-[\w-]+),\s*((?:[^()]|\((?:[^()]|\([^()]*\))*\))+)\)/g;
 /** `--win-button-background-pointer-over` is WinUI's ButtonBackgroundPointerOver. */
 const key = (name) => name.replace('--win-', '').replace(/(?:^|-)(\w)/g, (_, letter) => letter.toUpperCase());
-const BRUSH = /(?:Background|Foreground|BorderBrush|HighlightColor)/;
+const BRUSH = /(?:Background|Foreground|Brush|HighlightColor|Fill|Stroke|Chevron|Separator|TopOverlay)/;
 
 for (const module of manifest.modules) {
   for (const d of module.declarations ?? []) {

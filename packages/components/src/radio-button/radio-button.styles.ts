@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, hostStates, states } from '../base/brushes.js';
 import { halfStrokeFillEllipse } from '../base/styles.js';
 
 /**
@@ -29,12 +30,8 @@ export const radioButtonStyles = css`
     vertical-align: middle;
     min-width: 120px;
 
-    --_fill: var(--win-control-alt-fill-color-secondary);
-    --_stroke: var(--win-control-strong-stroke-color-default);
-    --_dot: var(--win-text-on-accent-fill-color-primary);
     --_dot-stroke: var(--win-accent-control-elevation-border-color);
     --_dot-stroke-bottom: var(--win-accent-control-elevation-border-color-bottom);
-    --_fg: var(--win-text-fill-color-primary);
   }
 
   .base {
@@ -42,6 +39,7 @@ export const radioButtonStyles = css`
     display: flex;
     align-items: flex-start;
     min-height: var(--win-control-min-height);
+    background-color: var(--_base-bg);
     color: var(--_fg);
   }
 
@@ -104,16 +102,43 @@ export const radioButtonStyles = css`
     display: none;
   }
 
-  /* --- Unchecked ------------------------------------------------------------- */
+  /* --- States ---------------------------------------------------------------- */
 
-  :host(:hover:not(:disabled)) {
-    --_fill: var(--win-control-alt-fill-color-tertiary);
-  }
-  :host(:active:not(:disabled)),
-  :host(:state(pressed):not(:disabled)) {
-    --_fill: var(--win-control-alt-fill-color-quarternary);
-    --_stroke: var(--win-control-strong-stroke-color-disabled);
-  }
+  ${states(hostStates(), {
+    '--_base-bg': ['radio-button-background', 'control-fill-color-transparent'],
+    '--_fg': ['radio-button-foreground', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-disabled'],
+    '--_dot': ['radio-button-check-glyph-fill', 'text-on-accent-fill-color-primary'],
+    '--_fill': [
+      'radio-button-outer-ellipse-fill',
+      'control-alt-fill-color-secondary',
+      'control-alt-fill-color-tertiary',
+      'control-alt-fill-color-quarternary',
+      'control-alt-fill-color-disabled',
+    ],
+    '--_stroke': [
+      'radio-button-outer-ellipse-stroke',
+      'control-strong-stroke-color-default',
+      'control-strong-stroke-color-default',
+      'control-strong-stroke-color-disabled',
+      'control-strong-stroke-color-disabled',
+    ],
+  })}
+  ${states(hostStates('[checked]'), {
+    '--_fill': [
+      'radio-button-outer-ellipse-checked-fill',
+      'accent-fill-color-default',
+      'accent-fill-color-secondary',
+      'accent-fill-color-tertiary',
+      'accent-fill-color-disabled',
+    ],
+    '--_stroke': [
+      'radio-button-outer-ellipse-checked-stroke',
+      'accent-fill-color-default',
+      'accent-fill-color-secondary',
+      'accent-fill-color-tertiary',
+      'accent-fill-color-disabled',
+    ],
+  })}
   :host(:not([checked]):active:not(:disabled)) .pressed-dot,
   :host(:not([checked]):state(pressed):not(:disabled)) .pressed-dot {
     opacity: 1;
@@ -123,32 +148,8 @@ export const radioButtonStyles = css`
       width var(--win-duration-fast) var(--win-easing-fast-out-slow-in),
       height var(--win-duration-fast) var(--win-easing-fast-out-slow-in);
   }
-  :host(:disabled) {
-    --_fill: var(--win-control-alt-fill-color-disabled);
-    --_stroke: var(--win-control-strong-stroke-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-  }
-
-  /* --- Checked --------------------------------------------------------------- */
-
-  :host([checked]) {
-    --_fill: var(--win-accent-fill-color-default);
-    --_stroke: var(--_fill);
-  }
   :host([checked]) .dot {
     opacity: 1;
-  }
-  :host([checked]:hover:not(:disabled)) {
-    --_fill: var(--win-accent-fill-color-secondary);
-  }
-  :host([checked]:active:not(:disabled)),
-  :host([checked]:state(pressed):not(:disabled)) {
-    --_fill: var(--win-accent-fill-color-tertiary);
-    --_stroke: var(--_fill);
-  }
-  :host([checked]:disabled) {
-    --_fill: var(--win-accent-fill-color-disabled);
-    --_stroke: var(--_fill);
   }
 
   /* Dot size per CommonStates; no transition back to Normal. */
@@ -236,14 +237,14 @@ export const radioGroupStyles = css`
      20px, so 7px keeps the options where WinUI puts them (the line-box rule). */
   .header {
     margin: 0 0 calc(var(--win-space-8) - 1px);
-    color: var(--win-text-fill-color-primary);
+    color: ${brush('radio-buttons-header-foreground', 'text-fill-color-primary')};
   }
   .header[hidden] {
     display: none;
   }
   /* RadioButtonsHeaderForegroundDisabled, when the group sits in a disabled <fieldset>. */
   :host(:state(disabled)) .header {
-    color: var(--win-text-fill-color-disabled);
+    color: ${brush('radio-buttons-header-foreground-disabled', 'text-fill-color-disabled')};
   }
 
   /* With an indefinite width, 1fr columns all resolve to the widest item: uniform to largest. */

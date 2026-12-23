@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -32,23 +33,27 @@ export const infoBarStyles = css`
   :host {
     display: block;
     position: relative;
-    --_bg: var(--win-system-fill-color-attention-background);
-    --_icon-bg: var(--win-system-fill-color-attention);
+    --_bg: ${brush('info-bar-informational-severity-background-brush', 'system-fill-color-attention-background')};
+    --_icon-bg: ${brush('info-bar-informational-severity-icon-background', 'system-fill-color-attention')};
+    --_icon-fg: ${brush('info-bar-informational-severity-icon-foreground', 'text-fill-color-inverse')};
   }
   :host(:not([open])) {
     display: none;
   }
   :host([severity='success']) {
-    --_bg: var(--win-system-fill-color-success-background);
-    --_icon-bg: var(--win-system-fill-color-success);
+    --_bg: ${brush('info-bar-success-severity-background-brush', 'system-fill-color-success-background')};
+    --_icon-bg: ${brush('info-bar-success-severity-icon-background', 'system-fill-color-success')};
+    --_icon-fg: ${brush('info-bar-success-severity-icon-foreground', 'text-fill-color-inverse')};
   }
   :host([severity='warning']) {
-    --_bg: var(--win-system-fill-color-caution-background);
-    --_icon-bg: var(--win-system-fill-color-caution);
+    --_bg: ${brush('info-bar-warning-severity-background-brush', 'system-fill-color-caution-background')};
+    --_icon-bg: ${brush('info-bar-warning-severity-icon-background', 'system-fill-color-caution')};
+    --_icon-fg: ${brush('info-bar-warning-severity-icon-foreground', 'text-fill-color-inverse')};
   }
   :host([severity='error']) {
-    --_bg: var(--win-system-fill-color-critical-background);
-    --_icon-bg: var(--win-system-fill-color-critical);
+    --_bg: ${brush('info-bar-error-severity-background-brush', 'system-fill-color-critical-background')};
+    --_icon-bg: ${brush('info-bar-error-severity-icon-background', 'system-fill-color-critical')};
+    --_icon-fg: ${brush('info-bar-error-severity-icon-foreground', 'text-fill-color-inverse')};
   }
 
   .base {
@@ -57,7 +62,7 @@ export const infoBarStyles = css`
     grid-template-rows: auto auto;
     min-height: calc(48px + 2 * var(--win-stroke-width-default));
     padding-left: 16px;
-    border: var(--win-stroke-width-default) solid var(--win-card-stroke-color-default);
+    border: var(--win-stroke-width-default) solid ${brush('info-bar-border-brush', 'card-stroke-color-default')};
     border-radius: ${strokedRadius('control')};
     background: var(--_bg) padding-box;
     color: var(--win-text-fill-color-primary);
@@ -96,7 +101,7 @@ export const infoBarStyles = css`
     color: var(--_icon-bg);
   }
   .icon-glyph {
-    color: var(--win-text-fill-color-inverse);
+    color: var(--_icon-fg);
   }
   /* A custom icon: a 16px box, the template's Viewbox MaxWidth/MaxHeight 16. */
   .icon-custom {
@@ -134,9 +139,11 @@ export const infoBarStyles = css`
     top: 0.5px;
   }
   .title {
+    color: ${brush('info-bar-title-foreground', 'text-fill-color-primary')};
     font-weight: var(--win-font-weight-semibold);
   }
   .message {
+    color: ${brush('info-bar-message-foreground', 'text-fill-color-primary')};
     overflow-wrap: break-word;
   }
 
@@ -298,6 +305,10 @@ export const infoBarStyles = css`
       forced-color-adjust: none;
       background: Canvas;
       border: 2px solid CanvasText;
+      color: CanvasText;
+    }
+    .title,
+    .message {
       color: CanvasText;
     }
     .icon-bg {

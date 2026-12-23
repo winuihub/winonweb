@@ -60,7 +60,7 @@ const at = (hour: number, minute = 0): Date => new Date(Date.UTC(2026, 0, 1, hou
 export class WinTimePicker extends WinPickerBase {
   static override styles = [
     WinElement.styles,
-    ...pickerStyles,
+    ...pickerStyles('time-picker'),
     css`
       :host {
         min-width: 242px;

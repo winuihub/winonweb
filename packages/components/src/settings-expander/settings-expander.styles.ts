@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { CONTROL_ELEVATION, brush, states } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -27,13 +28,8 @@ export const settingsExpanderStyles = css`
     min-width: 148px;
     isolation: isolate;
 
-    --_bg: var(--win-card-background-fill-color-default);
-    --_fg: var(--win-text-fill-color-primary);
     --_description-fg: var(--win-text-fill-color-secondary);
-    --_border-top: var(--win-card-stroke-color-default);
-    --_border-side: var(--win-card-stroke-color-default);
-    --_border-bottom: var(--win-card-stroke-color-default);
-    --_content-border: var(--win-card-stroke-color-default);
+    --_content-border: ${brush('expander-content-border-brush', 'card-stroke-color-default')};
     --_r: ${strokedRadius('control')};
   }
 
@@ -51,7 +47,8 @@ export const settingsExpanderStyles = css`
     touch-action: manipulation;
   }
   .expanded > .toggle {
-    --_bg: var(--win-control-fill-color-default);
+    /* The Checked states of the toolkit's header leave it a ToggleButton's own background. */
+    --_bg: ${brush('toggle-button-background', 'control-fill-color-default')};
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }
@@ -74,7 +71,7 @@ export const settingsExpanderStyles = css`
     width: 32px;
     height: 32px;
     margin-inline-end: 8px;
-    color: var(--_fg);
+    color: var(--_chevron);
   }
   .chevron {
     display: block;
@@ -150,28 +147,28 @@ export const settingsExpanderStyles = css`
 
   /* --- States ------------------------------------------------------------------ */
 
-  .toggle:hover {
-    --_bg: var(--win-control-fill-color-secondary);
-    --_border-top: var(--win-control-elevation-border-color-top);
-    --_border-side: var(--win-control-elevation-border-color);
-    --_border-bottom: var(--win-control-elevation-border-color-bottom);
-  }
-  .expanded > .toggle:hover {
-    --_bg: var(--win-control-fill-color-secondary);
-  }
-  .root > .toggle.pressed {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-  }
+  ${states([':host', '.toggle:hover, .expanded > .toggle:hover', '.root > .toggle.pressed', ':host([disabled]) .root > .toggle'], {
+    '--_bg': [
+      'settings-card-background',
+      'card-background-fill-color-default',
+      'control-fill-color-secondary',
+      'control-fill-color-tertiary',
+      '',
+    ],
+    '--_fg': ['settings-card-foreground', 'text-fill-color-primary', '', '', 'text-fill-color-disabled'],
+    '--_description-fg': ['settings-card-foreground', '', '', '', 'text-fill-color-disabled'],
+    '--_chevron': ['expander-chevron*-foreground', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-primary', ''],
+    '--_border': [
+      'settings-card-border-brush',
+      'card-stroke-color-default',
+      CONTROL_ELEVATION,
+      'control-stroke-color-default',
+      'control-stroke-color-default',
+    ],
+  })}
   :host([disabled]) .root > .toggle {
-    --_bg: var(--win-control-fill-color-default);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_description-fg: var(--win-text-fill-color-disabled);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
+    --_bg: ${brush('toggle-button-background', 'control-fill-color-default')};
+    --_chevron: ${brush('expander-header-disabled-foreground', 'text-fill-color-disabled')};
   }
   :host([disabled]) .icon ::slotted(img) {
     opacity: 0.4;
@@ -182,6 +179,9 @@ export const settingsExpanderStyles = css`
     .toggle,
     .content {
       forced-color-adjust: none;
+    }
+    .chevron-box {
+      color: var(--_fg);
     }
     .root > .toggle,
     .expanded > .toggle {

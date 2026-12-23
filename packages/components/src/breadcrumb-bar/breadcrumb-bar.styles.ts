@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 
 /**
  * WinUI DefaultBreadcrumbBarItemStyle (generic.xaml, WinAppSDK WinUI 2.3.9): what an item and
@@ -34,7 +35,7 @@ export const breadcrumbButtonStyles = css`
   .chevron {
     flex: none;
     padding-inline: 2px;
-    color: var(--win-text-fill-color-primary);
+    color: ${brush('breadcrumb-bar-normal-foreground-brush', 'text-fill-color-primary')};
     font-family: var(--win-font-family-icons);
     font-size: 12px;
     line-height: 12px;
@@ -61,7 +62,7 @@ export const breadcrumbButtonStyles = css`
 export const breadcrumbBarItemStyles = css`
   /* A click beside the text or on the chevron is not a click on the item. */
   :host {
-    --_fg: var(--win-text-fill-color-primary);
+    --_fg: ${brush('breadcrumb-bar-normal-foreground-brush', 'text-fill-color-primary')};
     display: flex;
     align-items: center;
     flex: none;
@@ -90,17 +91,17 @@ export const breadcrumbBarItemStyles = css`
   }
 
   :host(:hover) {
-    --_fg: var(--win-text-fill-color-secondary);
+    --_fg: ${brush('breadcrumb-bar-hover-foreground-brush', 'text-fill-color-secondary')};
   }
   :host(:active),
   :host(:state(pressed)) {
-    --_fg: var(--win-text-fill-color-tertiary);
+    --_fg: ${brush('breadcrumb-bar-pressed-foreground-brush', 'text-fill-color-tertiary')};
   }
   :host(:state(disabled)) {
-    --_fg: var(--win-text-fill-color-disabled);
+    --_fg: ${brush('breadcrumb-bar-disabled-foreground-brush', 'text-fill-color-disabled')};
   }
   :host(:state(last)) {
-    --_fg: var(--win-text-fill-color-primary);
+    --_fg: ${brush('breadcrumb-bar-current-normal-foreground-brush', 'text-fill-color-primary')};
     flex-shrink: 1;
   }
   :host(:state(last)) .focus-ring {
@@ -157,7 +158,7 @@ export const breadcrumbBarStyles = css`
   }
 
   .more {
-    --_fg: var(--win-text-fill-color-primary);
+    --_fg: ${brush('breadcrumb-bar-normal-foreground-brush', 'text-fill-color-primary')};
     display: flex;
     flex: none;
     align-items: center;
@@ -177,13 +178,13 @@ export const breadcrumbBarStyles = css`
     inset-inline-start: 3px;
   }
   .more .button:hover {
-    --_fg: var(--win-text-fill-color-secondary);
+    --_fg: ${brush('breadcrumb-bar-hover-foreground-brush', 'text-fill-color-secondary')};
   }
   .more .button:active {
-    --_fg: var(--win-text-fill-color-tertiary);
+    --_fg: ${brush('breadcrumb-bar-pressed-foreground-brush', 'text-fill-color-tertiary')};
   }
   .more .button:disabled {
-    --_fg: var(--win-text-fill-color-disabled);
+    --_fg: ${brush('breadcrumb-bar-disabled-foreground-brush', 'text-fill-color-disabled')};
   }
   .more .button:focus-visible .focus-ring {
     box-shadow: var(--win-focus-ring);
@@ -205,6 +206,16 @@ export const breadcrumbBarStyles = css`
       win-breadcrumb-slide 367ms cubic-bezier(0.1, 0.9, 0.2, 1),
       win-breadcrumb-pass 150ms,
       win-breadcrumb-fade 83ms linear 83ms backwards;
+  }
+  /* The rows have names of their own in WinUI, and no MenuFlyout's. */
+  .menu {
+    --win-menu-flyout-presenter-border-brush: ${brush('breadcrumb-bar-ellipsis-flyout-presenter-border-brush', 'surface-stroke-color-flyout')};
+    --win-menu-flyout-item-background: ${brush('breadcrumb-bar-ellipsis-drop-down-item-background', 'subtle-fill-color-transparent')};
+    --win-menu-flyout-item-background-pointer-over: ${brush('breadcrumb-bar-ellipsis-drop-down-item-background-pointer-over', 'subtle-fill-color-secondary')};
+    --win-menu-flyout-item-background-pressed: ${brush('breadcrumb-bar-ellipsis-drop-down-item-background-pressed', 'subtle-fill-color-tertiary')};
+    --win-menu-flyout-item-foreground: ${brush('breadcrumb-bar-foreground-brush', 'text-fill-color-primary')};
+    --win-menu-flyout-item-foreground-pointer-over: ${brush('breadcrumb-bar-ellipsis-drop-down-item-foreground-pointer-over', 'text-fill-color-primary')};
+    --win-menu-flyout-item-foreground-pressed: ${brush('breadcrumb-bar-ellipsis-drop-down-item-foreground-pressed', 'text-fill-color-primary')};
   }
   .menu win-menu-flyout-item {
     --_win-menu-ring-inset: 3px 4px;

@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, states } from '../base/brushes.js';
 
 /**
  * WinUI DefaultComboBoxItemStyle (generic.xaml, WinAppSDK WinUI 2.3.9).
@@ -25,14 +26,13 @@ export const comboBoxItemStyles = css`
     position: relative;
     margin: 2px 5px;
     padding: 5px 11px 6px;
-    border: var(--win-stroke-width-default) solid var(--_bg);
+    border: var(--win-stroke-width-default) solid var(--_edge);
     border-radius: 3px;
     background: var(--_bg) padding-box;
     color: var(--_fg);
     white-space: nowrap;
 
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
+    --_edge: transparent;
     --_pill-opacity: 0;
     --_pill-scale: 1;
   }
@@ -50,7 +50,7 @@ export const comboBoxItemStyles = css`
     width: 3px;
     height: 16px;
     border-radius: 1.5px;
-    background-color: var(--win-accent-fill-color-default);
+    background-color: ${brush('combo-box-item-pill-fill-brush', 'accent-fill-color-default')};
     translate: 0 -50%;
     opacity: var(--_pill-opacity);
     scale: 1 var(--_pill-scale);
@@ -62,27 +62,54 @@ export const comboBoxItemStyles = css`
     border-radius: 4px;
   }
 
-  :host(:hover:not([disabled])) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  :host(:active:not([disabled])) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-  }
+  ${states([':host', ':host(:hover:not([disabled]))', ':host(:active:not([disabled]))', ':host([disabled])'], {
+    '--_bg': [
+      'combo-box-item-background',
+      'subtle-fill-color-transparent',
+      'subtle-fill-color-secondary',
+      'subtle-fill-color-tertiary',
+      'subtle-fill-color-disabled',
+    ],
+    '--_edge': ['combo-box-item-border-brush', '', 'subtle-fill-color-secondary', 'subtle-fill-color-tertiary', 'subtle-fill-color-disabled'],
+    '--_fg': [
+      'combo-box-item-foreground',
+      'text-fill-color-primary',
+      'text-fill-color-primary',
+      'text-fill-color-secondary',
+      'text-fill-color-disabled',
+    ],
+  })}
+  ${states(
+    [':host(:state(selected))', ':host(:state(selected):hover:not([disabled]))', ':host(:state(selected):active:not([disabled]))', ':host(:state(selected)[disabled])'],
+    {
+      '--_bg': [
+        'combo-box-item-background-selected',
+        'subtle-fill-color-secondary',
+        'subtle-fill-color-tertiary',
+        'subtle-fill-color-secondary',
+        'subtle-fill-color-secondary',
+      ],
+      '--_edge': [
+        'combo-box-item-border-brush-selected',
+        'subtle-fill-color-secondary',
+        'subtle-fill-color-tertiary',
+        'subtle-fill-color-secondary',
+        'subtle-fill-color-secondary',
+      ],
+      '--_fg': [
+        'combo-box-item-foreground-selected',
+        'text-fill-color-primary',
+        'text-fill-color-primary',
+        'text-fill-color-secondary',
+        'text-fill-color-disabled',
+      ],
+    },
+  )}
   :host(:state(selected)) {
-    --_bg: var(--win-subtle-fill-color-secondary);
     --_pill-opacity: 1;
   }
-  :host(:state(selected):hover:not([disabled])) {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-  }
   :host(:state(selected):active:not([disabled])) {
-    --_bg: var(--win-subtle-fill-color-secondary);
-    --_fg: var(--win-text-fill-color-secondary);
     --_pill-scale: 0.625;
-  }
-  :host([disabled]) {
-    --_fg: var(--win-text-fill-color-disabled);
   }
 
   /* High contrast: WinUI's HighContrast ComboBoxItem brushes. */
@@ -98,12 +125,15 @@ export const comboBoxItemStyles = css`
     }
     :host(:hover:not([disabled])),
     :host(:active:not([disabled])),
-    :host(:state(selected)) {
+    :host(:state(selected)),
+    :host(:state(selected):hover:not([disabled])),
+    :host(:state(selected):active:not([disabled])) {
       --_bg: Highlight;
       --_fg: HighlightText;
       border-color: transparent;
     }
-    :host([disabled]) {
+    :host([disabled]),
+    :host(:state(selected)[disabled]) {
       --_bg: transparent;
       --_fg: GrayText;
     }

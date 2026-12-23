@@ -1,4 +1,5 @@
-import { css } from 'lit';
+import { css, type CSSResult } from 'lit';
+import { CONTROL_ELEVATION, brush, states } from './brushes.js';
 import { strokedRadius } from './styles.js';
 
 /**
@@ -28,7 +29,7 @@ import { strokedRadius } from './styles.js';
  * Accept and Dismiss: a 41 high row under a 1px divider, buttons with Margin 4,4,2,4 and 2,4,4,4, glyphs of
  * 16, SubtleFillColorSecondary on hover and SubtleFillColorTertiary pressed.
  */
-export const pickerStyles = [
+export const pickerStyles = (picker: 'date-picker' | 'time-picker'): CSSResult[] => [
   css`
     /* Not focusRingStyles: the host matches :focus-visible while a column has focus. */
     .focus-ring {
@@ -42,14 +43,6 @@ export const pickerStyles = [
       flex-direction: column;
       vertical-align: top;
       max-width: 456px;
-
-      --_bg: var(--win-control-fill-color-default);
-      --_fg: var(--win-text-fill-color-primary);
-      --_border-top: var(--win-control-elevation-border-color-top);
-      --_border-side: var(--win-control-elevation-border-color);
-      --_border-bottom: var(--win-control-elevation-border-color-bottom);
-      --_spacer: var(--win-control-stroke-color-default);
-      --_header: var(--win-text-fill-color-primary);
     }
 
     .header {
@@ -78,7 +71,7 @@ export const pickerStyles = [
       outline: none;
     }
     .base.empty {
-      --_fg: var(--win-text-fill-color-secondary);
+      --_fg: ${brush(`${picker}-button-foreground-default`, 'text-fill-color-secondary')};
     }
     .base .focus-ring {
       inset: -1px;
@@ -112,26 +105,36 @@ export const pickerStyles = [
 
     /* --- States ---------------------------------------------------------------- */
 
-    :host(:not(:disabled)) .base:hover {
-      --_bg: var(--win-control-fill-color-secondary);
+    ${states([':host', ':host(:not(:disabled)) .base:hover', ':host(:state(pressed):not(:disabled)) .base', ':host(:disabled)'], {
+      '--_bg': [
+        `${picker}-button-background`,
+        'control-fill-color-default',
+        'control-fill-color-secondary',
+        'control-fill-color-tertiary',
+        'control-fill-color-disabled',
+      ],
+      '--_fg': [
+        `${picker}-button-foreground`,
+        'text-fill-color-primary',
+        '',
+        'text-fill-color-secondary',
+        'text-fill-color-disabled',
+      ],
+      '--_border': [
+        `${picker}-button-border-brush`,
+        CONTROL_ELEVATION,
+        CONTROL_ELEVATION,
+        'control-stroke-color-default',
+        'control-stroke-color-default',
+      ],
+      '--_spacer': [`${picker}-spacer-fill`, 'control-stroke-color-default', '', '', 'control-stroke-color-default'],
+      '--_header': [`${picker}-header-foreground`, 'text-fill-color-primary', '', '', 'text-fill-color-disabled'],
+    })}
+    .base:not(.empty):hover {
+      --_fg: ${brush(`${picker}-button-foreground-pointer-over`, 'text-fill-color-primary')};
     }
-    :host(:state(pressed):not(:disabled)) .base {
-      --_bg: var(--win-control-fill-color-tertiary);
-      --_fg: var(--win-text-fill-color-secondary);
-      --_border-top: var(--win-control-stroke-color-default);
-      --_border-side: var(--win-control-stroke-color-default);
-      --_border-bottom: var(--win-control-stroke-color-default);
-    }
-    :host(:disabled) {
-      --_bg: var(--win-control-fill-color-disabled);
-      --_fg: var(--win-text-fill-color-disabled);
-      --_border-top: var(--win-control-stroke-color-default);
-      --_border-side: var(--win-control-stroke-color-default);
-      --_border-bottom: var(--win-control-stroke-color-default);
-      --_header: var(--win-text-fill-color-disabled);
-    }
-    :host(:disabled) .base.empty {
-      --_fg: var(--win-text-fill-color-disabled);
+    :host(:disabled) .base {
+      --_fg: ${brush(`${picker}-button-foreground-disabled`, 'text-fill-color-disabled')};
     }
 
     /* --- Flyout ---------------------------------------------------------------- */
@@ -142,14 +145,14 @@ export const pickerStyles = [
       margin: 0;
       padding: 0;
       overflow: hidden;
-      border: var(--win-stroke-width-default) solid var(--win-surface-stroke-color-flyout);
+      border: var(--win-stroke-width-default) solid ${brush(`${picker}-flyout-presenter-border-brush`, 'surface-stroke-color-flyout')};
       border-radius: ${strokedRadius('control')};
-      background: var(--win-acrylic-background-fill-color-default-fallback) padding-box;
+      background: ${brush(`${picker}-flyout-presenter-background`, 'acrylic-background-fill-color-default-fallback')} padding-box;
       box-shadow: var(--win-elevation-flyout);
-      color: var(--win-text-fill-color-primary);
+      color: ${brush('looping-selector-item-foreground', 'text-fill-color-primary')};
       font: var(--win-type-body);
       z-index: 2147483647;
-      --_step-bg: var(--win-acrylic-background-fill-color-default-fallback);
+      --_step-bg: ${brush('looping-selector-up-down-button-background', 'acrylic-background-fill-color-default-fallback')};
     }
     .popup:not(.open) {
       display: none;
@@ -161,7 +164,7 @@ export const pickerStyles = [
     }
     @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .popup {
-        background-color: var(--win-acrylic-background-fill-color-default);
+        background-color: ${brush(`${picker}-flyout-presenter-background`, 'acrylic-background-fill-color-default')};
         -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
         backdrop-filter: var(--win-acrylic-backdrop-filter);
       }
@@ -191,14 +194,14 @@ export const pickerStyles = [
       top: calc(50% - 20px);
       height: 40px;
       border-radius: var(--win-corner-radius-control);
-      background: var(--win-accent-aa-fill-color-default);
+      background: ${brush(`${picker}-flyout-presenter-highlight-fill`, 'accent-aa-fill-color-default')};
       z-index: 1;
       pointer-events: none;
     }
     .divider {
       flex: none;
       width: 1px;
-      background: var(--win-divider-stroke-color-default);
+      background: ${brush(`${picker}-flyout-presenter-spacer-fill`, 'divider-stroke-color-default')};
       z-index: 3;
     }
 
@@ -219,7 +222,7 @@ export const pickerStyles = [
     }
     .rows.on-accent {
       clip-path: inset(calc(50% - 20px) 0 calc(50% - 20px) 0);
-      color: var(--win-text-on-accent-aa-fill-color-primary);
+      color: ${brush(`${picker}-flyout-presenter-highlight-foreground-color`, 'text-on-accent-aa-fill-color-primary')};
       z-index: 2;
     }
     .row {
@@ -245,11 +248,12 @@ export const pickerStyles = [
       padding-inline-start: 11px;
     }
     .rows:not(.on-accent) .row:hover .content {
-      background: var(--win-subtle-fill-color-secondary);
+      background: ${brush('looping-selector-item-background-pointer-over', 'subtle-fill-color-secondary')};
+      color: ${brush('looping-selector-item-foreground-pointer-over', 'text-fill-color-primary')};
     }
     .rows:not(.on-accent) .row:active .content {
-      background: var(--win-subtle-fill-color-tertiary);
-      color: var(--win-text-fill-color-secondary);
+      background: ${brush('looping-selector-item-background-pressed', 'subtle-fill-color-tertiary')};
+      color: ${brush('looping-selector-item-foreground-pressed', 'text-fill-color-secondary')};
     }
     /* The selected item's SubtleFillColorSecondary, recoloured by the overlay: white or black at its alpha. */
     .on-accent .row.current .content {
@@ -270,7 +274,7 @@ export const pickerStyles = [
       align-items: center;
       justify-content: center;
       background: var(--_step-bg);
-      color: var(--win-text-fill-color-secondary);
+      color: ${brush('looping-selector-up-down-button-foreground', 'text-fill-color-secondary')};
       font: 8px/8px var(--win-font-family-icons);
       z-index: 0;
     }
@@ -286,10 +290,10 @@ export const pickerStyles = [
       }
     }
     .step:hover {
-      color: var(--win-text-fill-color-primary);
+      color: ${brush('looping-selector-up-down-button-foreground-pointer-over', 'text-fill-color-primary')};
     }
     .step.pressed {
-      color: var(--win-text-fill-color-primary);
+      color: ${brush('looping-selector-up-down-button-foreground-pressed', 'text-fill-color-primary')};
       scale: 0.875;
     }
 
@@ -309,7 +313,7 @@ export const pickerStyles = [
       flex: none;
       display: flex;
       height: 41px;
-      border-top: 1px solid var(--win-divider-stroke-color-default);
+      border-top: 1px solid ${brush(`${picker}-flyout-presenter-spacer-fill`, 'divider-stroke-color-default')};
     }
     .action {
       position: relative;
@@ -319,7 +323,7 @@ export const pickerStyles = [
       padding: 0;
       border: none;
       border-radius: var(--win-corner-radius-control);
-      background: var(--win-subtle-fill-color-transparent);
+      background: ${brush('date-time-picker-flyout-button-background', 'subtle-fill-color-transparent')};
       color: var(--win-text-fill-color-primary);
       font: 16px/16px var(--win-font-family-icons);
       outline: none;
@@ -328,10 +332,12 @@ export const pickerStyles = [
       margin-inline: 2px 4px;
     }
     .action:hover {
-      background: var(--win-subtle-fill-color-secondary);
+      background: ${brush('date-time-picker-flyout-button-background-pointer-over', 'subtle-fill-color-secondary')};
+      color: ${brush('date-time-picker-flyout-button-foreground-pointer-over', 'text-fill-color-primary')};
     }
     .action:active {
-      background: var(--win-subtle-fill-color-tertiary);
+      background: ${brush('date-time-picker-flyout-button-background-pressed', 'subtle-fill-color-tertiary')};
+      color: ${brush('date-time-picker-flyout-button-foreground-pressed', 'text-fill-color-primary')};
     }
     .action .focus-ring {
       inset: 3px;

@@ -1,4 +1,5 @@
-import { css } from 'lit';
+import { css, type CSSResult } from 'lit';
+import { brush, states } from '../base/brushes.js';
 import { innerRadius, popupRing, strokedRadius } from '../base/styles.js';
 
 /**
@@ -31,7 +32,7 @@ import { innerRadius, popupRing, strokedRadius } from '../base/styles.js';
  * Check glyph, accelerator and chevron are TextFillColorSecondary at rest; the check glyph
  * turns primary on hover and press.
  */
-export const menuFlyoutItemStyles = css`
+const menuItemBox = css`
   :host {
     display: block;
     position: relative;
@@ -55,12 +56,6 @@ export const menuFlyoutItemStyles = css`
     background-color: var(--_bg);
     color: var(--_fg);
     white-space: nowrap;
-
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
-    --_glyph: var(--win-text-fill-color-secondary);
-    --_check-fg: var(--win-text-fill-color-secondary);
-    --_accel-fg: var(--win-text-fill-color-secondary);
   }
   :host(:state(narrow)) .base {
     padding: 4px 11px 4px;
@@ -157,25 +152,58 @@ export const menuFlyoutItemStyles = css`
     transform: scaleX(-1);
   }
 
-  :host(:hover:not([disabled])) .base {
-    --_bg: var(--win-subtle-fill-color-secondary);
-    --_check-fg: var(--win-text-fill-color-primary);
-  }
-  :host(:state(submenu-open):not([disabled])) .base {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  :host(:state(pressed):not([disabled])) .base {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_check-fg: var(--win-text-fill-color-primary);
-    --_glyph: var(--win-text-fill-color-tertiary);
-  }
-  :host([disabled]) .base {
-    --_fg: var(--win-text-fill-color-disabled);
-    --_glyph: var(--win-text-fill-color-disabled);
-    --_check-fg: var(--win-text-fill-color-disabled);
-    --_accel-fg: var(--win-text-fill-color-disabled);
-  }
+`;
 
+const ITEM_STATES = ['.base', ':host(:hover:not([disabled])) .base', ':host(:state(pressed):not([disabled])) .base', ':host([disabled]) .base'];
+const fill = [
+  'subtle-fill-color-transparent',
+  'subtle-fill-color-secondary',
+  'subtle-fill-color-tertiary',
+  'subtle-fill-color-transparent',
+] as const;
+const text = ['text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-disabled'] as const;
+const accelerator = [
+  'text-fill-color-secondary',
+  'text-fill-color-secondary',
+  'text-fill-color-secondary',
+  'text-fill-color-disabled',
+] as const;
+
+/**
+ * WinUI's toggle and radio items use some of the sub-item's names (for a pressed or disabled one).
+ * Here all that is not a sub-item has the item's, and the check mark follows the text except at rest.
+ */
+const itemStates = css`
+  ${states(ITEM_STATES, {
+    '--_bg': ['menu-flyout-item-background', ...fill],
+    '--_fg': ['menu-flyout-item-foreground', ...text],
+    '--_accel-fg': ['menu-flyout-item-keyboard-accelerator-text-foreground', ...accelerator],
+    '--_check-fg': ['menu-flyout-item-foreground', '', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-disabled'],
+  })}
+  .base {
+    --_check-fg: ${brush('menu-flyout-sub-item-chevron', 'text-fill-color-secondary')};
+  }
+`;
+const subItemStates = css`
+  ${states(ITEM_STATES, {
+    '--_bg': ['menu-flyout-sub-item-background', ...fill],
+    '--_fg': ['menu-flyout-sub-item-foreground', ...text],
+    '--_glyph': [
+      'menu-flyout-sub-item-chevron',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-tertiary',
+      'text-fill-color-disabled',
+    ],
+  })}
+  :host(:state(submenu-open):not([disabled]):not(:state(pressed))) .base {
+    --_bg: ${brush('menu-flyout-sub-item-background-sub-menu-opened', 'subtle-fill-color-secondary')};
+    --_fg: ${brush('menu-flyout-sub-item-foreground-sub-menu-opened', 'text-fill-color-primary')};
+    --_glyph: ${brush('menu-flyout-sub-item-chevron-sub-menu-opened', 'text-fill-color-secondary')};
+  }
+`;
+
+const menuItemForcedColors: CSSResult = css`
   /* High contrast: WinUI's HighContrast MenuFlyoutItem brushes. */
   @media (forced-colors: active) {
     .base {
@@ -187,6 +215,7 @@ export const menuFlyoutItemStyles = css`
       --_accel-fg: CanvasText;
     }
     :host(:hover:not([disabled])) .base,
+    :host(:state(submenu-open):hover:not([disabled]):not(:state(pressed))) .base,
     :host(:state(pressed):not([disabled])) .base {
       --_bg: Highlight;
       --_fg: HighlightText;
@@ -194,7 +223,7 @@ export const menuFlyoutItemStyles = css`
       --_check-fg: HighlightText;
       --_accel-fg: HighlightText;
     }
-    :host(:state(submenu-open):not([disabled]):not(:hover)) .base {
+    :host(:state(submenu-open):not([disabled]):not(:state(pressed)):not(:hover)) .base {
       --_bg: transparent;
       --_fg: Highlight;
       --_glyph: Highlight;
@@ -208,6 +237,9 @@ export const menuFlyoutItemStyles = css`
     }
   }
 `;
+
+export const menuFlyoutItemStyles = [menuItemBox, itemStates, menuItemForcedColors];
+export const menuFlyoutSubItemStyles = [menuItemBox, subItemStates, menuItemForcedColors];
 
 /**
  * WinUI DefaultMenuFlyoutPresenterStyle: the menu surface, shared by the root menu and
@@ -236,8 +268,8 @@ export const menuPopupStyles = css`
     overscroll-behavior: contain;
     border: 0;
     border-radius: ${innerRadius('overlay')};
-    background: var(--win-acrylic-background-fill-color-default-fallback);
-    box-shadow: ${popupRing};
+    background: ${brush('menu-flyout-presenter-background', 'acrylic-background-fill-color-default-fallback')};
+    box-shadow: ${popupRing(brush('menu-flyout-presenter-border-brush', 'surface-stroke-color-flyout'))};
     color: var(--win-text-fill-color-primary);
     font: var(--win-type-body);
     text-align: start;
@@ -258,7 +290,7 @@ export const menuPopupStyles = css`
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .popup {
-      background-color: var(--win-acrylic-background-fill-color-default);
+      background-color: ${brush('menu-flyout-presenter-background', 'acrylic-background-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }

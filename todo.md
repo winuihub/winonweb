@@ -163,8 +163,7 @@ Taken from WinUI's templates and source, not yet compared with the running Galle
 
 What else a WinUI app is made of. The colors, border brushes, type, materials, shadows and the remembered theme are done.
 
-- [ ] Restyling names (WinUI's lightweight styling) for the other controls. The buttons, the text boxes and
-      NavigationView have them: `src/base/brushes.ts`.
+- [x] Restyling names (WinUI's lightweight styling) for every control: `src/base/brushes.ts`
 - [ ] Motion: page transitions, and lists whose items move. To be measured in the Gallery first.
 - [ ] Icons by name, and more of them outside Windows
 - [ ] A title bar, and WinUI's thin scroll bars for a page's own content

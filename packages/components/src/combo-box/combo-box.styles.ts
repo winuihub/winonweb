@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { CONTROL_ELEVATION, brush, states } from '../base/brushes.js';
 import { innerRadius, popupRing, strokedRadius } from '../base/styles.js';
 
 /**
@@ -47,15 +48,6 @@ export const comboBoxStyles = css`
     flex-direction: column;
     vertical-align: top;
     min-width: 64px;
-
-    --_bg: var(--win-control-fill-color-default);
-    --_fg: var(--win-text-fill-color-primary);
-    --_placeholder: var(--win-text-fill-color-secondary);
-    --_glyph: var(--win-text-fill-color-secondary);
-    --_border-top: var(--win-control-elevation-border-color-top);
-    --_border-side: var(--win-control-elevation-border-color);
-    --_border-bottom: var(--win-control-elevation-border-color-bottom);
-    --_header: var(--win-text-fill-color-primary);
   }
 
   .header {
@@ -95,8 +87,8 @@ export const comboBoxStyles = css`
   }
   .base:focus-visible ~ .focus-ring {
     visibility: visible;
-    border-color: var(--win-focus-stroke-color-outer);
-    background: var(--win-control-fill-color-default) padding-box;
+    border-color: ${brush('combo-box-background-border-brush-focused', 'focus-stroke-color-outer')};
+    background: ${brush('combo-box-background-focused', 'control-fill-color-default')} padding-box;
   }
 
   .base {
@@ -153,7 +145,7 @@ export const comboBoxStyles = css`
     width: 3px;
     height: 16px;
     border-radius: 1.5px;
-    background-color: var(--win-accent-fill-color-default);
+    background-color: ${brush('combo-box-item-pill-fill-brush', 'accent-fill-color-default')};
     translate: 0 -50%;
     opacity: 0;
   }
@@ -163,27 +155,38 @@ export const comboBoxStyles = css`
 
   /* --- States ---------------------------------------------------------------- */
 
-  :host(:not(:disabled)) .base:hover {
-    --_bg: var(--win-control-fill-color-secondary);
-  }
-  :host(:state(pressed):not(:disabled)) .base {
-    --_bg: var(--win-control-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-    --_placeholder: var(--win-text-fill-color-tertiary);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-  }
-  :host(:disabled) {
-    --_bg: var(--win-control-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-    --_placeholder: var(--win-text-fill-color-disabled);
-    --_glyph: var(--win-text-fill-color-disabled);
-    --_border-top: var(--win-control-stroke-color-default);
-    --_border-side: var(--win-control-stroke-color-default);
-    --_border-bottom: var(--win-control-stroke-color-default);
-    --_header: var(--win-text-fill-color-disabled);
-  }
+  ${states([':host', ':host(:not(:disabled)) .base:hover', ':host(:state(pressed):not(:disabled)) .base', ':host(:disabled)'], {
+    '--_bg': [
+      'combo-box-background',
+      'control-fill-color-default',
+      'control-fill-color-secondary',
+      'control-fill-color-tertiary',
+      'control-fill-color-disabled',
+    ],
+    '--_fg': [
+      'combo-box-foreground',
+      'text-fill-color-primary',
+      'text-fill-color-primary',
+      'text-fill-color-secondary',
+      'text-fill-color-disabled',
+    ],
+    '--_placeholder': [
+      'combo-box-place-holder-foreground',
+      'text-fill-color-secondary',
+      'text-fill-color-secondary',
+      'text-fill-color-tertiary',
+      'text-fill-color-disabled',
+    ],
+    '--_border': [
+      'combo-box-border-brush',
+      CONTROL_ELEVATION,
+      CONTROL_ELEVATION,
+      'control-stroke-color-default',
+      'control-stroke-color-default',
+    ],
+    '--_glyph': ['combo-box-drop-down-glyph-foreground', 'text-fill-color-secondary', '', '', 'text-fill-color-disabled'],
+    '--_header': ['combo-box-header-foreground', 'text-fill-color-primary', '', '', 'text-fill-color-disabled'],
+  })}
 
   /* --- Editable -------------------------------------------------------------- */
 
@@ -223,7 +226,7 @@ export const comboBoxStyles = css`
     opacity: 0;
   }
   .input::selection {
-    background-color: var(--win-accent-fill-color-selected-text-background);
+    background-color: ${brush('text-control-selection-highlight-color', 'accent-fill-color-selected-text-background')};
     color: var(--win-text-on-accent-fill-color-selected-text);
   }
   :host(:state(editing)) .input {
@@ -248,17 +251,16 @@ export const comboBoxStyles = css`
 
   :host(:state(editing)) .base,
   :host(:state(editing):not(:disabled)) .base:hover {
-    --_bg: var(--win-control-fill-color-input-active);
-    --_fg: var(--win-text-fill-color-primary);
-    --_placeholder: var(--win-text-fill-color-secondary);
-    border-color: var(--win-text-control-elevation-border-color);
+    /* ComboBoxTextBoxStyle: the brushes of a TextBox. */
+    --_bg: ${brush('text-control-background-focused', 'control-fill-color-input-active')};
+    --_fg: ${brush('text-control-foreground-focused', 'text-fill-color-primary')};
+    --_placeholder: ${brush('text-control-placeholder-foreground-focused', 'text-fill-color-secondary')};
+    --_glyph: ${brush('combo-box-editable-drop-down-glyph-foreground', 'text-fill-color-secondary')};
+    --_line: ${brush('text-control-border-brush-focused', 'text-control-elevation-border-color-focused-bottom')};
+    border-color: ${brush('text-control-border-brush-focused', 'text-control-elevation-border-color')};
     border-bottom-color: transparent;
     background:
-      linear-gradient(
-          var(--win-text-control-elevation-border-color-focused-bottom),
-          var(--win-text-control-elevation-border-color-focused-bottom)
-        )
-        0 100% / 100% calc(2 * var(--win-stroke-width-default)) no-repeat border-box,
+      linear-gradient(var(--_line), var(--_line)) 0 100% / 100% calc(2 * var(--win-stroke-width-default)) no-repeat border-box,
       var(--_bg) padding-box;
   }
 
@@ -276,13 +278,13 @@ export const comboBoxStyles = css`
     pointer-events: none;
   }
   :host(:not(:disabled)) .overlay:hover {
-    background-color: var(--win-subtle-fill-color-secondary);
+    background-color: ${brush('combo-box-drop-down-background-pointer-over', 'subtle-fill-color-secondary')};
   }
   :host(:state(overlay-pressed):not(:disabled)) .overlay {
-    background-color: var(--win-subtle-fill-color-tertiary);
+    background-color: ${brush('combo-box-drop-down-background-pointer-pressed', 'subtle-fill-color-tertiary')};
   }
   :host(:state(overlay-pressed):state(editing):not(:disabled)) .overlay {
-    background-color: var(--win-control-alt-fill-color-quarternary);
+    background-color: ${brush('combo-box-focused-drop-down-background-pointer-pressed', 'control-alt-fill-color-quarternary')};
   }
 
   /* The list against the box: the corners where they meet are square. */
@@ -297,7 +299,7 @@ export const comboBoxStyles = css`
   /* WinUI's box covers the first half DIP of the list's border: only half of it shows. */
   .popup.down {
     margin-top: 0;
-    border-top: calc(var(--win-stroke-width-default) / 2) solid var(--win-surface-stroke-color-flyout);
+    border-top: calc(var(--win-stroke-width-default) / 2) solid ${brush('combo-box-drop-down-border-brush', 'surface-stroke-color-flyout')};
     clip-path: inset(0 -32px -32px -32px); /* nor does the shadow lie over the box */
     --_edge-top: 0px;
     border-start-start-radius: 0;
@@ -305,7 +307,7 @@ export const comboBoxStyles = css`
   }
   .popup.up {
     margin-bottom: 0;
-    border-bottom: calc(var(--win-stroke-width-default) / 2) solid var(--win-surface-stroke-color-flyout);
+    border-bottom: calc(var(--win-stroke-width-default) / 2) solid ${brush('combo-box-drop-down-border-brush', 'surface-stroke-color-flyout')};
     clip-path: inset(-32px -32px 0 -32px);
     --_edge-bottom: 0px;
     border-end-start-radius: 0;
@@ -326,9 +328,9 @@ export const comboBoxStyles = css`
     overscroll-behavior: contain;
     border: 0;
     border-radius: ${innerRadius('overlay')};
-    background: var(--win-acrylic-background-fill-color-default-fallback) padding-box;
-    box-shadow: ${popupRing};
-    color: var(--win-text-fill-color-primary);
+    background: ${brush('combo-box-drop-down-background', 'acrylic-in-app-fill-color-default-fallback')} padding-box;
+    box-shadow: ${popupRing(brush('combo-box-drop-down-border-brush', 'surface-stroke-color-flyout'))};
+    color: ${brush('combo-box-drop-down-foreground', 'text-fill-color-primary')};
     font: var(--win-type-body);
     z-index: 2147483647;
   }
@@ -346,7 +348,7 @@ export const comboBoxStyles = css`
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .popup {
-      background-color: var(--win-acrylic-background-fill-color-default);
+      background-color: ${brush('combo-box-drop-down-background', 'acrylic-in-app-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }
@@ -381,6 +383,8 @@ export const comboBoxStyles = css`
     }
     :host(:not(:disabled)) .base:hover {
       --_bg: Canvas;
+      --_fg: ButtonText;
+      --_placeholder: CanvasText;
       --_border-top: Highlight;
       --_border-side: Highlight;
       --_border-bottom: Highlight;
@@ -388,6 +392,7 @@ export const comboBoxStyles = css`
     :host(:state(pressed):not(:disabled)) .base {
       --_bg: ButtonFace;
       --_fg: ButtonText;
+      --_placeholder: CanvasText;
       --_border-top: Highlight;
       --_border-side: Highlight;
       --_border-bottom: Highlight;
@@ -412,6 +417,7 @@ export const comboBoxStyles = css`
       --_bg: ButtonFace;
       --_fg: ButtonText;
       --_placeholder: ButtonText;
+      --_glyph: ButtonText;
       border-color: Highlight;
       background: var(--_bg) padding-box;
       box-shadow: inset 0 0 0 1px Highlight;
@@ -423,7 +429,8 @@ export const comboBoxStyles = css`
     :host(:not(:disabled)) .overlay:hover {
       background-color: Canvas;
     }
-    :host(:state(overlay-pressed):not(:disabled)) .overlay {
+    :host(:state(overlay-pressed):not(:disabled)) .overlay,
+    :host(:state(overlay-pressed):state(editing):not(:disabled)) .overlay {
       background-color: ButtonFace;
     }
     .pill {

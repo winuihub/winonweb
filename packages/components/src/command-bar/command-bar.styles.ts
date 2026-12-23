@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush, states } from '../base/brushes.js';
 import { strokedRadius } from '../base/styles.js';
 
 /**
@@ -33,7 +34,7 @@ export const commandBarStyles = css`
     display: block;
     position: relative;
     height: 48px;
-    color: var(--win-text-fill-color-primary);
+    color: ${brush('command-bar-foreground', 'text-fill-color-primary')};
     --_closed-h: 48px;
     --_open-h: 48px;
   }
@@ -55,7 +56,7 @@ export const commandBarStyles = css`
     height: var(--_closed-h);
     padding-inline-start: 4px;
     border-radius: ${strokedRadius('control')};
-    background-color: var(--win-control-fill-color-transparent);
+    background-color: ${brush('command-bar-background', 'control-fill-color-transparent')};
     overflow: clip;
     transition:
       height var(--win-duration-fast) var(--win-easing-fast-out-slow-in),
@@ -76,11 +77,11 @@ export const commandBarStyles = css`
   }
   /* Open from Compact: the acrylic and the OpenBorder. */
   :host([open]:not([closed-display-mode='minimal']):not([closed-display-mode='hidden'])) .bar {
-    background-color: var(--win-acrylic-in-app-fill-color-default-fallback);
+    background-color: ${brush('command-bar-background-open', 'acrylic-in-app-fill-color-default-fallback')};
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :host([open]:not([closed-display-mode='minimal']):not([closed-display-mode='hidden'])) .bar {
-      background-color: var(--win-acrylic-in-app-fill-color-default);
+      background-color: ${brush('command-bar-background-open', 'acrylic-in-app-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }
@@ -94,7 +95,7 @@ export const commandBarStyles = css`
     pointer-events: none;
   }
   :host([open]:not([closed-display-mode='minimal']):not([closed-display-mode='hidden'])) .bar::after {
-    border-color: var(--win-card-stroke-color-default-solid);
+    border-color: ${brush('command-bar-border-brush-open', 'card-stroke-color-default-solid')};
   }
 
   .content {
@@ -132,8 +133,6 @@ export const commandBarStyles = css`
     outline: none;
     cursor: default;
     -webkit-tap-highlight-color: transparent;
-    --_bg: var(--win-subtle-fill-color-transparent);
-    --_fg: var(--win-text-fill-color-primary);
   }
   :host(:not([open])) .more {
     align-self: start;
@@ -167,17 +166,19 @@ export const commandBarStyles = css`
     font: 20px/20px var(--win-font-family-icons);
     text-align: center;
   }
-  .more:hover {
-    --_bg: var(--win-subtle-fill-color-secondary);
-  }
-  .more:active,
-  .more.pressed {
-    --_bg: var(--win-subtle-fill-color-tertiary);
-    --_fg: var(--win-text-fill-color-secondary);
-  }
+  /* An AppBarButton's brushes, as in WinUI's EllipsisButton. */
+  ${states(['.more', '.more:hover', '.more:active, .more.pressed', '.more:disabled'], {
+    '--_bg': [
+      'app-bar-button-background',
+      'subtle-fill-color-transparent',
+      'subtle-fill-color-secondary',
+      'subtle-fill-color-tertiary',
+      'subtle-fill-color-disabled',
+    ],
+    '--_fg': ['app-bar-button-foreground', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-secondary', ''],
+  })}
   .more:disabled {
-    --_bg: var(--win-subtle-fill-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
+    --_fg: ${brush('command-bar-ellipsis-icon-foreground-disabled', 'text-fill-color-disabled')};
   }
 
   /* CommandBarOverflowPresenter. */
@@ -192,9 +193,9 @@ export const commandBarStyles = css`
     max-height: 50vh;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    border: var(--_border) solid light-dark(#00000024, #0000005c);
+    border: var(--_border) solid var(--win-command-bar-overflow-presenter-border-brush, light-dark(#00000024, #0000005c));
     border-radius: ${strokedRadius('overlay')};
-    background: var(--win-acrylic-in-app-fill-color-default-fallback) padding-box;
+    background: ${brush('command-bar-overflow-presenter-background', 'acrylic-in-app-fill-color-default-fallback')} padding-box;
     box-shadow: var(--win-elevation-flyout);
     color: var(--win-text-fill-color-primary);
     font: var(--win-type-body);
@@ -219,7 +220,7 @@ export const commandBarStyles = css`
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .overflow {
-      background-color: var(--win-acrylic-in-app-fill-color-default);
+      background-color: ${brush('command-bar-overflow-presenter-background', 'acrylic-in-app-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }
@@ -250,12 +251,14 @@ export const commandBarStyles = css`
       background-color: ButtonFace;
       color: ButtonText;
     }
+    :host([open]:not([closed-display-mode='minimal']):not([closed-display-mode='hidden'])) .bar,
     :host([open]) .bar {
       background-color: ButtonFace;
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
     /* CommandBarBorderThicknessOpen is 0 in high contrast; HighContrastBorder (ButtonText) shows instead. */
+    :host([open]:not([closed-display-mode='minimal']):not([closed-display-mode='hidden'])) .bar::after,
     :host([open]) .bar::after {
       border-color: ButtonText;
     }

@@ -243,7 +243,7 @@ function resourceSection(groups: string[]): TemplateResult {
 const restylableSection = (): TemplateResult => html`
   <section class="resource-section">
     <h2>Controls with names</h2>
-    <p>More controls get theirs in later versions. Until then, <code>::part()</code> reaches the parts of every control.</p>
+    <p>For what no name covers, <code>::part()</code> reaches the parts of every control.</p>
     <table class="api-table">
       <thead>
         <tr><th scope="col">Element</th><th scope="col">Names</th></tr>

@@ -1,4 +1,5 @@
-import { css } from 'lit';
+import { css, type CSSResult } from 'lit';
+import { hostStates, states } from '../base/brushes.js';
 import { halfStrokeFill, strokedRadius } from '../base/styles.js';
 
 /**
@@ -23,22 +24,37 @@ import { halfStrokeFill, strokedRadius } from '../base/styles.js';
  *   --win-checkbox-min-width 120px, --win-checkbox-padding 5px 0 0 8px,
  *   --win-checkbox-glyph-size 12px.
  */
+const ACCENT = ['accent-fill-color-default', 'accent-fill-color-secondary', 'accent-fill-color-tertiary'] as const;
+const DISABLED_STROKE = 'control-strong-stroke-color-disabled';
+
+/** Checked and indeterminate look the same, with brushes of their own. */
+const filled = (state: string): CSSResult =>
+  states(hostStates(`[${state}]`), {
+    '--_base-bg': [`check-box-background-${state}`, 'subtle-fill-color-transparent'],
+    '--_fill': [`check-box-check-background-fill-${state}`, ...ACCENT, 'accent-fill-color-disabled'],
+    '--_stroke': [`check-box-check-background-stroke-${state}`, ...ACCENT, DISABLED_STROKE],
+    '--_glyph': [
+      `check-box-check-glyph-foreground-${state}`,
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-secondary',
+      'text-on-accent-fill-color-disabled',
+    ],
+    '--_fg': [`check-box-foreground-${state}`, 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-disabled'],
+  });
+
 export const checkboxStyles = css`
   :host {
     display: inline-block;
     vertical-align: middle;
     min-width: var(--win-checkbox-min-width, 120px);
-
-    --_fill: var(--win-control-alt-fill-color-secondary);
-    --_stroke: var(--win-control-strong-stroke-color-default);
-    --_glyph: var(--win-text-on-accent-fill-color-primary);
-    --_fg: var(--win-text-fill-color-primary);
   }
 
   .base {
     position: relative;
     display: flex;
     min-height: var(--win-control-min-height);
+    background-color: var(--_base-bg);
     color: var(--_fg);
   }
 
@@ -106,47 +122,36 @@ export const checkboxStyles = css`
     display: none;
   }
 
-  /* --- Unchecked ------------------------------------------------------------- */
+  /* --- States ---------------------------------------------------------------- */
 
-  :host(:hover:not(:disabled)) {
-    --_fill: var(--win-control-alt-fill-color-tertiary);
-  }
-  :host(:active:not(:disabled)),
-  :host(:state(pressed):not(:disabled)) {
-    --_fill: var(--win-control-alt-fill-color-quarternary);
-    --_stroke: var(--win-control-strong-stroke-color-disabled);
-  }
-  :host(:disabled) {
-    --_fill: var(--win-control-alt-fill-color-disabled);
-    --_stroke: var(--win-control-strong-stroke-color-disabled);
-    --_fg: var(--win-text-fill-color-disabled);
-  }
-
-  /* --- Checked and indeterminate --------------------------------------------- */
-
-  :host([checked]),
-  :host([indeterminate]) {
-    --_fill: var(--win-accent-fill-color-default);
-    --_stroke: var(--_fill);
-  }
-  :host([checked]:hover:not(:disabled)),
-  :host([indeterminate]:hover:not(:disabled)) {
-    --_fill: var(--win-accent-fill-color-secondary);
-  }
-  :host([checked]:active:not(:disabled)),
-  :host([checked]:state(pressed):not(:disabled)),
-  :host([indeterminate]:active:not(:disabled)),
-  :host([indeterminate]:state(pressed):not(:disabled)) {
-    --_fill: var(--win-accent-fill-color-tertiary);
-    --_stroke: var(--_fill);
-    --_glyph: var(--win-text-on-accent-fill-color-secondary);
-  }
-  :host([checked]:disabled),
-  :host([indeterminate]:disabled) {
-    --_fill: var(--win-accent-fill-color-disabled);
-    --_stroke: var(--win-control-strong-stroke-color-disabled);
-    --_glyph: var(--win-text-on-accent-fill-color-disabled);
-  }
+  ${states(hostStates(), {
+    '--_base-bg': ['check-box-background-unchecked', 'subtle-fill-color-transparent'],
+    '--_fill': [
+      'check-box-check-background-fill-unchecked',
+      'control-alt-fill-color-secondary',
+      'control-alt-fill-color-tertiary',
+      'control-alt-fill-color-quarternary',
+      'control-alt-fill-color-disabled',
+    ],
+    '--_stroke': [
+      'check-box-check-background-stroke-unchecked',
+      'control-strong-stroke-color-default',
+      'control-strong-stroke-color-default',
+      DISABLED_STROKE,
+      DISABLED_STROKE,
+    ],
+    /* Not seen: it is what a check mark fades from. */
+    '--_glyph': [
+      'check-box-check-glyph-foreground-unchecked',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-primary',
+      'text-on-accent-fill-color-disabled',
+    ],
+    '--_fg': ['check-box-foreground-unchecked', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-primary', 'text-fill-color-disabled'],
+  })}
+  ${filled('checked')}
+  ${filled('indeterminate')}
 
   /*
    * High contrast: WinUI's HighContrast brushes fill a checked box with Highlight and

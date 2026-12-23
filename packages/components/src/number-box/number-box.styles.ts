@@ -116,8 +116,8 @@ export const numberBoxStyles = css`
     padding: 6px;
     border: 0;
     border-radius: ${innerRadius('overlay')};
-    background: var(--win-acrylic-background-fill-color-default-fallback);
-    box-shadow: ${popupRing};
+    background: ${brush('number-box-popup-background', 'acrylic-background-fill-color-default-fallback')};
+    box-shadow: ${popupRing(brush('number-box-popup-border-brush', 'surface-stroke-color-flyout'))};
     color: var(--win-text-fill-color-primary);
     z-index: 2147483647;
   }
@@ -126,7 +126,7 @@ export const numberBoxStyles = css`
   }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .popup {
-      background-color: var(--win-acrylic-background-fill-color-default);
+      background-color: ${brush('number-box-popup-background', 'acrylic-background-fill-color-default')};
       -webkit-backdrop-filter: var(--win-acrylic-backdrop-filter);
       backdrop-filter: var(--win-acrylic-backdrop-filter);
     }

@@ -501,6 +501,41 @@ const restyling: Control = {
       `,
     },
     {
+      title: 'Another accent for what is on',
+      html: `
+        <div class="green">
+          <win-checkbox checked>Mail</win-checkbox>
+          <win-toggle-switch checked></win-toggle-switch>
+          <win-slider value="60" aria-label="Volume"></win-slider>
+        </div>
+      `,
+      css: `
+        .green {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 24px;
+          --green: light-dark(#0f7b0f, #6ccb5f);
+          --green-hover: light-dark(#2b8a2b, #62b856);
+          --win-check-box-check-background-fill-checked: var(--green);
+          --win-check-box-check-background-stroke-checked: var(--green);
+          --win-check-box-check-background-fill-checked-pointer-over: var(--green-hover);
+          --win-check-box-check-background-stroke-checked-pointer-over: var(--green-hover);
+          --win-check-box-check-background-fill-checked-pressed: var(--green-hover);
+          --win-check-box-check-background-stroke-checked-pressed: var(--green-hover);
+          --win-toggle-switch-fill-on: var(--green);
+          --win-toggle-switch-fill-on-pointer-over: var(--green-hover);
+          --win-toggle-switch-fill-on-pressed: var(--green-hover);
+          --win-slider-track-value-fill: var(--green);
+          --win-slider-track-value-fill-pointer-over: var(--green);
+          --win-slider-track-value-fill-pressed: var(--green);
+          --win-slider-thumb-background: var(--green);
+          --win-slider-thumb-background-pointer-over: var(--green-hover);
+          --win-slider-thumb-background-pressed: var(--green-hover);
+        }
+      `,
+    },
+    {
       title: 'The navigation of an app',
       html: `
         <win-navigation-view class="app" pane-display-mode="left" open-pane-length="200" back-button="collapsed" no-settings no-pane-toggle>

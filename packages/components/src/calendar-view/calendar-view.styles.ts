@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { brush } from '../base/brushes.js';
 import { transition } from '../base/styles.js';
 
 /**
@@ -23,8 +24,8 @@ export const calendarViewStyles = css`
     width: 100%;
     height: 100%;
     /* InnerBorderEdge: what is behind the calendar shows through its border. */
-    background: var(--win-control-fill-color-input-active) padding-box;
-    border: 1px solid var(--win-control-stroke-color-default);
+    background: ${brush('calendar-view-background', 'control-fill-color-input-active')} padding-box;
+    border: 1px solid ${brush('calendar-view-border-brush', 'control-stroke-color-default')};
     border-radius: var(--_radius);
     overflow: hidden;
   }
@@ -43,8 +44,8 @@ export const calendarViewStyles = css`
     margin: 0;
     border: 1px solid transparent;
     border-radius: var(--win-corner-radius-control);
-    background: var(--win-subtle-fill-color-transparent);
-    color: var(--win-text-fill-color-primary);
+    background: ${brush('calendar-view-navigation-button-background', 'subtle-fill-color-transparent')};
+    color: ${brush('calendar-view-foreground', 'text-fill-color-primary')};
     font: inherit;
     outline: none;
     cursor: default;
@@ -70,23 +71,28 @@ export const calendarViewStyles = css`
     font: 8px/1 var(--win-font-family-icons) !important;
   }
   .header button:hover:not(:disabled) {
-    background: var(--win-subtle-fill-color-secondary);
+    background: ${brush('calendar-view-navigation-button-background-pointer-over', 'subtle-fill-color-secondary')};
   }
   .header button:active:not(:disabled) {
-    background: var(--win-subtle-fill-color-tertiary);
+    background: ${brush('calendar-view-navigation-button-background-pressed', 'subtle-fill-color-tertiary')};
+  }
+  .heading:hover:not(:disabled) {
+    color: ${brush('calendar-view-header-navigation-button-foreground-pointer-over', 'text-fill-color-primary')};
   }
   .heading:active:not(:disabled) {
-    color: var(--win-text-fill-color-secondary);
+    color: ${brush('calendar-view-header-navigation-button-foreground-pressed', 'text-fill-color-secondary')};
   }
-  .nav:hover:not(:disabled),
+  .nav:hover:not(:disabled) {
+    color: ${brush('calendar-view-navigation-button-foreground-pointer-over', 'control-strong-fill-color-default')};
+  }
   .nav:active:not(:disabled) {
-    color: var(--win-control-strong-fill-color-default);
+    color: ${brush('calendar-view-navigation-button-foreground-pressed', 'control-strong-fill-color-default')};
   }
   .heading:disabled {
-    color: var(--win-text-fill-color-disabled);
+    color: ${brush('calendar-view-header-navigation-button-foreground-disabled', 'text-fill-color-disabled')};
   }
   .nav:disabled {
-    color: var(--win-control-strong-fill-color-disabled);
+    color: ${brush('calendar-view-navigation-button-foreground-disabled', 'control-strong-fill-color-disabled')};
   }
   /* The ring's outer edge is 2 outside the button (captured). */
   .header .focus-ring {
@@ -100,7 +106,7 @@ export const calendarViewStyles = css`
   .rule {
     flex: none;
     height: 1px;
-    background: var(--win-control-stroke-color-default);
+    background: ${brush('calendar-view-border-brush', 'control-stroke-color-default')};
   }
 
   /* The views. WinUI lays them out left to right in every flow direction. */
@@ -168,8 +174,8 @@ export const calendarViewStyles = css`
     height: 100%;
     border: 1px solid transparent;
     border-radius: 9999px;
-    color: var(--win-text-fill-color-primary);
-    background-color: var(--win-subtle-fill-color-transparent);
+    color: ${brush('calendar-view-calendar-item-foreground', 'text-fill-color-primary')};
+    background-color: ${brush('calendar-view-calendar-item-background', 'subtle-fill-color-transparent')};
   }
   /* Day: Padding 0,0,0,4 and DayItemMargin 0,3,0,0 around a 14px line. */
   .month .item {
@@ -198,60 +204,66 @@ export const calendarViewStyles = css`
     top: 9.5px;
   }
   .cell.out .item {
-    color: var(--win-text-fill-color-secondary);
+    color: ${brush('calendar-view-out-of-scope-foreground', 'text-fill-color-secondary')};
+    background-color: ${brush('calendar-view-out-of-scope-background', 'subtle-fill-color-transparent')};
   }
   .cell:hover .item {
-    background-color: var(--win-subtle-fill-color-secondary);
+    background-color: ${brush('calendar-view-calendar-item-hover-background', 'subtle-fill-color-secondary')};
   }
   .cell.out:hover .item {
-    color: var(--win-text-fill-color-primary);
+    color: ${brush('calendar-view-out-of-scope-hover-foreground', 'text-fill-color-primary')};
   }
   .cell.pressed .item {
-    background-color: var(--win-subtle-fill-color-tertiary);
-    color: var(--win-text-fill-color-secondary);
+    background-color: ${brush('calendar-view-calendar-item-pressed-background', 'subtle-fill-color-tertiary')};
+    color: ${brush('calendar-view-pressed-foreground', 'text-fill-color-secondary')};
   }
   .cell.out.pressed .item {
-    color: var(--win-text-fill-color-tertiary);
+    color: ${brush('calendar-view-out-of-scope-pressed-foreground', 'text-fill-color-tertiary')};
   }
   .cell.selected .item {
-    border-color: var(--win-accent-fill-color-default);
-    color: var(--win-accent-text-fill-color-primary);
+    border-color: ${brush('calendar-view-selected-border-brush', 'accent-fill-color-default')};
+    color: ${brush('calendar-view-selected-foreground', 'accent-text-fill-color-primary')};
   }
   .cell.selected:hover .item {
-    border-color: var(--win-accent-fill-color-secondary);
+    border-color: ${brush('calendar-view-selected-hover-border-brush', 'accent-fill-color-secondary')};
+  }
+  @media not (forced-colors: active) {
+    .cell.selected:hover:not(.pressed, .today, .out, .blackout) .item {
+      color: ${brush('calendar-view-selected-hover-foreground', 'accent-text-fill-color-primary')};
+    }
   }
   .cell.selected.pressed .item {
-    border-color: var(--win-subtle-fill-color-tertiary);
-    color: var(--win-accent-text-fill-color-tertiary);
+    border-color: ${brush('calendar-view-selected-pressed-border-brush', 'subtle-fill-color-tertiary')};
+    color: ${brush('calendar-view-selected-pressed-foreground', 'accent-text-fill-color-tertiary')};
   }
   .cell.today .item {
     border-color: transparent;
-    background-color: var(--win-accent-fill-color-default);
-    color: var(--win-text-on-accent-fill-color-primary);
+    background-color: ${brush('calendar-view-today-background', 'accent-fill-color-default')};
+    color: ${brush('calendar-view-today-foreground', 'text-on-accent-fill-color-primary')};
   }
   .cell.today:hover .item {
-    background-color: var(--win-accent-fill-color-secondary);
+    background-color: ${brush('calendar-view-today-hover-background', 'accent-fill-color-secondary')};
   }
   .cell.today.pressed .item {
-    background-color: var(--win-accent-fill-color-tertiary);
+    background-color: ${brush('calendar-view-today-pressed-background', 'accent-fill-color-tertiary')};
   }
   /* Today and selected: a 2px ring of TodaySelectedInnerBorderBrush inside the edge. */
   .cell.today.selected .item::before {
     content: '';
     position: absolute;
     inset: 0;
-    border: 2px solid var(--win-text-on-accent-fill-color-primary);
+    border: 2px solid ${brush('calendar-view-today-selected-inner-border-brush', 'text-on-accent-fill-color-primary')};
     border-radius: 9999px;
   }
   /* Blackout: not selectable, struck through (1px, 1.25 times the font size wide). */
   .cell.blackout .item {
-    color: var(--win-text-fill-color-primary);
-    background-color: var(--win-subtle-fill-color-transparent);
+    color: ${brush('calendar-view-blackout-foreground', 'text-fill-color-primary')};
+    background-color: ${brush('calendar-view-blackout-background', 'subtle-fill-color-transparent')};
     border-color: transparent;
   }
   .cell.blackout.today .item {
-    background-color: var(--win-accent-fill-color-tertiary);
-    color: var(--win-text-on-accent-fill-color-primary);
+    background-color: ${brush('calendar-view-today-blackout-background', 'accent-fill-color-tertiary')};
+    color: ${brush('calendar-view-today-blackout-foreground', 'text-on-accent-fill-color-primary')};
   }
   .cell.blackout .text {
     position: relative;
@@ -264,26 +276,28 @@ export const calendarViewStyles = css`
     width: 17.5px;
     height: 1px;
     transform: translate(-50%, 0);
-    background: var(--win-control-strong-stroke-color-default);
+    background: ${brush('calendar-view-blackout-strikethrough-brush', 'control-strong-stroke-color-default')};
   }
   .cell.empty {
     pointer-events: none;
   }
 
   /* Disabled. */
-  :host(:disabled) .weekdays .name,
+  :host(:disabled) .weekdays .name {
+    color: ${brush('calendar-view-week-day-foreground-disabled', 'text-fill-color-disabled')};
+  }
   :host(:disabled) .cell .item,
   :host(:disabled) .cell.out .item {
-    color: var(--win-text-fill-color-disabled);
-    background-color: var(--win-subtle-fill-color-transparent);
+    color: ${brush('calendar-view-disabled-foreground', 'text-fill-color-disabled')};
+    background-color: ${brush('calendar-view-calendar-item-disabled-background', 'subtle-fill-color-transparent')};
   }
   :host(:disabled) .cell.selected .item {
-    border-color: var(--win-accent-fill-color-disabled);
-    color: var(--win-accent-text-fill-color-disabled);
+    border-color: ${brush('calendar-view-selected-disabled-border-brush', 'accent-fill-color-disabled')};
+    color: ${brush('calendar-view-selected-disabled-foreground', 'accent-text-fill-color-disabled')};
   }
   :host(:disabled) .cell.today .item {
-    background-color: var(--win-accent-fill-color-disabled);
-    color: var(--win-text-on-accent-fill-color-primary);
+    background-color: ${brush('calendar-view-today-disabled-background', 'accent-fill-color-disabled')};
+    color: ${brush('calendar-view-today-foreground', 'text-on-accent-fill-color-primary')};
   }
 
   /* FocusVisualMargin -3 on the round item. */
