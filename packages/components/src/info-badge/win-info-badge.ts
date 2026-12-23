@@ -1,6 +1,5 @@
 import { html, nothing, type PropertyDeclarations, type TemplateResult } from 'lit';
 import { LayoutRounding } from '../base/layout-rounding.js';
-import { roundUpWidths } from '../base/layout-round.js';
 import { WinElement } from '../base/win-element.js';
 import { infoBadgeStyles } from './info-badge.styles.js';
 
@@ -69,7 +68,7 @@ export class WinInfoBadge extends WinElement {
   /** Show the icon that WinUI has for the severity (its AttentionIconInfoBadgeStyle and so on). */
   declare severityIcon: boolean;
 
-  #rounding = new LayoutRounding(this, '.badge', () => roundUpWidths([this.renderRoot.querySelector<HTMLElement>('.badge')]));
+  #rounding = new LayoutRounding(this, '.badge', { widths: '.badge' });
 
   constructor() {
     super();

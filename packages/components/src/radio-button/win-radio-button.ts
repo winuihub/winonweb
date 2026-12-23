@@ -1,6 +1,5 @@
 import { html, type PropertyValues } from 'lit';
 import { WinElement, WinFormElement } from '../base/win-element.js';
-import { roundUpHeights } from '../base/layout-round.js';
 import { LayoutRounding } from '../base/layout-rounding.js';
 import { radioButtonStyles } from './radio-button.styles.js';
 
@@ -50,7 +49,7 @@ export class WinRadioButton extends WinFormElement {
 
   constructor() {
     super();
-    new LayoutRounding(this, '.label', () => roundUpHeights([this.renderRoot.querySelector<HTMLElement>('.label')]));
+    new LayoutRounding(this, '.label', { heights: '.label' });
     this.checked = false;
     this.required = false;
     this.value = 'on';

@@ -354,6 +354,15 @@ describe('win-selector-bar', () => {
       expect(window.scrollY).toBe(0);
     });
 
+    it('shows all of the last item when it is selected at first', async () => {
+      const el = await narrow('selected-index="7"');
+      await expect.poll(() => inside(el, 7)).toBe(true);
+      await update(el);
+      const { scrollLeft, scrollWidth, clientWidth } = scroller(el);
+      expect(scrollLeft).toBeCloseTo(scrollWidth - clientWidth, 0);
+      expect(inside(el, 7)).toBe(true);
+    });
+
     it('shows the selected item of a bar that was hidden at first', async () => {
       const box = await fixture(`<div style="width: 250px" hidden><win-selector-bar selected-index="5">${many}</win-selector-bar></div>`);
       await update(box);

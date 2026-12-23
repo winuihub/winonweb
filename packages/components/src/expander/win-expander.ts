@@ -53,7 +53,7 @@ export class WinExpander extends ExpanderBase {
   declare private _headerIsText: boolean;
   declare private _contentIsText: boolean;
 
-  readonly #rounding = new LayoutRounding(this, '.root, .label, .body', () => this.#round());
+  readonly #rounding = new LayoutRounding(this, '.root, .label, .body', { after: () => this.#round() });
 
   constructor() {
     super();

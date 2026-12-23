@@ -46,8 +46,7 @@ export class WinSegmentedItem extends SelectorItemBase {
     return '.root, .text';
   }
 
-  protected override round(): void {
-    super.round();
+  protected override rounded(): void {
     const root = this.renderRoot.querySelector<HTMLElement>('.root')!;
     const icon = root.querySelector<HTMLElement>('.icon')!;
     const text = root.querySelector<HTMLElement>('.text')!;

@@ -112,7 +112,9 @@ LayoutTransformControl (93k).
       menu goes above
 - [ ] CommandBar: AppBarButton's own Flyout, AppBarElementContainer, and access keys
 - [ ] ListView: virtualization (every item is in the page now), dragging to reorder, swiping,
-      and loading more items at the end
+      and loading more items at the end. Up to about 5000 rows of text are fine without it. Loading more is the
+      cheap next step. `content-visibility` is not: it makes scrolling jerky in Firefox and Safari
+- [ ] ListView: removing an item from a list of 3000 takes half a second in Safari (WebKit), and not in the others
 - [ ] ListView: text in items with their own layout, in the header and in the footer is one device
       pixel higher than WinUI's at 2x
 - [ ] SelectorBar, Segmented, ListView and AutoSuggestBox: WinUI's thin scroll bar over a bar or list that

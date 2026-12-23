@@ -38,19 +38,49 @@ export function outerBox(popup: Element): { top: number; width: number; height: 
   return { top: r.top - top, width: r.width + marginX, height: r.height + marginY, marginX, marginY };
 }
 
-function roundUp(elements: Iterable<HTMLElement | null | undefined>, axis: 'minHeight' | 'minWidth'): void {
-  const list = [...elements].filter((el): el is HTMLElement => !!el);
-  for (const el of list) el.style[axis] = '';
-  const sizes = list.map((el) => {
+/** An element, and which of its sizes to round. */
+export type Rounding = [element: HTMLElement, axis: 'minHeight' | 'minWidth'];
+
+/** What is around the elements and scrolled, through shadow trees, with where it is. */
+function scrolledAround(elements: Iterable<Element>): Array<[element: Element, left: number, top: number]> {
+  const seen = new Set<Element>();
+  const scrolled: Array<[Element, number, number]> = [];
+  for (const start of elements) {
+    let el: Element | null = start;
+    while (el && !seen.has(el)) {
+      seen.add(el);
+      if (el.scrollTop || el.scrollLeft) scrolled.push([el, el.scrollLeft, el.scrollTop]);
+      el = el.assignedSlot ?? el.parentElement ?? ((el.getRootNode() as ShadowRoot).host as Element | undefined) ?? null;
+    }
+  }
+  return scrolled;
+}
+
+/**
+ * Round many sizes at once: all are measured before the first is set. Measuring after a change
+ * makes the browser lay out the page again, which for each row of a long list takes seconds.
+ */
+export function roundUpAll(roundings: readonly Rounding[]): void {
+  // Without their rounding the elements are smaller for a moment, and what is scrolled to its end moves back.
+  const scrolled = scrolledAround(roundings.filter(([el, axis]) => el.style[axis]).map(([el]) => el));
+  for (const [el, axis] of roundings) el.style[axis] = '';
+  const sizes = roundings.map(([el, axis]) => {
     const r = el.getBoundingClientRect();
     return axis === 'minHeight' ? r.height : r.width;
   });
-  list.forEach((el, i) => {
+  roundings.forEach(([el, axis], i) => {
     const size = sizes[i];
     if (size <= 0) return;
     const rounded = ceilToDevicePixel(size);
     if (rounded !== size) el.style[axis] = `${rounded}px`;
   });
+  for (const [el, left, top] of scrolled) {
+    if (el.scrollLeft !== left || el.scrollTop !== top) el.scrollTo({ left, top, behavior: 'instant' });
+  }
+}
+
+function roundUp(elements: Iterable<HTMLElement | null | undefined>, axis: Rounding[1]): void {
+  roundUpAll([...elements].filter((el): el is HTMLElement => !!el).map((el) => [el, axis]));
 }
 
 /**

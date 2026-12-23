@@ -144,10 +144,15 @@ describe('@winonweb/vue', () => {
     const items = ref(['a', 'b', 'c']);
     await mount(`<ListView aria-label="Things"><ListViewItem v-for="i in items" :key="i">{{ i }}</ListViewItem></ListView>`, { items });
     const names = () => get('win-list-view').items.map((i) => i.textContent);
+    // What fades out is a copy in the list for a tenth of a second, which Vue does not know.
+    const copies: string[] = [];
+    const watch = new MutationObserver((all) => {
+      for (const m of all) for (const n of m.addedNodes) if ((n as Element).slot === 'win-leaving') copies.push(n.textContent!);
+    });
+    watch.observe(get('win-list-view'), { childList: true });
     items.value = ['a', 'c'];
     await settle();
-    // What fades out is a copy at the end, which Vue does not know.
-    expect(get('win-list-view').children.length).toBe(3);
+    await vi.waitFor(() => expect(copies).toEqual(['b']));
     expect(names()).toEqual(['a', 'c']);
     items.value = ['c', 'a', 'd'];
     await settle();

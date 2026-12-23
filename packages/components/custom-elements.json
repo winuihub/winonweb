@@ -4872,6 +4872,24 @@
         },
         {
           "kind": "function",
+          "name": "roundUpAll",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "roundings",
+              "type": {
+                "text": "readonly Rounding[]"
+              }
+            }
+          ],
+          "description": "Round many sizes at once: all are measured before the first is set. Measuring after a change\nmakes the browser lay out the page again, which for each row of a long list takes seconds."
+        },
+        {
+          "kind": "function",
           "name": "roundUpHeights",
           "return": {
             "type": {
@@ -4934,6 +4952,14 @@
         },
         {
           "kind": "js",
+          "name": "roundUpAll",
+          "declaration": {
+            "name": "roundUpAll",
+            "module": "src/base/layout-round.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "roundUpHeights",
           "declaration": {
             "name": "roundUpHeights",
@@ -4981,13 +5007,13 @@
             },
             {
               "kind": "field",
-              "name": "#round",
+              "name": "#parts",
               "privacy": "private",
               "type": {
-                "text": "() => void"
+                "text": "LayoutRoundingParts"
               },
               "readonly": true,
-              "default": "round"
+              "default": "parts"
             },
             {
               "kind": "field",
@@ -5009,17 +5035,28 @@
             },
             {
               "kind": "field",
-              "name": "#frame",
-              "privacy": "private",
-              "type": {
-                "text": "number"
-              },
-              "default": "0"
-            },
-            {
-              "kind": "field",
               "name": "queue",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "roundings",
+              "return": {
+                "type": {
+                  "text": "Rounding[]"
+                }
+              },
+              "description": "What to round now."
+            },
+            {
+              "kind": "method",
+              "name": "after",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "When all is rounded."
             },
             {
               "kind": "method",
@@ -7726,7 +7763,7 @@
               "kind": "field",
               "name": "#rounding",
               "privacy": "private",
-              "default": "new LayoutRounding(this, this.roundsWith, () => this.round())"
+              "default": "new LayoutRounding(this, this.roundsWith, { widths: '.text', heights: '.text', after: () => this.rounded() })"
             },
             {
               "kind": "field",
@@ -7833,14 +7870,14 @@
             },
             {
               "kind": "method",
-              "name": "round",
+              "name": "rounded",
               "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "description": "Put the text on the device pixel grid, as XAML does."
+              "description": "The text is on the device pixel grid, as XAML puts it."
             },
             {
               "kind": "method",
@@ -23631,7 +23668,7 @@
               "name": "#rounding",
               "privacy": "private",
               "readonly": true,
-              "default": "new LayoutRounding(this, '.root, .label, .body', () => this.#round())"
+              "default": "new LayoutRounding(this, '.root, .label, .body', { after: () => this.#round() })"
             },
             {
               "kind": "field",
@@ -26380,7 +26417,7 @@
               "kind": "field",
               "name": "#rounding",
               "privacy": "private",
-              "default": "new LayoutRounding(this, '.badge', () => roundUpWidths([this.renderRoot.querySelector<HTMLElement>('.badge')]))"
+              "default": "new LayoutRounding(this, '.badge', { widths: '.badge' })"
             },
             {
               "kind": "field",
@@ -41923,14 +41960,14 @@
             },
             {
               "kind": "method",
-              "name": "round",
+              "name": "rounded",
               "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "description": "Put the text on the device pixel grid, as XAML does.",
+              "description": "The text is on the device pixel grid, as XAML puts it.",
               "inheritedFrom": {
                 "name": "SelectorItemBase",
                 "module": "src/base/selector-item-base.ts"
@@ -42040,7 +42077,7 @@
               "kind": "field",
               "name": "#rounding",
               "privacy": "private",
-              "default": "new LayoutRounding(this, this.roundsWith, () => this.round())",
+              "default": "new LayoutRounding(this, this.roundsWith, { widths: '.text', heights: '.text', after: () => this.rounded() })",
               "inheritedFrom": {
                 "name": "SelectorItemBase",
                 "module": "src/base/selector-item-base.ts"
@@ -43563,7 +43600,7 @@
               "kind": "field",
               "name": "#rounding",
               "privacy": "private",
-              "default": "new LayoutRounding(this, this.roundsWith, () => this.round())",
+              "default": "new LayoutRounding(this, this.roundsWith, { widths: '.text', heights: '.text', after: () => this.rounded() })",
               "inheritedFrom": {
                 "name": "SelectorItemBase",
                 "module": "src/base/selector-item-base.ts"
@@ -43714,14 +43751,14 @@
             },
             {
               "kind": "method",
-              "name": "round",
+              "name": "rounded",
               "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
               },
-              "description": "Put the text on the device pixel grid, as XAML does.",
+              "description": "The text is on the device pixel grid, as XAML puts it.",
               "inheritedFrom": {
                 "name": "SelectorItemBase",
                 "module": "src/base/selector-item-base.ts"
@@ -44789,7 +44826,7 @@
                 "text": "LayoutRounding"
               },
               "readonly": true,
-              "default": "new LayoutRounding(host, `.row, .header-text, .description, .content-box${observe}`, () => { this.#round(); afterRound?.(); })"
+              "default": "new LayoutRounding(host, `.row, .header-text, .description, .content-box${observe}`, { // TextBlocks take whole device pixels: their height, and at the end of a row their width. heights: '.header-text, .description, .content-box', widths: '.content-box.text', after: afterRound, })"
             },
             {
               "kind": "field",
@@ -44995,17 +45032,6 @@
                   }
                 }
               ]
-            },
-            {
-              "kind": "method",
-              "name": "#round",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "TextBlocks take whole device pixels: their height, and at the end of a row their width."
             }
           ]
         }

@@ -1,5 +1,4 @@
 import { html, type PropertyValues } from 'lit';
-import { roundUpHeights } from '../base/layout-round.js';
 import { LayoutRounding } from '../base/layout-rounding.js';
 import { WinElement } from '../base/win-element.js';
 import { listViewItemStyles } from './list-view-item.styles.js';
@@ -90,7 +89,7 @@ export class WinListViewItem extends WinElement {
     this._place = ALONE;
     this._text = false;
     this.addEventListener('pointerdown', this.#onPointerDown);
-    new LayoutRounding(this, '.content', () => roundUpHeights([this.renderRoot.querySelector<HTMLElement>('.content')]));
+    new LayoutRounding(this, '.content', { heights: '.content' });
   }
 
   /** True when the item or all of the list is disabled. */

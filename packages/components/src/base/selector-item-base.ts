@@ -1,5 +1,4 @@
 import { css, html, type PropertyDeclarations, type PropertyValues, type TemplateResult } from 'lit';
-import { roundUpHeights, roundUpWidths } from './layout-round.js';
 import { LayoutRounding } from './layout-rounding.js';
 import { WinElement } from './win-element.js';
 
@@ -68,7 +67,7 @@ export abstract class SelectorItemBase extends WinElement {
   declare private _rowDisabled: boolean;
   declare private _tabStop: boolean;
 
-  #rounding = new LayoutRounding(this, this.roundsWith, () => this.round());
+  #rounding = new LayoutRounding(this, this.roundsWith, { widths: '.text', heights: '.text', after: () => this.rounded() });
   #text: MutationObserver | null = null;
 
   constructor() {
@@ -143,12 +142,8 @@ export abstract class SelectorItemBase extends WinElement {
     return '.text';
   }
 
-  /** Put the text on the device pixel grid, as XAML does. */
-  protected round(): void {
-    const text = [this.renderRoot.querySelector<HTMLElement>('.text')];
-    roundUpWidths(text);
-    roundUpHeights(text);
-  }
+  /** The text is on the device pixel grid, as XAML puts it. */
+  protected rounded(): void {}
 
   protected override updated(changed: PropertyValues): void {
     super.updated(changed);

@@ -1,6 +1,5 @@
 import { css, html, type PropertyValues } from 'lit';
 import { inverted } from '../base/inverted.js';
-import { roundUpHeights } from '../base/layout-round.js';
 import { LayoutRounding } from '../base/layout-rounding.js';
 import { WinElement } from '../base/win-element.js';
 import { LEAVING, ListMotion } from './list-motion.js';
@@ -185,7 +184,7 @@ export class WinListView extends WinElement implements ListViewItemOwner, ListVi
       copy: (row) => this.#copyOf(row),
     });
     const parts = '.header, .footer';
-    new LayoutRounding(this, parts, () => roundUpHeights(this.renderRoot.querySelectorAll<HTMLElement>(parts)));
+    new LayoutRounding(this, parts, { heights: parts });
     this.addEventListener('click', this.#onClick);
     this.addEventListener('keydown', this.#onKeyDown);
     this.addEventListener('focusin', this.#onFocusIn);

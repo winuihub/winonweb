@@ -1,6 +1,5 @@
 import { html, nothing, type LitElement, type ReactiveController, type TemplateResult } from 'lit';
 import { LayoutRounding } from '../base/layout-rounding.js';
-import { roundUpHeights, roundUpWidths } from '../base/layout-round.js';
 
 /** The content's place: at the end of the row, alone at its start, or under the header. */
 export type SettingsContentAlignment = 'right' | 'left' | 'vertical';
@@ -46,9 +45,11 @@ export class SettingsRow implements ReactiveController {
   constructor(host: SettingsRowHost, observe = '', afterRound?: () => void) {
     this.#host = host;
     host.addController(this);
-    this.#rounding = new LayoutRounding(host, `.row, .header-text, .description, .content-box${observe}`, () => {
-      this.#round();
-      afterRound?.();
+    this.#rounding = new LayoutRounding(host, `.row, .header-text, .description, .content-box${observe}`, {
+      // TextBlocks take whole device pixels: their height, and at the end of a row their width.
+      heights: '.header-text, .description, .content-box',
+      widths: '.content-box.text',
+      after: afterRound,
     });
   }
 
@@ -167,12 +168,5 @@ export class SettingsRow implements ReactiveController {
     const own = el as { header?: unknown; label?: unknown; labels?: NodeList | null };
     if ((typeof own.header === 'string' && own.header) || (typeof own.label === 'string' && own.label)) return true;
     return !!own.labels?.length || !!el.querySelector(':scope > [slot="header"]');
-  }
-
-  /** TextBlocks take whole device pixels: their height, and at the end of a row their width. */
-  #round(): void {
-    const root = this.#host.renderRoot;
-    roundUpHeights(root.querySelectorAll<HTMLElement>('.header-text, .description, .content-box'));
-    roundUpWidths(root.querySelectorAll<HTMLElement>('.content-box.text'));
   }
 }

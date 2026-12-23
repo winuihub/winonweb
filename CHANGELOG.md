@@ -14,6 +14,9 @@ released together, with the same version. [todo.md](todo.md#versioning) says wha
 - **ListView**: when items are added or removed, the others move to their new places, the new ones fade in and the removed
   ones fade out, with WinUI's timing. The attribute `no-item-transitions` turns it off. For a tenth of a second a copy
   of a removed item is still a child of the list, in the slot `win-leaving`: use `list.items` rather than its children.
+- **ListView** shows long lists many times faster: each row was measured on its own, which laid out the whole list again
+  for every row. 5000 rows of text took ten seconds in Chromium, and take less than half a second now.
+- **SelectorBar** that scrolls shows all of its last item when that is selected at first. A pixel of it was cut off.
 - **High contrast** ignores these names on every control. In beta.3 a few still came through, as the fill of a text box
   under the pointer.
 - **High contrast**: an item of a ComboBox has the highlight behind it under the pointer, as in WinUI. The text of a pressed
