@@ -1,4 +1,4 @@
-{"version":"0.1.0-beta.3","elements":{
+{"version":"0.1.0-beta.4","elements":{
 "win-auto-suggest-box-item":{"attributes":["value"],"flags":[],"slots":[],"events":[]},
 "win-auto-suggest-box":{"attributes":["autocomplete","description","disabled","header","inputmode","label","maxlength","minlength","name","open","pattern","placeholder","query-icon","query-label","readonly","required","text-member-path","value"],"flags":["open","readonly","required","disabled"],"slots":["query-icon","header","description"],"events":["input","textchanged","querysubmitted","suggestionchosen","open","close","change"]},
 "win-breadcrumb-bar-item":{"attributes":["disabled","download","href","name","rel","target","value"],"flags":["disabled"],"slots":[],"events":["click"]},
@@ -23,7 +23,7 @@
 "win-info-bar":{"attributes":["close-label","heading","message","no-close","no-icon","open","severity"],"flags":["open","no-close","no-icon","_hasAction","_hasIcon","_hasContent"],"slots":["action","icon"],"events":["closed","closebuttonclick","closing"]},
 "win-list-view-group":{"attributes":["header"],"flags":[],"slots":["header"],"events":[]},
 "win-list-view-item":{"attributes":["disabled","selected","value"],"flags":["selected","disabled","_text"],"slots":[],"events":[]},
-"win-list-view":{"attributes":["disabled","item-click-enabled","no-check-boxes","no-selection-follows-focus","selected-index","selection-mode"],"flags":["item-click-enabled","no-check-boxes","no-selection-follows-focus","disabled"],"slots":["header","footer"],"events":["selectionchanged","itemclick"]},
+"win-list-view":{"attributes":["disabled","item-click-enabled","no-check-boxes","no-item-transitions","no-selection-follows-focus","selected-index","selection-mode"],"flags":["item-click-enabled","no-check-boxes","no-selection-follows-focus","no-item-transitions","disabled"],"slots":["header","footer"],"events":["selectionchanged","itemclick"]},
 "win-menu-flyout-item":{"attributes":["accelerator","checked","disabled","group","icon","type","value"],"flags":["checked","disabled"],"slots":["icon"],"events":["click","change"]},
 "win-menu-flyout-separator":{"attributes":[],"flags":[],"slots":[],"events":[]},
 "win-menu-flyout-sub-item":{"attributes":["disabled","icon","text"],"flags":["disabled"],"slots":["icon"],"events":[]},

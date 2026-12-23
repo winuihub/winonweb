@@ -1,6 +1,6 @@
 # Collections
 
-For WinOnWeb 0.1.0-beta.3. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.4. Written by a script: do not edit.
 
 ## ListView
 
@@ -13,6 +13,7 @@ Use a list view for things of the same kind, one below the other, such as messag
 - `item-click-enabled`: Clicking an item fires `itemclick`.
 - `no-check-boxes`: Whether `selection-mode="multiple"` has check boxes. Default true; the `no-check-boxes` attribute removes them.
 - `no-selection-follows-focus`: Whether the arrow keys select in the single mode. Default true; the `no-selection-follows-focus` attribute turns it off.
+- `no-item-transitions`: Whether items move when others are added or removed. Default true; the `no-item-transitions` attribute turns it off.
 - property `items`: The items, in order, those in groups too.
 - property `selectedItem`: The selected item, the first one if there are several.
 - property `selectedItems`: All selected items, in the order of the list.

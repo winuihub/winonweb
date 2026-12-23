@@ -15,7 +15,7 @@ A release goes to four places, in this order:
 ## Before every release
 
 ```sh
-npm run set-version 0.1.0-beta.4   # then CHANGELOG.md, and the exact version in packages/components/README.md
+npm run set-version 0.1.0-beta.5   # then CHANGELOG.md, and the exact version in packages/components/README.md
 npm ci
 npm run build
 npm run skills:build                # the guides of the plugin for coding agents, for this version

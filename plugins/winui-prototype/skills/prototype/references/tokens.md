@@ -1,6 +1,6 @@
 # Tokens
 
-For WinOnWeb 0.1.0-beta.3. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.4. Written by a script: do not edit.
 
 Write `--win-` before each name: `var(--win-text-fill-color-primary)`. The colors follow light, dark and high contrast.
 

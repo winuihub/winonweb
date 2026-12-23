@@ -3,7 +3,10 @@
 The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
 released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
 
-## 0.1.0-beta.4 (not released)
+## 0.1.0-beta.4 (December 23, 2026)
+
+Restyling by WinUI's names for every control, WinUI's motion for pages and lists, and long lists that show many times
+faster. Nothing is renamed or removed. The items of a ListView now move when others are added or removed.
 
 - **Restyling a control** by WinUI's names works for every control: 805 names, where beta.3 had 177.
   `CheckBoxCheckBackgroundFillChecked` is `--win-check-box-check-background-fill-checked`. The gallery lists them on each

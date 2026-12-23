@@ -127,7 +127,7 @@ tile with an initial, not a logo: `--win-system-fill-color-neutral-background` b
   choose their accent in Windows.
 
   ```js
-  import { applyAccent } from 'https://cdn.jsdelivr.net/npm/@winonweb/tokens@0.1.0-beta.3/dist/js/accent.mjs';
+  import { applyAccent } from 'https://cdn.jsdelivr.net/npm/@winonweb/tokens@0.1.0-beta.4/dist/js/accent.mjs';
   applyAccent('#107c10');
   ```
 - **Space** in steps of 4: 4 between setting cards, 8 between buttons, 16 between fields, 24 between sections.

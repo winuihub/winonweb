@@ -1,6 +1,6 @@
 # Navigation
 
-For WinOnWeb 0.1.0-beta.3. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.4. Written by a script: do not edit.
 
 ## BreadcrumbBar
 
@@ -56,7 +56,7 @@ Use a navigation view around the pages of an app.
 - property `selectedItem`: The selected item, or null. The settings item is `settingsItem`.
 - property `settingsItem`: The settings item. It exists, and can be selected, while `settingsVisible`.
 - event `iteminvoked`: An item was pressed, selected or not. `detail`: `{ item, isSettings }`.
-- event `selectionchanged`: Another item is selected. `detail`: `{ item, previous, isSettings }`.
+- event `selectionchanged`: Another item is selected. `detail`: `{ item, previous, isSettings, transition }`, the last for `pageTransition()` of `@winonweb/tokens/motion`.
 - event `backrequested`: The back button was pressed.
 - event `displaymodechanged`: The layout in effect changed. `detail`: `{ displayMode }`.
 - event `paneopening`: The pane is about to open.

@@ -1,6 +1,6 @@
 {
   "name": "@winonweb/components",
-  "version": "0.1.0-beta.3",
+  "version": "0.1.0-beta.4",
   "description": "WinUI 3 controls as web components: the look and behavior of Windows 11 apps in plain HTML, Angular, Svelte or any framework.",
   "type": "module",
   "license": "MIT",
@@ -256,7 +256,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@winonweb/tokens": "0.1.0-beta.3",
+    "@winonweb/tokens": "0.1.0-beta.4",
     "lit": "^3.3.3"
   },
   "devDependencies": {
