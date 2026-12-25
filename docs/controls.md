@@ -34,7 +34,8 @@ How closely they match is in [fidelity.md](fidelity.md), and what comes next in 
    CommandBar (labels under, beside or without the icons; compact, minimal and hidden; a "..."
    menu of secondary commands with checks, icons and shortcuts; commands that move into it when
    they do not fit, in WinUI's order; toggle buttons; content at the start; WinUI's arrow keys,
-   Escape and light dismiss).
+   Escape and light dismiss). MenuBar (menus in a row; a press opens one, and the pointer and the arrow
+   keys then go from menu to menu; one stop for Tab).
 5. **Layout and navigation.** Done: Expander (opens down or up, WinUI's slide and turning
    chevron, controls in the header, content alignment). NavigationView (left, compact,
    minimal and top panes, picked by width; nested items in place or in flyouts; the top
@@ -46,12 +47,23 @@ How closely they match is in [fidelity.md](fidelity.md), and what comes next in 
    SelectorBar (items with an icon, a label or both; WinUI's growing line under the selected
    one; arrow keys that select, or only move focus with Ctrl; scrolls when it is too narrow).
    BreadcrumbBar (steps as links or buttons; those that do not fit go into a menu, the nearest
-   first; one stop for Tab and arrow keys between the steps).
+   first; one stop for Tab and arrow keys between the steps). TitleBar (back and pane buttons, icon,
+   title and subtitle, content in the middle that the title makes way for; gray while the window is not
+   active; the real title bar of an installed web app, clear of the window's own buttons).
 6. **Collections.** Done: ListView (no, single, multiple or extended selection; check boxes that
    slide in; ranges with Shift; items that can be pressed; groups with headers that stay in
-   view; a header and a footer; WinUI's keys, Page Up and Page Down among them).
+   view; a header and a footer; WinUI's keys, Page Up and Page Down among them). GridView (the same with
+   tiles in rows, all as big as the first; arrow keys in both directions; the same motion). TreeView
+   (items in items, also added when a parent opens; one item selected, or several with check boxes where a
+   parent follows its children; WinUI's arrow keys). TableView (columns with a width in pixels, `auto` or
+   stars; sorting by a click or the keyboard, with a comparer and a cycle of one's own; resizing by
+   dragging, a double click or Alt and the arrows; one selected row; three densities; grid lines; cells
+   with controls in them; a text for when there are no items).
 7. **Windows Community Toolkit.** Done: SettingsCard (icon, header, description and any
    control; wraps by its own width; clickable as a whole; compact toggle switches; names
    its control after the header), SettingsExpander (a card that opens to a list of them,
-   with an items header and footer) and Segmented (its standard, pivot and button styles; one
-   or more items selected; equal widths; arrow keys that move focus, Space or Enter to select).
+   with an items header and footer), Segmented (its standard, pivot and button styles; one
+   or more items selected; equal widths; arrow keys that move focus, Space or Enter to select),
+   GridSplitter (changes the columns or rows of a CSS grid on both sides, within their `minmax()`),
+   ContentSizer (changes the size of one element) and PropertySizer (changes a number, such as the
+   width of a NavigationView's pane). All three by dragging and with the arrow keys.

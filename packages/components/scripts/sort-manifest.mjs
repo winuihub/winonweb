@@ -1,6 +1,8 @@
 /**
  * Sort the modules of custom-elements.json by path: the analyzer's order changes from build to build.
  * Drop the event "name" that it makes of `new CustomEvent(name)` in a helper.
+ * What a control has from a generic base, such as ListViewBase<WinGridViewItem, WinGridViewGroup>, gets the
+ * control's own types: the analyzer takes over the base's, `Item` and a plain CustomEvent.
  * And add the names to restyle each control by (src/base/brushes.ts), which only the built styles have
  * in full: every custom property with a fallback that is not a token. Build before this.
  */
@@ -19,10 +21,19 @@ const NAMED = /var\((--win-[\w-]+),\s*((?:[^()]|\((?:[^()]|\([^()]*\))*\))+)\)/g
 const key = (name) => name.replace('--win-', '').replace(/(?:^|-)(\w)/g, (_, letter) => letter.toUpperCase());
 const BRUSH = /(?:Background|Foreground|Brush|HighlightColor|Fill|Stroke|Chevron|Separator|TopOverlay)/;
 
+function ownTypes(d, source) {
+  const item = new RegExp(`class ${d.name} extends \\w+<(\\w+)`).exec(source)?.[1];
+  if (!item) return;
+  for (const m of d.members ?? []) if (m.type) m.type.text = m.type.text.replace(/\bItem\b/g, item);
+  for (const [, type, name] of source.matchAll(/@fires \{(.+?)\} (\w+)/g))
+    for (const e of d.events ?? []) if (e.name === name) e.type = { text: type };
+}
+
 for (const module of manifest.modules) {
   for (const d of module.declarations ?? []) {
     if (d.events) d.events = d.events.filter((e) => e.name !== 'name');
     if (!d.tagName) continue;
+    ownTypes(d, readFileSync(new URL(`../${module.path.replace(/^\//, '')}`, import.meta.url), 'utf8'));
     const css = (components[d.name]?.elementStyles ?? []).map((s) => s.cssText).join('\n');
     if (!css) throw new Error(`no styles of ${d.name} in dist: build first`);
     const documented = new Set((d.cssProperties ?? []).map((p) => p.name));

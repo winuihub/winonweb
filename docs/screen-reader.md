@@ -50,10 +50,22 @@ Start with these. They have the most of their own behavior.
 | | `Enter` on the close button, then on the add button | That a tab closed, and where you are now |
 | | `Tab` after the tabs | The content of the chosen tab |
 
+| TableView | `Tab` to it, then `Right` | "Table" or "grid" with its name, then each header, and how it is sorted |
+| | `Enter` on a header | "Sorted by Name ascending", and once more "descending" |
+| | `Alt`+`Right` on a header | The new width of the column |
+| | `Down` through the rows | Each row with what is in it, its place and "selected" |
+| | Second example: `Right` in a row, then `Left` | The button in the row, then the row again |
+| TreeView | `Tab` to it, then `Down` | "Tree" with its name, then the item with its level, its place, and "expanded" or "collapsed" |
+| | `Right` and `Left` on Personal | "Expanded", its first item, then Personal again and "collapsed" |
+| | The same with several items, `Space` on Work | "Checked", and "partially checked" on a parent of which only some are |
+
 ## Menus, flyouts and dialogs
 
 | Page | Do | You should hear |
 | --- | --- | --- |
+| MenuBar | `Tab` to it, then `Right` | "Menu bar", File, that it has a menu, then Edit |
+| | `Down`, then `Right`, then `Escape` | The first command, the first command of the next menu, then its name in the bar |
+| TitleBar | `Tab` through it | A banner with the app's name, "Back" and "Toggle navigation" |
 | DropDownButton | `Tab` to it, then `Enter` | "Button", "collapsed", that it has a menu. Then the menu and its first item |
 | | `Down`, then `Escape` | The next item. Then the button again |
 | SplitButton | `Tab` to it, then `F4` | "Button", "collapsed", then the menu. `Enter` on the button does its own action and opens nothing |
@@ -70,6 +82,7 @@ Start with these. They have the most of their own behavior.
 | --- | --- | --- |
 | ListView | `Down` through it, in each selection mode | The item, its place, and "selected" or not |
 | | The example with groups | The group's name when you enter it |
+| GridView | `Right` and `Down` | The item, its place, and "selected" or not |
 | RadioButton | `Down` through a group | The group's name once, then each choice with its place. It is chosen as you move |
 | SelectorBar, Segmented | `Right` | The item and that it is selected |
 | BreadcrumbBar | `Tab` to it, then `Right` | Each step, and "current page" on the last one |
@@ -90,6 +103,7 @@ Start with these. They have the most of their own behavior.
 | CheckBox | `Space`, also on the one with three states | "Checked", "unchecked", and the third state |
 | ToggleSwitch | `Space` | Its header, and "on" or "off" |
 | Slider | `Right`, `Page Up` | Its header, then each new value once, not every step in between |
+| GridSplitter, ContentSizer, PropertySizer | `Right` | "Resize", "separator" and the new value |
 | TextBox | `Tab` to it | Its header, then its description. "Required" where it is |
 | NumberBox | `Up` | The new number. After a number that is too high, the one it was changed to |
 | PasswordBox | Type, then show the password | No letters while it is hidden |

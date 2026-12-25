@@ -112,9 +112,7 @@ export class WinMenuFlyoutSubItem extends WinMenuFlyoutItemBase implements SubMe
       const popup = this.#popup;
       if (!popup) return;
       if (supportsPopover && !popup.matches(':popover-open')) popup.showPopover();
-      const root = this.closest('win-menu-flyout') as { narrow?: boolean } | null;
-      const narrow = root?.narrow ?? true;
-      this.#level.layout(narrow);
+      this.#level.layout(this.narrow);
       this.#position(popup);
     }
     if (focusFirst) this.#level.focusFirst();

@@ -41,7 +41,8 @@ Claude Code and Copilot (`.claude-plugin/`) and for Codex (`.agents/plugins/`): 
 - The guides in `references/controls`, `references/controls.md` and `elements.json` are written by `npm run skills:build`,
   from `custom-elements.json` and the gallery's pages. Where WinUI has another name, and the description of a property
   does not say so, it goes in `scripts/lib/winui-names.mjs`. Look it up first (`winapp find-api members <type>`).
-- The rest is written by hand.
+- The rest is written by hand. When a release has new controls, add them to the table in `prototype/SKILL.md` and take them
+  out of its line "Not in WinOnWeb yet": only then does the version on the CDN have them.
 - After any change, raise the plugin's own version in both `plugin.json` files, also when only the guides are new for a
   release. Without that, nobody who has the plugin gets it, and no check notices.
 

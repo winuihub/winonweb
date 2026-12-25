@@ -3,6 +3,26 @@
 The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
 released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
 
+## Not released yet
+
+Eight new controls, which makes 47: a menu bar, a title bar, a grid and a tree of items, a table, and three to resize
+the parts of a page. Nothing is renamed or removed.
+
+- **TableView** (`win-table-view`, `win-table-view-column`): WinUI's new table, which is still experimental in the Windows
+  App SDK. Rows from an array, sorting, columns that can be resized, one selected row, three densities and grid lines,
+  all with the keyboard too. A column's `cellTemplate` puts other controls in the cells. Editing, grouping and frozen
+  columns are not there yet.
+- **TreeView** (`win-tree-view`, `win-tree-view-item`): items in items. One can be selected, or several with check boxes that
+  follow what is in them. Items can be added when their parent opens.
+- **GridView** (`win-grid-view`, with items and groups): tiles in rows, with all that ListView has: selection, groups,
+  items that can be pressed, and motion when they change.
+- **MenuBar** (`win-menu-bar`, `win-menu-bar-item`): File, Edit and Help over an app, with the items of a MenuFlyout.
+- **TitleBar** (`win-title-bar`): the top row of an app, with a back button, a pane button, the name and room for a search
+  box. In an installed web app with `window-controls-overlay` it is made to be the window's own title bar.
+- **GridSplitter**, **ContentSizer** and **PropertySizer** (`win-grid-splitter`, `win-content-sizer`, `win-property-sizer`), from
+  the Windows Community Toolkit: drag, or use the arrow keys, to resize the columns of a grid, an element or a value.
+- **Icons** outside Windows: five more, for the new controls and their examples.
+
 ## 0.1.0-beta.4 (December 23, 2026)
 
 Restyling by WinUI's names for every control, WinUI's motion for pages and lists, and long lists that show many times

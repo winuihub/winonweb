@@ -1,6 +1,7 @@
 /**
  * One level of a menu: the root `win-menu-flyout`, or the sub-menu of a
- * `win-menu-flyout-sub-item`. The level's items are its owner's direct element children.
+ * `win-menu-flyout-sub-item`. The level's items are its owner's direct element children, or
+ * those of a slot among them: a menu bar's item shows its own children in a menu.
  */
 import { ceilToDevicePixel } from '../base/layout-round.js';
 
@@ -47,7 +48,9 @@ export class MenuLevel {
 
   /** The level's items, in order. */
   entries(): MenuEntry[] {
-    return [...this.owner.children].filter(isMenuEntry);
+    return [...this.owner.children]
+      .flatMap((el) => (el instanceof HTMLSlotElement ? el.assignedElements({ flatten: true }) : [el]))
+      .filter(isMenuEntry);
   }
 
   /** Items the keyboard reaches: enabled and not hidden (WinUI skips disabled items). */
@@ -115,9 +118,10 @@ export class MenuLevel {
 
   /** The direct item of this level an event came through, if any. */
   entryFor(e: Event): MenuEntry | null {
+    const entries = this.entries();
     for (const node of e.composedPath()) {
       if (node === this.owner) return null;
-      if (isMenuEntry(node) && node.parentElement === this.owner) return node;
+      if (isMenuEntry(node) && entries.includes(node)) return node;
     }
     return null;
   }

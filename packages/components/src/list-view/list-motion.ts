@@ -1,6 +1,6 @@
 /**
  * What moves when the rows of a list change: WinUI's AddDeleteThemeTransition and
- * ReorderThemeTransition, which are ListView's ItemContainerTransitions.
+ * ReorderThemeTransition, which are the ItemContainerTransitions of ListView and GridView.
  *
  * The times are Windows' own (uxtheme's ADDTOGRID and DELETEFROMGRID, which WinUI uses for lists
  * too) with what LayoutTransition_partial.cpp adds to them, and were checked on the running control:
@@ -10,6 +10,11 @@
  *   removed   the row fades out and shrinks to 0.9 for 100, and from 220 on the others move for 333
  *   both      as removed, and the new row waits for 766
  *   reordered all rows move for 400
+ *
+ * In a grid an item that goes to another row does not cross the ones between them: it leaves its row
+ * at the end while it comes into the other at the start, in the same time, both cut off at the edge of
+ * the items. When more than one item is added or removed, those that move fade from the old place to
+ * the new one, for 167.
  *
  * As in WinUI, a change less than a second after the one before shows at once.
  */
@@ -31,6 +36,9 @@ export interface ListRow extends HTMLElement {
 interface Place {
   top: number;
   height: number;
+  /** From the side where a line starts, which is the right one in a page from right to left. */
+  start: number;
+  width: number;
   /** Below the row it is in, or null at the top. */
   parent: ListRow | null;
 }
@@ -45,6 +53,8 @@ export interface ListMotionHost {
   readonly scroller: HTMLElement;
   readonly holder: HTMLElement;
   readonly rows: ListRow[];
+  /** The rows are the items of a grid, several next to each other. */
+  readonly grid: boolean;
   /** A copy of a row that is gone, or null to show nothing in its place. */
   copy(row: ListRow): HTMLElement | null;
 }
@@ -116,11 +126,12 @@ export class ListMotion {
 
   #take(): Picture {
     const { holder, scroller } = this.host;
-    const top = holder.getBoundingClientRect().top;
+    const { top, left, right } = holder.getBoundingClientRect();
+    const rtl = getComputedStyle(holder).direction === 'rtl';
     const places = new Map<ListRow, Place>();
     for (const [row, parent] of this.#all()) {
       const box = row.getBoundingClientRect();
-      places.set(row, { top: box.top - top, height: box.height, parent });
+      places.set(row, { top: box.top - top, height: box.height, start: rtl ? right - box.right : box.left - left, width: box.width, parent });
     }
     // Firefox scrolls back from beyond the end of a shorter list only later.
     return { places, scroll: Math.min(scroller.scrollTop, Math.max(0, scroller.scrollHeight - scroller.clientHeight)) };
@@ -147,12 +158,66 @@ export class ListMotion {
     const wait = removed.length ? 220 : 0;
     const duration = removed.length ? 333 : 400;
 
+    const { grid } = this.host;
+    const side = getComputedStyle(holder).direction === 'rtl' ? -1 : 1;
+    const several = added.length + removed.length > 1;
+    /** The copy of a row where it was. */
+    const leave = (row: ListRow): HTMLElement | null => {
+      const { height, start: from, width } = before.places.get(row)!;
+      const copy = this.host.copy(row);
+      if (!copy) return null;
+      copy.style.top = `${y(row, before) - (start - after.scroll)}px`;
+      copy.style.height = `${height}px`;
+      if (grid && !row.rows) {
+        copy.style.insetInlineStart = `${from}px`;
+        copy.style.width = `${width}px`;
+      }
+      this.#copies.push(copy);
+      return copy;
+    };
+    const gone = (copy: HTMLElement, last: Animation): void => {
+      last.finished.then(() => copy.remove(), () => {});
+    };
+
+    /** Where the items of a grid end. */
+    const room = grid ? Math.max(...[before, after].flatMap(({ places }) => [...places].map(([row, p]) => (row.rows ? 0 : p.start + p.width)))) : 0;
+    /** From the end of one row to the start of another, or back. */
+    const throughTheEdge = (row: ListRow): void => {
+      const from = before.places.get(row)!;
+      const to = after.places.get(row)!;
+      const down = to.top > from.top;
+      const way = down ? Math.max(room - from.start, to.start + to.width) : -Math.max(from.start + from.width, room - to.start);
+      /** Moved by `x`, and nothing of it beyond an edge. The focus ring is outside the item: leave it room elsewhere. */
+      const frame = (place: Place, x: number, edge: 'start' | 'end'): Keyframe => {
+        const cut = edge === 'start' ? -(place.start + x) : place.start + place.width + x - room;
+        const atRight = (edge === 'end') === side > 0;
+        return { translate: `${x * side}px 0`, clipPath: `inset(-100px ${atRight ? cut : -100}px -100px ${atRight ? -100 : cut}px)` };
+      };
+      const [out, into] = down ? (['end', 'start'] as const) : (['start', 'end'] as const);
+      if (shows(row, after)) this.#animate(row, [frame(to, -way, into), frame(to, 0, into)], duration, wait, MOVE);
+      const copy = shows(row, before) ? leave(row) : null;
+      if (copy) gone(copy, this.#animate(copy, [frame(from, 0, out), frame(from, way, out)], duration, wait, MOVE));
+    };
+
     const moved = (row: ListRow) => (before.places.has(row) && after.places.has(row) ? y(row, before) - y(row, after) : 0);
     for (const row of stay) {
       if (!shows(row, before) && !shows(row, after)) continue;
       // A group takes its rows along.
       const { parent } = after.places.get(row)!;
       const by = moved(row) - (parent ? moved(parent) : 0);
+      if (grid && !row.rows) {
+        const { start: from, width, height } = before.places.get(row)!;
+        const x = from - after.places.get(row)!.start;
+        if (Math.abs(x) <= 0.01 && Math.abs(by) <= 0.01) continue;
+        if (several) {
+          this.#animate(row, [{ opacity: 0 }, { opacity: 1 }], 167, wait, 'linear');
+          const copy = shows(row, before) ? leave(row) : null;
+          if (copy) gone(copy, this.#animate(copy, [{ opacity: 1 }, { opacity: 0 }], 167, wait, 'linear'));
+        } else if (Math.abs(x) < width || Math.abs(by) < height) {
+          this.#animate(row, [{ translate: `${x * side}px ${by}px` }, { translate: '0 0' }], duration, wait, MOVE);
+        } else throughTheEdge(row);
+        continue;
+      }
       if (Math.abs(by) > 0.01) this.#animate(row, [{ translate: `0 ${by}px` }, { translate: '0 0' }], duration, wait, MOVE);
     }
 
@@ -165,16 +230,13 @@ export class ListMotion {
     }
 
     for (const row of removed) {
-      const { parent, height } = before.places.get(row)!;
+      const { parent } = before.places.get(row)!;
       if ((parent && !after.places.has(parent)) || !shows(row, before)) continue;
-      const copy = this.host.copy(row);
+      const copy = leave(row);
       if (!copy) continue;
-      copy.style.top = `${y(row, before) - (start - after.scroll)}px`;
-      copy.style.height = `${height}px`;
-      this.#copies.push(copy);
       this.#animate(copy, [{ scale: '1' }, { scale: SMALL }], 100, 0, SHRINK);
       const fade = this.#animate(copy, [{ opacity: 1 }, { opacity: 0 }], 100, 0, 'linear');
-      fade.finished.then(() => copy.remove(), () => {});
+      gone(copy, fade);
     }
 
     if (!this.#animations.length) return this.#stop();

@@ -279,7 +279,6 @@ ${items.map((i) => `            <win-menu-flyout-item>${i}</win-menu-flyout-item
 const ratingControl: Control = {
   id: 'rating-control',
   name: 'RatingControl',
-  isNew: true,
   glyph: 0xe735,
   summary: 'Rates something with stars.',
   about:

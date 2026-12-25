@@ -45,10 +45,12 @@ import.
 - **Date and time:** `CalendarDatePicker`, `CalendarView`, `DatePicker`, `TimePicker`
 - **Navigation:** `BreadcrumbBar`, `NavigationView`, `SelectorBar`, `TabView`
 - **Dialogs and flyouts:** `ContentDialog`, `Flyout`, `TeachingTip`
-- **Menus and toolbars:** `CommandBar`, `MenuFlyout`
-- **Lists and layout:** `Expander`, `ListView`
+- **Menus and toolbars:** `CommandBar`, `MenuBar`, `MenuFlyout`
+- **Collections:** `GridView`, `ListView`, `TableView`, `TreeView`
+- **Layout:** `Expander`, `TitleBar`
 - **Status and info:** `InfoBadge`, `InfoBar`, `ProgressBar`, `ProgressRing`, `ToolTip`
-- **Windows Community Toolkit:** `Segmented`, `SettingsCard`, `SettingsExpander`
+- **Windows Community Toolkit:** `ContentSizer`, `GridSplitter`, `PropertySizer`, `Segmented`, `SettingsCard`,
+  `SettingsExpander`
 
 ## Using them
 

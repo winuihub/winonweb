@@ -4,7 +4,6 @@ import type { Category, Control } from '../types.js';
 const calendarDatePicker: Control = {
   id: 'calendar-date-picker',
   name: 'CalendarDatePicker',
-  isNew: true,
   glyph: 0xe787,
   summary: 'A box that shows a date and opens a calendar to pick one.',
   about:
@@ -64,7 +63,6 @@ const calendarDatePicker: Control = {
 const calendarView: Control = {
   id: 'calendar-view',
   name: 'CalendarView',
-  isNew: true,
   glyph: 0xe787,
   summary: 'A calendar to pick one or more dates from, with a year and a decade view.',
   about:
@@ -153,7 +151,6 @@ const calendarView: Control = {
 const datePicker: Control = {
   id: 'date-picker',
   name: 'DatePicker',
-  isNew: true,
   glyph: 0xe787,
   summary: 'Picks a date from columns of days, months and years.',
   about:
@@ -245,7 +242,6 @@ const datePicker: Control = {
 const timePicker: Control = {
   id: 'time-picker',
   name: 'TimePicker',
-  isNew: true,
   glyph: 0xe823,
   summary: 'Picks a time of day from columns of hours and minutes.',
   about:

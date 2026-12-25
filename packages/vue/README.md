@@ -44,18 +44,21 @@ import.
 - **Date and time:** `CalendarDatePicker`, `CalendarView`, `DatePicker`, `TimePicker`
 - **Navigation:** `BreadcrumbBar`, `NavigationView`, `SelectorBar`, `TabView`
 - **Dialogs and flyouts:** `ContentDialog`, `Flyout`, `TeachingTip`
-- **Menus and toolbars:** `CommandBar`, `MenuFlyout`
-- **Lists and layout:** `Expander`, `ListView`
+- **Menus and toolbars:** `CommandBar`, `MenuBar`, `MenuFlyout`
+- **Collections:** `GridView`, `ListView`, `TableView`, `TreeView`
+- **Layout:** `Expander`, `TitleBar`
 - **Status and info:** `InfoBadge`, `InfoBar`, `ProgressBar`, `ProgressRing`, `ToolTip`
-- **Windows Community Toolkit:** `Segmented`, `SettingsCard`, `SettingsExpander`
+- **Windows Community Toolkit:** `ContentSizer`, `GridSplitter`, `PropertySizer`, `Segmented`, `SettingsCard`,
+  `SettingsExpander`
 
 ## What v-model binds
 
 | `v-model` is | on |
 | --- | --- |
-| the value | TextBox, PasswordBox, AutoSuggestBox, NumberBox, Slider, RatingControl, ComboBox, RadioButtons, DatePicker, TimePicker, CalendarDatePicker, CalendarView |
+| the value | TextBox, PasswordBox, AutoSuggestBox, NumberBox, Slider, PropertySizer, RatingControl, ComboBox, RadioButtons, DatePicker, TimePicker, CalendarDatePicker, CalendarView |
 | on or off | CheckBox, ToggleSwitch, ToggleButton, ToggleSplitButton, AppBarToggleButton, MenuFlyoutItem |
-| the selected index | ListView, TabView, SelectorBar, Segmented |
+| the selected index | ListView, GridView, TabView, SelectorBar, Segmented |
+| the selected item | TableView |
 
 | Open or closed | on |
 | --- | --- |

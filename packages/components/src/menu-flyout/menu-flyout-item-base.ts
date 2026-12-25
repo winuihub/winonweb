@@ -27,6 +27,8 @@ export class WinMenuFlyoutItemBase extends WinElement implements MenuEntry {
    */
   declare icon: string | undefined;
   declare protected _hasIconSlot: boolean;
+  /** The padding of the menu it is in. */
+  protected narrow = true;
 
   constructor() {
     super();
@@ -62,6 +64,7 @@ export class WinMenuFlyoutItemBase extends WinElement implements MenuEntry {
 
   /** @internal Set by the menu: shared columns and padding (WinUI CheckPlaceholderStates, PaddingSizeStates). */
   applyMenuLayout(check: boolean, icon: boolean, narrow: boolean): void {
+    this.narrow = narrow;
     this.setState('has-check', check);
     this.setState('has-icon', icon);
     this.setState('narrow', narrow);

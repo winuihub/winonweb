@@ -34,6 +34,8 @@ export interface FlyoutShowOptions {
   y?: number;
   /** Overrides the `placement` attribute for this opening. */
   placement?: FlyoutPlacement;
+  /** The space between the anchor and the flyout, 4 by default. */
+  gap?: number;
 }
 
 export type InputKind = 'mouse' | 'pen' | 'touch' | 'keyboard' | 'none';
@@ -69,8 +71,16 @@ function trackInput(): void {
 export function focusPath(): Node[] {
   let active = document.activeElement;
   while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  return active ? composedPathOf(active) : [];
+}
+
+/** A node, then all it is shown in: its slot, its parent, and the host of its shadow tree. */
+function composedPathOf(node: Node): Node[] {
   const path: Node[] = [];
-  for (let n: Node | null = active; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) path.push(n);
+  for (let n: Node | null = node; n; ) {
+    path.push(n);
+    n = (n instanceof Element ? n.assignedSlot : null) ?? (n instanceof ShadowRoot ? n.host : n.parentNode);
+  }
   return path;
 }
 
@@ -111,6 +121,7 @@ export abstract class WinFlyoutBase extends WinElement {
   #target: Element | null = null;
   #point: { x: number; y: number } | null = null;
   #placementOverride: FlyoutPlacement | null = null;
+  #gap = ANCHOR_GAP;
   #restoreFocus: HTMLElement | null = null;
   #shown = false;
   /** Whether what it was placed against has moved since. */
@@ -148,6 +159,7 @@ export abstract class WinFlyoutBase extends WinElement {
     this.#target = target;
     this.#point = options.x !== undefined && options.y !== undefined ? { x: options.x, y: options.y } : null;
     this.#placementOverride = options.placement ?? null;
+    this.#gap = options.gap ?? ANCHOR_GAP;
     if (this.open && this.#shown) this.reposition();
     this.open = true;
   }
@@ -255,6 +267,7 @@ export abstract class WinFlyoutBase extends WinElement {
         getComputedStyle(this.#target).direction === 'rtl',
         vw,
         vh,
+        this.#gap,
       ));
     }
     left = Math.max(0, Math.min(left, vw - w));
@@ -316,6 +329,7 @@ export abstract class WinFlyoutBase extends WinElement {
     this.#target = null;
     this.#point = null;
     this.#placementOverride = null;
+    this.#gap = ANCHOR_GAP;
     this.dispatchEvent(new Event('close'));
   }
 
@@ -376,7 +390,8 @@ export abstract class WinFlyoutBase extends WinElement {
   #onFocusOut = (e: FocusEvent): void => {
     if (!this.open) return;
     const next = e.relatedTarget as Node | null;
-    if (!next || this.contains(next) || this.shadowRoot?.contains(next)) return;
+    // Also through slots: the items of a menu bar's menu are not in the menu but in the item around it.
+    if (!next || composedPathOf(next).includes(this)) return;
     this.#restoreFocus = null;
     this.hide();
   };
@@ -391,24 +406,25 @@ export function place(
   rtl: boolean,
   vw: number,
   vh: number,
+  gap = ANCHOR_GAP,
 ): { left: number; top: number; side: FlyoutSide } {
   const [first, align] = placement.split('-') as ['top' | 'bottom' | 'left' | 'right', 'start' | 'end' | undefined];
   const fits = {
-    top: r.top - ANCHOR_GAP - h >= 0,
-    bottom: r.bottom + ANCHOR_GAP + h <= vh,
-    left: r.left - ANCHOR_GAP - w >= 0,
-    right: r.right + ANCHOR_GAP + w <= vw,
+    top: r.top - gap - h >= 0,
+    bottom: r.bottom + gap + h <= vh,
+    left: r.left - gap - w >= 0,
+    right: r.right + gap + w <= vw,
   };
   const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' } as const;
   const side = !fits[first] && fits[opposite[first]] ? opposite[first] : first;
   let left: number;
   let top: number;
   if (side === 'top' || side === 'bottom') {
-    top = side === 'top' ? r.top - ANCHOR_GAP - h : r.bottom + ANCHOR_GAP;
+    top = side === 'top' ? r.top - gap - h : r.bottom + gap;
     if (!align) left = r.left + r.width / 2 - w / 2;
     else left = (align === 'start') !== rtl ? r.left : r.right - w;
   } else {
-    left = side === 'left' ? r.left - ANCHOR_GAP - w : r.right + ANCHOR_GAP;
+    left = side === 'left' ? r.left - gap - w : r.right + gap;
     top = !align ? r.top + r.height / 2 - h / 2 : align === 'start' ? r.top : r.bottom - h;
   }
   return { left, top, side };

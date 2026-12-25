@@ -96,22 +96,27 @@ Each file is imported as `@winonweb/components/button.js`. The gallery has every
 | `command-bar.js` | `<win-command-bar>`, `<win-app-bar-button>`, `<win-app-bar-toggle-button>`, `<win-app-bar-separator>` |
 | `combo-box.js` | `<win-combo-box>`, `<win-combo-box-item>` |
 | `content-dialog.js` | `<win-content-dialog>` |
+| `content-sizer.js` | `<win-content-sizer>` |
 | `calendar-date-picker.js` | `<win-calendar-date-picker>` |
 | `calendar-view.js` | `<win-calendar-view>` |
 | `date-picker.js` | `<win-date-picker>` |
 | `drop-down-button.js` | `<win-drop-down-button>` |
 | `expander.js` | `<win-expander>` |
 | `flyout.js` | `<win-flyout>` |
+| `grid-splitter.js` | `<win-grid-splitter>` |
+| `grid-view.js` | `<win-grid-view>`, `<win-grid-view-group>`, `<win-grid-view-item>` |
 | `hyperlink-button.js` | `<win-hyperlink-button>` |
 | `info-badge.js` | `<win-info-badge>` |
 | `info-bar.js` | `<win-info-bar>` |
 | `list-view.js` | `<win-list-view>`, `<win-list-view-group>`, `<win-list-view-item>` |
+| `menu-bar.js` | `<win-menu-bar>`, `<win-menu-bar-item>` |
 | `menu-flyout.js` | `<win-menu-flyout>`, `<win-menu-flyout-item>`, `<win-menu-flyout-separator>`, `<win-menu-flyout-sub-item>` |
 | `navigation-view.js` | `<win-navigation-view>`, `<win-navigation-view-item>`, `<win-navigation-view-item-header>`, `<win-navigation-view-item-separator>` |
 | `number-box.js` | `<win-number-box>` |
 | `password-box.js` | `<win-password-box>` |
 | `progress-bar.js` | `<win-progress-bar>` |
 | `progress-ring.js` | `<win-progress-ring>` |
+| `property-sizer.js` | `<win-property-sizer>` |
 | `radio-button.js` | `<win-radio-button>`, `<win-radio-group>` |
 | `rating-control.js` | `<win-rating-control>` |
 | `segmented.js` | `<win-segmented>`, `<win-segmented-item>` |
@@ -121,13 +126,16 @@ Each file is imported as `@winonweb/components/button.js`. The gallery has every
 | `slider.js` | `<win-slider>` |
 | `split-button.js` | `<win-split-button>` |
 | `tab-view.js` | `<win-tab-view>`, `<win-tab-view-item>` |
+| `table-view.js` | `<win-table-view>`, `<win-table-view-column>` |
 | `teaching-tip.js` | `<win-teaching-tip>` |
 | `text-box.js` | `<win-text-box>` |
 | `time-picker.js` | `<win-time-picker>` |
+| `title-bar.js` | `<win-title-bar>` |
 | `toggle-button.js` | `<win-toggle-button>` |
 | `toggle-split-button.js` | `<win-toggle-split-button>` |
 | `toggle-switch.js` | `<win-toggle-switch>` |
 | `tooltip.js` | `<win-tooltip>` |
+| `tree-view.js` | `<win-tree-view>`, `<win-tree-view-item>` |
 
 ## Angular
 

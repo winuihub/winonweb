@@ -12,7 +12,7 @@ ones in Windows 11 apps, for React, Vue, Angular or plain HTML.
 
 **[Try every control in the gallery](https://winuihub.com/winonweb/)** &nbsp;&middot;&nbsp; [Install](#install) &nbsp;&middot;&nbsp; [Controls](#controls) &nbsp;&middot;&nbsp; [Changelog](CHANGELOG.md)
 
-> **Beta.** All 39 controls work, and names may still change before 0.1.0.
+> **Beta.** All 47 controls work, and names may still change before 0.1.0.
 > Something missing or wrong? [Tell us](https://github.com/winuihub/winonweb/issues).
 
 ## Is it for you?
@@ -93,13 +93,14 @@ Each name opens its page in the gallery, with live examples, code and API.
 | **Date and time** | [CalendarDatePicker](https://winuihub.com/winonweb/#/calendar-date-picker), [CalendarView](https://winuihub.com/winonweb/#/calendar-view), [DatePicker](https://winuihub.com/winonweb/#/date-picker), [TimePicker](https://winuihub.com/winonweb/#/time-picker) |
 | **Navigation** | [BreadcrumbBar](https://winuihub.com/winonweb/#/breadcrumb-bar), [NavigationView](https://winuihub.com/winonweb/#/navigation-view), [SelectorBar](https://winuihub.com/winonweb/#/selector-bar), [TabView](https://winuihub.com/winonweb/#/tab-view) |
 | **Dialogs and flyouts** | [ContentDialog](https://winuihub.com/winonweb/#/content-dialog), [Flyout](https://winuihub.com/winonweb/#/flyout), [TeachingTip](https://winuihub.com/winonweb/#/teaching-tip) |
-| **Menus and toolbars** | [CommandBar](https://winuihub.com/winonweb/#/command-bar), [MenuFlyout](https://winuihub.com/winonweb/#/menu-flyout) |
-| **Lists and layout** | [Expander](https://winuihub.com/winonweb/#/expander), [ListView](https://winuihub.com/winonweb/#/list-view) |
+| **Menus and toolbars** | [CommandBar](https://winuihub.com/winonweb/#/command-bar), [MenuBar](https://winuihub.com/winonweb/#/menu-bar), [MenuFlyout](https://winuihub.com/winonweb/#/menu-flyout) |
+| **Collections** | [GridView](https://winuihub.com/winonweb/#/grid-view), [ListView](https://winuihub.com/winonweb/#/list-view), [TableView](https://winuihub.com/winonweb/#/table-view), [TreeView](https://winuihub.com/winonweb/#/tree-view) |
+| **Layout** | [Expander](https://winuihub.com/winonweb/#/expander), [TitleBar](https://winuihub.com/winonweb/#/title-bar) |
 | **Status and info** | [InfoBadge](https://winuihub.com/winonweb/#/info-badge), [InfoBar](https://winuihub.com/winonweb/#/info-bar), [ProgressBar](https://winuihub.com/winonweb/#/progress-bar), [ProgressRing](https://winuihub.com/winonweb/#/progress-ring), [ToolTip](https://winuihub.com/winonweb/#/tooltip) |
-| **Windows Community Toolkit** | [Segmented](https://winuihub.com/winonweb/#/segmented), [SettingsCard](https://winuihub.com/winonweb/#/settings-card), [SettingsExpander](https://winuihub.com/winonweb/#/settings-expander) |
+| **Windows Community Toolkit** | [ContentSizer](https://winuihub.com/winonweb/#/content-sizer), [GridSplitter](https://winuihub.com/winonweb/#/grid-splitter), [PropertySizer](https://winuihub.com/winonweb/#/property-sizer), [Segmented](https://winuihub.com/winonweb/#/segmented), [SettingsCard](https://winuihub.com/winonweb/#/settings-card), [SettingsExpander](https://winuihub.com/winonweb/#/settings-expander) |
 
-Not there yet: TreeView, DataGrid, ColorPicker and others, and virtualization: a ListView has all its items in
-the page, so a very long list can get slow. [What comes next](todo.md)
+Not there yet: ColorPicker, PersonPicture and others, editing in a TableView, and virtualization: a ListView or a
+TableView has all its items in the page, so a very long one can get slow. [What comes next](todo.md)
 
 ## What you get
 
@@ -113,7 +114,7 @@ the page, so a very long list can get slow. [What comes next](todo.md)
   move when one is added or removed.
 - **WinUI's keyboard behavior**: arrow keys, Home and End, Escape, and focus that goes back to where it was.
 - **Real form fields.** Input controls take part in `<form>`, validation and reset.
-- **Small builds.** Only what you import: Button is 9 kB gzipped, ten common controls 43 kB, all of them 141 kB.
+- **Small builds.** Only what you import: Button is 9 kB gzipped, ten common controls 43 kB, all of them 165 kB.
 - **TypeScript types** for every property and event.
 - **Server rendering** in Next.js, Nuxt and Angular.
 - **Icons on every system**: WinUI's own on Windows, and Microsoft's Fluent UI System Icons elsewhere.

@@ -106,6 +106,31 @@ half-pixel offsets) and compared with 2x Gallery captures:
   Items that are added, removed or reordered: the times, distances and curves are those of WinUI's source, and a film of
   the running control has the same to within a frame. Not copied: the entrance of a list when it first shows, and the
   fade when all of its items are replaced. Both show at once here.
+- GridView: compared with the running control in 11 scenes, light and dark: selection with and without check boxes,
+  hover, press, disabled, focus, a header, tiles of different sizes, scrolling, groups and right to left. 220 boxes are
+  on the same device pixel. As in ListView, a disabled item always fades here and the keyboard skips it. High contrast
+  follows the template. Items that move to another row follow WinUI's source, and were not filmed.
+- TreeView: compared with the running control in 9 scenes, light and dark: one and several levels, hover, press,
+  selected, disabled, check boxes in all three states, focus, items with an icon, scrolling and right to left. Every
+  box is on the same device pixel. Opening and closing does not move, as a film of the running control shows. High
+  contrast follows the template.
+- TableView: compared with the running control of Windows App SDK 2.7.1-experimental, the only release line that has it
+  so far, in 27 scenes, light and dark: the three densities, all grid lines, hover, press, selected, sorted, focus,
+  disabled, a header while its column is resized, column widths, scrolling, banded rows, no rows, no headers and right to left. Every box is on the same
+  device pixel. What remains is text anti-aliasing, the band behind the headers, which has square corners in WinUI that
+  stick out of the round border, and from right to left the text that is too long, up to a few pixels to the side.
+  In WinUI Tab leaves the table from a control in a cell; here it goes on to the next control. High contrast follows
+  the source. When a stable release has the control, it has to be compared again.
+- MenuBar: compared with the running control in 9 scenes, light and dark: hover, press, open, focus, disabled, two
+  open menus and right to left. All 54 boxes are on the same device pixel. High contrast follows the template.
+- TitleBar: compared with the running control in 11 scenes, light and dark: buttons, icon, title, content, headers, an
+  inactive window, focus, four widths and right to left. Every box is on the same device pixel. Three things differ on
+  purpose: WinUI does not mirror the back arrow from right to left in a TitleBar, keeps twice the room for the
+  window's buttons at twice the resolution, and brings the title back a little later than it could. Not tried in an
+  installed web app or in Electron.
+- GridSplitter, ContentSizer and PropertySizer: compared with the Windows Community Toolkit's own controls (8.2) in 6
+  scenes, light and dark. No box differs, and no pixel by more than 40 levels. At a limit the Toolkit refuses the last step of a drag, where
+  ours goes to the limit. Ours have a name for screen readers; the Toolkit's text for it is missing in 8.2.
 - Page transitions (`@winonweb/tokens/motion`): the values are those of WinUI's source, and a film of a running Frame has
   the same to within a frame, in all five transitions, forward and back. In `drill-in` the new page starts when the old
   one is gone, 100 ms later than in WinUI, which shows both.

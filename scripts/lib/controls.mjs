@@ -13,8 +13,8 @@ const NAMES = { Checkbox: 'CheckBox', Tooltip: 'ToolTip', RadioGroup: 'RadioButt
 /** The words of event names, which HTML writes without capitals. */
 const EVENTS = `
   actionButtonClick addTabButtonClick backRequested closeButtonClick closeRequested displayChanged displayModeChanged
-  itemClick itemInvoked paneClosed paneClosing paneOpened paneOpening primaryButtonClick querySubmitted
-  secondaryButtonClick selectionChanged suggestionChosen tabCloseRequested tabReorder textChanged textSubmitted
+  itemClick itemInvoked paneClosed paneClosing paneOpened paneOpening paneToggleRequested primaryButtonClick querySubmitted
+  columnResized secondaryButtonClick selectionChanged sorted sorting suggestionChosen tabCloseRequested tabReorder textChanged textSubmitted
   change close closed closing collapsed expanding input invoked open opened
 `.trim().split(/\s+/);
 
@@ -37,6 +37,7 @@ const MODELS = {
   DatePicker: { modelValue: ['value', 'change'], open: ['open', 'open', 'close'] },
   Expander: { expanded: ['expanded', 'expanding', 'collapsed'] },
   Flyout: { open: ['open', 'open', 'close'] },
+  GridView: { modelValue: ['selectedIndex', 'selectionchanged'] },
   InfoBar: { open: ['open', 'closed'] },
   ListView: { modelValue: ['selectedIndex', 'selectionchanged'] },
   MenuFlyout: { open: ['open', 'open', 'close'] },
@@ -44,12 +45,14 @@ const MODELS = {
   NavigationView: { paneOpen: ['paneOpen', 'paneopened', 'paneclosed'] },
   NumberBox: { modelValue: ['value', 'change'] },
   PasswordBox: { modelValue: ['value', 'input'] },
+  PropertySizer: { modelValue: ['value', 'input'] },
   RadioButtons: { modelValue: ['value', 'change'] },
   RatingControl: { modelValue: ['value', 'change'] },
   Segmented: { modelValue: ['selectedIndex', 'selectionchanged'] },
   SelectorBar: { modelValue: ['selectedIndex', 'selectionchanged'] },
   SettingsExpander: { expanded: ['expanded', 'expanding', 'collapsed'] },
   Slider: { modelValue: ['value', 'input'] },
+  TableView: { modelValue: ['selectedItem', 'selectionchanged'] },
   TabView: { modelValue: ['selectedIndex', 'selectionchanged'] },
   TeachingTip: { open: ['open', 'closed'] },
   TextBox: { modelValue: ['value', 'input'] },

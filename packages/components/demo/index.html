@@ -453,6 +453,24 @@
             </win-content-dialog>
           </div>
 
+          <h3>MenuBar</h3>
+          <win-menu-bar aria-label="Notes">
+            <win-menu-bar-item text="File">
+              <win-menu-flyout-item accelerator="Ctrl+N">New</win-menu-flyout-item>
+              <win-menu-flyout-item accelerator="Ctrl+O">Open...</win-menu-flyout-item>
+              <win-menu-flyout-separator></win-menu-flyout-separator>
+              <win-menu-flyout-item>Exit</win-menu-flyout-item>
+            </win-menu-bar-item>
+            <win-menu-bar-item text="View">
+              <win-menu-flyout-item type="toggle" checked>Status bar</win-menu-flyout-item>
+              <win-menu-flyout-sub-item text="Zoom">
+                <win-menu-flyout-item>In</win-menu-flyout-item>
+                <win-menu-flyout-item>Out</win-menu-flyout-item>
+              </win-menu-flyout-sub-item>
+            </win-menu-bar-item>
+            <win-menu-bar-item text="Disabled" disabled><win-menu-flyout-item>Never</win-menu-flyout-item></win-menu-bar-item>
+          </win-menu-bar>
+
           <h3>MenuFlyout</h3>
           <div class="row">
             <win-button id="mf-options">Options</win-button>
@@ -819,6 +837,64 @@
             <win-info-badge severity="caution" severity-icon aria-label="Warning"></win-info-badge>
             <win-info-badge severity="critical" severity-icon aria-label="Failed"></win-info-badge>
           </div>
+          <h3>GridView</h3>
+          <div class="row" style="align-items: start">
+            <win-grid-view aria-label="Extended" selection-mode="extended" style="width: 330px">
+              <win-grid-view-item selected><div style="width: 104px; height: 72px; background: steelblue"></div></win-grid-view-item>
+              <win-grid-view-item><div style="height: 72px; width: 104px; background: seagreen"></div></win-grid-view-item>
+              <win-grid-view-item><div style="height: 72px; width: 104px; background: tomato"></div></win-grid-view-item>
+              <win-grid-view-item>Text</win-grid-view-item>
+              <win-grid-view-item selected disabled>Disabled</win-grid-view-item>
+            </win-grid-view>
+            <win-grid-view aria-label="Multiple" selection-mode="multiple" style="width: 330px; height: 170px">
+              <win-grid-view-group header="Fruit">
+                <win-grid-view-item selected><div style="width: 96px; height: 64px">Apple</div></win-grid-view-item>
+                <win-grid-view-item>Banana</win-grid-view-item>
+                <win-grid-view-item>Cherry</win-grid-view-item>
+                <win-grid-view-item>Mango</win-grid-view-item>
+              </win-grid-view-group>
+              <win-grid-view-group header="Vegetables">
+                <win-grid-view-item>Carrot</win-grid-view-item>
+                <win-grid-view-item>Leek</win-grid-view-item>
+              </win-grid-view-group>
+            </win-grid-view>
+          </div>
+          <h3>TitleBar</h3>
+          <win-title-bar heading="My app"></win-title-bar>
+          <win-title-bar heading="My app" subtitle="Preview" back-button-visible pane-toggle-button-visible>
+            <span slot="icon">&#xE8A5;</span>
+            <win-auto-suggest-box placeholder="Search" aria-label="Search" style="width: 300px"></win-auto-suggest-box>
+            <win-button slot="right-header">Sign in</win-button>
+          </win-title-bar>
+          <h3>TreeView</h3>
+          <div class="row" style="align-items: start">
+            <win-tree-view aria-label="Files" style="width: 260px">
+              <win-tree-view-item expanded>Work
+                <win-tree-view-item expanded>Budget
+                  <win-tree-view-item selected>2025</win-tree-view-item>
+                  <win-tree-view-item>2026</win-tree-view-item>
+                </win-tree-view-item>
+                <win-tree-view-item>Plan</win-tree-view-item>
+                <win-tree-view-item disabled>Notes</win-tree-view-item>
+              </win-tree-view-item>
+              <win-tree-view-item>Personal
+                <win-tree-view-item>Photos</win-tree-view-item>
+              </win-tree-view-item>
+            </win-tree-view>
+            <win-tree-view aria-label="Files to copy" selection-mode="multiple" style="width: 260px">
+              <win-tree-view-item expanded>Work
+                <win-tree-view-item expanded>Budget
+                  <win-tree-view-item selected>2025</win-tree-view-item>
+                  <win-tree-view-item>2026</win-tree-view-item>
+                </win-tree-view-item>
+                <win-tree-view-item>Plan</win-tree-view-item>
+                <win-tree-view-item disabled>Notes</win-tree-view-item>
+              </win-tree-view-item>
+              <win-tree-view-item>Personal
+                <win-tree-view-item>Photos</win-tree-view-item>
+              </win-tree-view-item>
+            </win-tree-view>
+          </div>
           <h3>ListView</h3>
           <div class="row" style="align-items: start">
             <win-list-view aria-label="Single" selected-index="1" style="width: 200px">
@@ -844,6 +920,42 @@
               </win-list-view-group>
             </win-list-view>
           </div>
+          <h3>GridSplitter</h3>
+          <div style="display: grid; grid-template-columns: minmax(80px, 200px) auto minmax(80px, 1fr); width: 500px; height: 100px">
+            <div style="background: var(--win-card-background-fill-color-default)"></div>
+            <win-grid-splitter aria-label="Width of the first column"></win-grid-splitter>
+            <div style="background: var(--win-card-background-fill-color-default)"></div>
+          </div>
+          <h3>ContentSizer</h3>
+          <div style="display: flex; width: 500px; height: 100px">
+            <div id="sized" style="width: 200px; min-width: 80px; max-width: 400px; background: var(--win-card-background-fill-color-default)"></div>
+            <win-content-sizer for="sized" aria-label="Width of the panel"></win-content-sizer>
+          </div>
+          <h3>PropertySizer</h3>
+          <div style="height: 60px; display: flex">
+            <win-property-sizer value="200" min="100" max="300" aria-label="Size"></win-property-sizer>
+            <win-property-sizer value="200" disabled aria-label="Size"></win-property-sizer>
+          </div>
+          <h3>Table view</h3>
+          <div class="row">
+            <win-table-view id="demo-table" aria-label="People" style="width: 560px; height: 206px">
+              <win-table-view-column header="Name" binding="name" width="*" sort-direction="ascending"></win-table-view-column>
+              <win-table-view-column header="City" binding="city"></win-table-view-column>
+              <win-table-view-column header="Age" binding="age" width="auto"></win-table-view-column>
+              <win-table-view-column header="Note" binding="note" width="*" no-sort></win-table-view-column>
+            </win-table-view>
+            <script type="module">
+              const table = document.getElementById('demo-table');
+              table.itemsSource = [
+                { name: 'Emma', city: 'Oslo', age: 34, note: 'Likes long walks' },
+                { name: 'Liam', city: 'Lisbon', age: 28, note: '' },
+                { name: 'Olivia', city: 'Berlin', age: 41, note: 'Plays the cello' },
+                { name: 'Noah', city: 'Madrid', age: 19, note: 'New' },
+                { name: 'Ava', city: 'Zagreb', age: 56, note: 'On leave' },
+              ];
+            </script>
+          </div>
+
           <h3>Segmented</h3>
           <win-segmented aria-label="View" selected-index="0">
             <win-segmented-item icon="&#xE8FD;">Items</win-segmented-item>

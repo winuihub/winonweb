@@ -36,12 +36,15 @@ const server = createServer((req, res) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const address = `http://127.0.0.1:${server.address().port}/`;
 
-/** In the page: what is wrong, as [rule, help, element, why]. The swatches show a color as it is, also a disabled one. */
+/**
+ * In the page: what is wrong, as [rule, help, element, why]. The swatches show a color as it is, also a disabled one.
+ * An item with items in it is named by its own text, not theirs, which axe takes for a name that misses text.
+ */
 const look = () =>
   window.axe
     .run({ exclude: ['gallery-resources .swatch'] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], resultTypes: ['violations'] })
     .then(({ violations }) =>
-      violations.flatMap((v) => v.nodes.map((n) => [v.id, v.help, n.target.flat().join(' >> '), n.failureSummary.split('\n').slice(1).join('; ').trim()])),
+      violations.flatMap((v) => v.nodes.filter((n) => v.id !== 'label-content-name-mismatch' || !/win-(tree-view|menu-bar)-item[^ ]*$/.test(n.target.flat().at(-1))).map((n) => [v.id, v.help, n.target.flat().join(' >> '), n.failureSummary.split('\n').slice(1).join('; ').trim()])),
     );
 
 /** In the page: everything open in the top layer, through shadow roots. */
@@ -55,13 +58,13 @@ const OPENERS = [
   'win-button', 'win-hyperlink-button', 'win-drop-down-button', 'win-combo-box', 'win-auto-suggest-box',
   'win-number-box', 'win-split-button [part="secondary"]', 'win-toggle-split-button [part="secondary"]',
   'win-breadcrumb-bar [part="more"]', 'win-navigation-view-item', 'win-date-picker', 'win-time-picker',
-  'win-calendar-date-picker', 'win-command-bar [part="more"]',
+  'win-calendar-date-picker', 'win-command-bar [part="more"]', 'win-menu-bar-item [part="base"]',
 ].map((s) => `.sample ${s}`).join(', ');
 
 const MUST_OPEN = [
   'win-button', 'win-drop-down-button', 'win-combo-box', 'win-auto-suggest-box', 'win-number-box', 'win-split-button',
   'win-toggle-split-button', 'win-breadcrumb-bar', 'win-navigation-view-item', 'win-menu-flyout-sub-item',
-  'win-date-picker', 'win-time-picker', 'win-calendar-date-picker', 'win-command-bar',
+  'win-date-picker', 'win-time-picker', 'win-calendar-date-picker', 'win-command-bar', 'win-menu-bar-item',
 ];
 
 const browser = await chromium.launch();

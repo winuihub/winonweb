@@ -46,8 +46,6 @@ export class WinMenuFlyout extends WinFlyoutBase {
   readonly popupKind = 'menu';
 
   readonly #level = new MenuLevel(this, () => this.popup);
-  /** WinUI picks the item padding from the device that opened the menu: narrow for mouse, pen and keyboard. */
-  #narrow = true;
 
   constructor() {
     super();
@@ -57,11 +55,6 @@ export class WinMenuFlyout extends WinFlyoutBase {
   /** The menu's items, in order. */
   get items(): HTMLElement[] {
     return this.#level.entries();
-  }
-
-  /** @internal Whether the open menu uses narrow padding; read by sub-menus. */
-  get narrow(): boolean {
-    return this.#narrow;
   }
 
   override render() {
@@ -80,9 +73,10 @@ export class WinMenuFlyout extends WinFlyoutBase {
   }
 
   protected override willShow(input: InputKind): void {
-    this.#narrow = input === 'mouse' || input === 'pen' || input === 'keyboard';
-    this.setState('narrow', this.#narrow);
-    this.#level.layout(this.#narrow);
+    // WinUI picks the item padding from the device that opened the menu: narrow for mouse, pen and keyboard.
+    const narrow = input === 'mouse' || input === 'pen' || input === 'keyboard';
+    this.setState('narrow', narrow);
+    this.#level.layout(narrow);
   }
 
   // A keyboard opening focuses the first item; a pointer opening focuses the menu, so

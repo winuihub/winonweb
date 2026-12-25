@@ -99,11 +99,11 @@ const FAMILIES = [
   'button', 'accent-button', 'subtle-button', 'toggle-button', 'hyperlink-button', 'drop-down-button', 'split-button',
   'text-control', 'number-box', 'auto-suggest-box', 'navigation-view', 'top-navigation-view', 'check-box', 'radio-button',
   'radio-buttons', 'toggle-switch', 'slider', 'combo-box', 'combo-box-item', 'rating-control', 'list-view-item',
-  'list-view-header-item', 'calendar-view', 'calendar-date-picker', 'date-picker', 'time-picker', 'looping-selector',
-  'date-time-picker-flyout-button', 'flyout', 'menu-flyout', 'menu-flyout-item', 'menu-flyout-sub-item', 'menu-flyout-separator',
+  'list-view-header-item', 'grid-view-item', 'grid-view-header-item', 'tree-view-item', 'tabular-surface', 'resize-gripper', 'sort-indicator', 'calendar-view', 'calendar-date-picker', 'date-picker', 'time-picker', 'looping-selector',
+  'date-time-picker-flyout-button', 'flyout', 'menu-bar', 'menu-bar-item', 'menu-flyout', 'menu-flyout-item', 'menu-flyout-sub-item', 'menu-flyout-separator',
   'tool-tip', 'teaching-tip', 'content-dialog', 'info-bar', 'info-badge', 'progress-bar', 'progress-ring', 'expander',
-  'breadcrumb-bar', 'selector-bar-item', 'tab-view', 'command-bar', 'app-bar-button', 'app-bar-toggle-button',
-  'app-bar-separator', 'segmented', 'segmented-item', 'segmented-pill', 'pivot-item', 'button-item', 'settings-card',
+  'breadcrumb-bar', 'selector-bar-item', 'tab-view', 'command-bar', 'title-bar', 'app-bar-button', 'app-bar-toggle-button',
+  'app-bar-separator', 'sizer-base', 'segmented', 'segmented-item', 'segmented-pill', 'pivot-item', 'button-item', 'settings-card',
 ];
 /** The longest that fits: `--win-button-item-background` is no name of `button`. */
 const familyOf = (css: string): string | undefined =>

@@ -92,7 +92,7 @@ export class WinMenuFlyoutItem extends WinMenuFlyoutItemBase {
 
   /** The radio items this one is exclusive with, itself included. */
   #radioGroup(): WinMenuFlyoutItem[] {
-    const scope = this.closest('win-menu-flyout') ?? this.parentElement;
+    const scope = this.closest('win-menu-flyout, win-menu-bar-item') ?? this.parentElement;
     if (!scope) return [this];
     const candidates = this.group
       ? [...scope.querySelectorAll<WinMenuFlyoutItem>('win-menu-flyout-item[type="radio"]')].filter(

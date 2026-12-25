@@ -37,7 +37,7 @@ UPM = 2048
 ICONS = {
     # In the controls
     0xE70D: "chevron_down", 0xE70E: "chevron_up", 0xE710: "add", 0xE711: "dismiss",
-    0xE712: "more_horizontal", 0xE721: "search", 0xE73E: "checkmark", 0xE894: "dismiss",
+    0xE712: "more_horizontal", 0xE76C: "chevron_right", 0xE96D: "chevron_up", 0xE96E: "chevron_down", 0xE721: "search", 0xE73E: "checkmark", 0xE894: "dismiss",
     0xE8C9: "important", 0xE8FB: "checkmark", 0xE915: "circle filled", 0xE973: "chevron_left",
     0xE974: "chevron_right", 0xEA38: "text_asterisk", 0xEC8F: "chevron_up_down",
     0xEDD9: "caret_left filled", 0xEDDA: "caret_right filled", 0xEDDB: "caret_up filled",
@@ -46,7 +46,7 @@ ICONS = {
     # In examples, and in the gallery itself
     0xE700: "navigation", 0xE706: "weather_sunny", 0xE708: "weather_moon", 0xE70F: "edit", 0xE713: "settings",
     0xE715: "mail", 0xE71B: "link", 0xE72C: "arrow_clockwise", 0xE72D: "share",
-    0xE72E: "lock_closed", 0xE734: "star", 0xE735: "star filled", 0xE73A: "checkbox_checked", 0xE74C: "apps",
+    0xE72E: "lock_closed", 0xE737: "window", 0xE8E5: "document_arrow_right", 0xE734: "star", 0xE735: "star filled", 0xE73A: "checkbox_checked", 0xE74C: "apps",
     0xE74D: "delete", 0xE74E: "save", 0xE768: "play", 0xE769: "pause", 0xE771: "paint_brush", 0xE774: "globe", 0xE77B: "person", 0xE77F: "clipboard_paste",
     0xE787: "calendar_ltr", 0xE790: "color", 0xE7B8: "archive", 0xE7C4: "square_multiple",
     0xE80A: "table", 0xE80F: "home", 0xE823: "clock", 0xE82F: "lightbulb",

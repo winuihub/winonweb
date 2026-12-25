@@ -58,7 +58,7 @@
    * Before the controls' script has run, as on a page from a server: what is closed at first
    * would show as loose text.
    */
-  :is(win-tooltip, win-menu-flyout, win-flyout, win-teaching-tip, win-content-dialog,
+  :is(win-tooltip, win-menu-flyout, win-menu-bar-item, win-flyout, win-teaching-tip, win-content-dialog,
     win-combo-box-item, win-auto-suggest-box-item):not(:defined) {
     display: none;
   }

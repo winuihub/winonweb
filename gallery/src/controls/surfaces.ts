@@ -116,7 +116,6 @@ export const dialogs: Category = {
 const commandBar: Control = {
   id: 'command-bar',
   name: 'CommandBar',
-  isNew: true,
   glyph: 0xe712,
   summary: 'A toolbar: the main commands in view, the others in a "..." menu.',
   about: 'Use a command bar for the commands of a page or of what is selected in it. The main commands are buttons in the bar; the others go in its "..." menu, and so do the main ones that do not fit. Choosing a command closes the bar.',
@@ -251,12 +250,87 @@ const commandBar: Control = {
   ],
 };
 
+const menuBar: Control = {
+  id: 'menu-bar',
+  name: 'MenuBar',
+  isNew: true,
+  glyph: 0xe8fd,
+  summary: 'The menus of an app in a row: File, Edit, Help.',
+  about: 'Use a menu bar when an app has more commands than fit in a command bar, such as an editor. Put it at the top of the window. While one menu is open, the pointer or the Left and Right arrow keys open the others.',
+  tags: ['win-menu-bar', 'win-menu-bar-item'],
+  keywords: 'menubar application file edit view help commands',
+  examples: [
+    {
+      title: 'A simple menu bar',
+      options: [{ name: 'disabled', label: 'Disabled', type: 'boolean', value: false }],
+      html: (v) => `
+        <win-menu-bar aria-label="Notes"${attrs({ disabled: v.disabled })}>
+          <win-menu-bar-item text="File">
+            <win-menu-flyout-item value="new">New</win-menu-flyout-item>
+            <win-menu-flyout-item value="open">Open...</win-menu-flyout-item>
+            <win-menu-flyout-item value="save">Save</win-menu-flyout-item>
+            <win-menu-flyout-item value="exit">Exit</win-menu-flyout-item>
+          </win-menu-bar-item>
+          <win-menu-bar-item text="Edit">
+            <win-menu-flyout-item value="undo">Undo</win-menu-flyout-item>
+            <win-menu-flyout-item value="cut">Cut</win-menu-flyout-item>
+            <win-menu-flyout-item value="copy">Copy</win-menu-flyout-item>
+            <win-menu-flyout-item value="paste">Paste</win-menu-flyout-item>
+          </win-menu-bar-item>
+          <win-menu-bar-item text="Help">
+            <win-menu-flyout-item value="about">About</win-menu-flyout-item>
+          </win-menu-bar-item>
+        </win-menu-bar>
+        <output>Choose a command.</output>
+      `,
+      js: `
+        const said = document.querySelector('output');
+        document.querySelector('win-menu-bar').addEventListener('click', (e) => {
+          if (e.target.localName === 'win-menu-flyout-item') said.textContent = 'You chose ' + e.target.value;
+        });
+      `,
+    },
+    {
+      title: 'Shortcuts, submenus and choices',
+      html: `
+        <win-menu-bar aria-label="Editor">
+          <win-menu-bar-item text="File">
+            <win-menu-flyout-sub-item text="New">
+              <win-menu-flyout-item>Plain text</win-menu-flyout-item>
+              <win-menu-flyout-item>Rich text</win-menu-flyout-item>
+              <win-menu-flyout-item>Other formats...</win-menu-flyout-item>
+            </win-menu-flyout-sub-item>
+            <win-menu-flyout-item icon="&#xE8E5;" accelerator="Ctrl+O">Open...</win-menu-flyout-item>
+            <win-menu-flyout-item icon="&#xE74E;" accelerator="Ctrl+S">Save</win-menu-flyout-item>
+            <win-menu-flyout-separator></win-menu-flyout-separator>
+            <win-menu-flyout-item>Exit</win-menu-flyout-item>
+          </win-menu-bar-item>
+          <win-menu-bar-item text="View">
+            <win-menu-flyout-item type="toggle" checked>Status bar</win-menu-flyout-item>
+            <win-menu-flyout-separator></win-menu-flyout-separator>
+            <win-menu-flyout-item type="radio" group="orientation">Landscape</win-menu-flyout-item>
+            <win-menu-flyout-item type="radio" group="orientation" checked>Portrait</win-menu-flyout-item>
+            <win-menu-flyout-separator></win-menu-flyout-separator>
+            <win-menu-flyout-item type="radio" group="size">Small icons</win-menu-flyout-item>
+            <win-menu-flyout-item type="radio" group="size" checked>Medium icons</win-menu-flyout-item>
+            <win-menu-flyout-item type="radio" group="size">Large icons</win-menu-flyout-item>
+          </win-menu-bar-item>
+          <win-menu-bar-item text="Tools" disabled>
+            <win-menu-flyout-item>Options</win-menu-flyout-item>
+          </win-menu-bar-item>
+        </win-menu-bar>
+      `,
+    },
+  ],
+};
+
 export const menus: Category = {
   id: 'menus',
   name: 'Menus and toolbars',
   glyph: 0xe712,
   controls: [
     commandBar,
+    menuBar,
     {
       id: 'menu-flyout',
       name: 'MenuFlyout',
@@ -312,6 +386,95 @@ export const layout: Category = {
             <win-expander header="Delivery"${attrs({ 'expand-direction': v.direction !== 'down' && v.direction, disabled: v.disabled })} style="width: 320px">
               Orders leave our warehouse within two days.
             </win-expander>
+          `,
+        },
+      ],
+    },
+    {
+      id: 'title-bar',
+      name: 'TitleBar',
+      glyph: 0xe737,
+      isNew: true,
+      summary: 'The top row of an app: its name, a search box and more.',
+      about: 'Use a title bar at the top of a page that is an app. In an installed web app it can be the real title bar of the window: with "window-controls-overlay" in the "display_override" of its manifest, it keeps clear of the window\u2019s buttons and drags the window.',
+      tags: ['win-title-bar'],
+      keywords: 'window header app bar caption drag pwa electron window controls overlay back hamburger',
+      examples: [
+        {
+          title: 'A title bar',
+          options: [
+            { name: 'subtitle', label: 'Subtitle', type: 'boolean', value: true },
+            { name: 'back', label: 'Back button', type: 'boolean', value: true },
+            { name: 'canGoBack', label: 'There is a page to go back to', type: 'boolean', value: true },
+            { name: 'pane', label: 'Pane button', type: 'boolean', value: true },
+          ],
+          html: (v) => `
+            <win-title-bar heading="Notes"${attrs({
+              subtitle: v.subtitle && 'Preview',
+              'back-button-visible': v.back,
+              'back-button-disabled': v.back && !v.canGoBack,
+              'pane-toggle-button-visible': v.pane,
+            })}>
+              <span slot="icon">&#xE8A5;</span>
+            </win-title-bar>
+            <output>Press a button.</output>
+          `,
+          css: `
+            win-title-bar {
+              width: 100%;
+            }
+          `,
+          js: `
+            const bar = document.querySelector('win-title-bar');
+            const output = document.querySelector('output');
+            bar.addEventListener('backrequested', () => (output.textContent = 'Back'));
+            bar.addEventListener('panetogglerequested', () => (output.textContent = 'Open or close the pane'));
+          `,
+        },
+        {
+          title: 'With a search box and a navigation view',
+          html: `
+            <div class="app">
+              <win-title-bar heading="Mail" pane-toggle-button-visible>
+                <span slot="icon">&#xE715;</span>
+                <win-auto-suggest-box placeholder="Search mail" aria-label="Search mail"></win-auto-suggest-box>
+                <win-button slot="right-header">Sign in</win-button>
+              </win-title-bar>
+              <win-navigation-view label="Mail" no-pane-toggle no-settings back-button="collapsed" pane-display-mode="left-compact">
+                <win-navigation-view-item slot="menu" icon="&#xE715;" selected>Inbox</win-navigation-view-item>
+                <win-navigation-view-item slot="menu" icon="&#xE8A5;">Drafts</win-navigation-view-item>
+                <p>The title makes way for the search box when there is no room for both.</p>
+              </win-navigation-view>
+            </div>
+          `,
+          css: `
+            .app {
+              display: flex;
+              flex-direction: column;
+              width: 100%;
+              height: 320px;
+              border: 1px solid var(--win-control-stroke-color-default);
+              border-radius: 8px;
+              overflow: hidden;
+              background: var(--win-solid-background-fill-color-base);
+            }
+            win-auto-suggest-box {
+              width: 260px;
+            }
+            win-navigation-view {
+              flex: 1;
+            }
+            p {
+              margin: 0;
+              padding: 24px;
+            }
+          `,
+          js: `
+            const nav = document.querySelector('win-navigation-view');
+
+            document.querySelector('win-title-bar').addEventListener('panetogglerequested', () => {
+              nav.paneOpen = !nav.paneOpen;
+            });
           `,
         },
       ],

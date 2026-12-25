@@ -155,6 +155,171 @@ export const toolkit: Category = {
   glyph: 0xe74c,
   controls: [
     {
+      id: 'content-sizer',
+      name: 'ContentSizer',
+      glyph: 0xe8a1,
+      isNew: true,
+      summary: 'A bar that makes a panel wider or higher.',
+      about: 'Use a content sizer to let people resize one element, such as a panel at the side. Between two columns of a grid use a GridSplitter, and for a size that is in a property a PropertySizer. From the Windows Community Toolkit.',
+      tags: ['win-content-sizer'],
+      keywords: 'resize splitter handle drag gripper panel wct',
+      examples: [
+        {
+          title: 'A panel at the side',
+          options: [
+            { name: 'side', label: 'The panel is', type: 'choice', value: 'start', choices: [['start', 'At the start'], ['end', 'At the end']] },
+            { name: 'disabled', label: 'Disabled', type: 'boolean', value: false },
+          ],
+          html: (v) => {
+            const panel = '<div id="panel" class="pane">120 to 320 wide</div>';
+            const sizer = `<win-content-sizer for="panel" aria-label="Width of the panel"${attrs({ 'drag-inverted': v.side === 'end', disabled: v.disabled })}></win-content-sizer>`;
+            const page = '<div class="pane page">The page</div>';
+            return `
+            <div class="app">
+              ${v.side === 'end' ? page : panel}
+              ${sizer}
+              ${v.side === 'end' ? panel : page}
+            </div>
+          `;
+          },
+          css: `
+            .app {
+              display: flex;
+              width: 100%;
+              height: 200px;
+            }
+            .pane {
+              display: grid;
+              place-items: center;
+              background: var(--win-card-background-fill-color-default);
+            }
+            #panel {
+              width: 200px;
+              min-width: 120px;
+              max-width: 320px;
+            }
+            .page {
+              flex: 1;
+              min-width: 0;
+            }
+          `,
+        },
+      ],
+    },
+    {
+      id: 'grid-splitter',
+      name: 'GridSplitter',
+      glyph: 0xf0e2,
+      isNew: true,
+      summary: 'A bar that resizes the columns or rows of a grid.',
+      about: 'Use a grid splitter between two parts of a page that share the room, such as a list and what is chosen in it. Give the columns a minmax(), so that neither gets too small. From the Windows Community Toolkit.',
+      tags: ['win-grid-splitter'],
+      keywords: 'resize split pane columns rows gripper drag handle divider wct',
+      examples: [
+        {
+          title: 'Columns',
+          options: [
+            { name: 'thumb', label: 'Grip', type: 'boolean', value: true },
+            { name: 'snap', label: 'Snap to steps of 40', type: 'boolean', value: false },
+            { name: 'disabled', label: 'Disabled', type: 'boolean', value: false },
+          ],
+          html: (v) => `
+            <div class="app">
+              <div class="pane">At least 100</div>
+              <win-grid-splitter aria-label="Width of the first column"${attrs({ 'no-thumb': !v.thumb, 'drag-increment': v.snap && 40, disabled: v.disabled })}></win-grid-splitter>
+              <div class="pane">The rest</div>
+            </div>
+          `,
+          css: `
+            .app {
+              display: grid;
+              grid-template-columns: minmax(100px, 200px) auto minmax(100px, 1fr);
+              width: 100%;
+              height: 200px;
+            }
+            .pane {
+              display: grid;
+              place-items: center;
+              background: var(--win-card-background-fill-color-default);
+            }
+          `,
+        },
+        {
+          title: 'Rows and columns',
+          html: `
+            <div class="app">
+              <div class="pane files">Files</div>
+              <win-grid-splitter class="between" aria-label="Width of the files"></win-grid-splitter>
+              <div class="pane">Editor</div>
+              <win-grid-splitter resize-direction="rows" aria-label="Height of the editor"></win-grid-splitter>
+              <div class="pane">Output</div>
+            </div>
+          `,
+          css: `
+            .app {
+              display: grid;
+              grid-template: minmax(60px, 2fr) auto minmax(60px, 1fr) / minmax(100px, 1fr) auto minmax(100px, 2fr);
+              width: 100%;
+              height: 280px;
+            }
+            .files,
+            .between {
+              grid-row: 1 / span 3;
+            }
+            .pane {
+              display: grid;
+              place-items: center;
+              background: var(--win-card-background-fill-color-default);
+            }
+          `,
+        },
+      ],
+    },
+    {
+      id: 'property-sizer',
+      name: 'PropertySizer',
+      glyph: 0xe8a1,
+      isNew: true,
+      summary: 'A bar that changes a size that is in a property.',
+      about: 'Use a property sizer for a control that has its size in a property, such as the pane of a NavigationView. From the Windows Community Toolkit.',
+      tags: ['win-property-sizer'],
+      keywords: 'resize splitter handle drag gripper navigation pane number wct',
+      examples: [
+        {
+          title: 'The pane of a navigation view',
+          html: `
+            <div class="app">
+              <win-navigation-view label="Pages" pane-display-mode="left" open-pane-length="200" no-settings no-pane-toggle back-button="collapsed">
+                <win-navigation-view-item slot="menu" icon="&#xE80F;" selected>Home</win-navigation-view-item>
+                <win-navigation-view-item slot="menu" icon="&#xE715;">Mail</win-navigation-view-item>
+                <win-property-sizer value="200" min="140" max="320" aria-label="Width of the pane"></win-property-sizer>
+              </win-navigation-view>
+            </div>
+          `,
+          css: `
+            .app {
+              width: 100%;
+              height: 240px;
+            }
+            win-navigation-view {
+              height: 100%;
+            }
+            win-property-sizer {
+              width: 12px;
+              height: 238px;
+            }
+          `,
+          js: `
+            const sizer = document.querySelector('win-property-sizer');
+
+            sizer.addEventListener('input', () => {
+              document.querySelector('win-navigation-view').openPaneLength = sizer.value;
+            });
+          `,
+        },
+      ],
+    },
+    {
       id: 'segmented',
       name: 'Segmented',
       glyph: 0xf0e2,

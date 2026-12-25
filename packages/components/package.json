@@ -46,18 +46,25 @@
     "./dist/number-box.js",
     "./dist/progress-ring.js",
     "./dist/tooltip.js",
+    "./dist/tree-view.js",
+    "./dist/title-bar.js",
+    "./dist/grid-splitter.js",
+    "./dist/content-sizer.js",
+    "./dist/property-sizer.js",
     "./dist/info-bar.js",
     "./dist/content-dialog.js",
     "./dist/menu-flyout.js",
     "./dist/drop-down-button.js",
     "./dist/split-button.js",
     "./dist/flyout.js",
+    "./dist/grid-view.js",
     "./dist/teaching-tip.js",
     "./dist/expander.js",
     "./dist/navigation-view.js",
     "./dist/settings-card.js",
     "./dist/settings-expander.js",
     "./dist/tab-view.js",
+    "./dist/table-view.js",
     "./dist/selector-bar.js",
     "./dist/auto-suggest-box.js",
     "./dist/segmented.js",
@@ -70,6 +77,7 @@
     "./dist/rating-control.js",
     "./dist/calendar-view.js",
     "./dist/calendar-date-picker.js",
+    "./dist/menu-bar.js",
     "./dist/command-bar.js"
   ],
   "files": [
@@ -144,6 +152,26 @@
       "types": "./dist/types/tooltip.d.ts",
       "default": "./dist/tooltip.js"
     },
+    "./tree-view.js": {
+      "types": "./dist/types/tree-view.d.ts",
+      "default": "./dist/tree-view.js"
+    },
+    "./title-bar.js": {
+      "types": "./dist/types/title-bar.d.ts",
+      "default": "./dist/title-bar.js"
+    },
+    "./grid-splitter.js": {
+      "types": "./dist/types/grid-splitter.d.ts",
+      "default": "./dist/grid-splitter.js"
+    },
+    "./content-sizer.js": {
+      "types": "./dist/types/content-sizer.d.ts",
+      "default": "./dist/content-sizer.js"
+    },
+    "./property-sizer.js": {
+      "types": "./dist/types/property-sizer.d.ts",
+      "default": "./dist/property-sizer.js"
+    },
     "./info-bar.js": {
       "types": "./dist/types/info-bar.d.ts",
       "default": "./dist/info-bar.js"
@@ -168,6 +196,10 @@
       "types": "./dist/types/flyout.d.ts",
       "default": "./dist/flyout.js"
     },
+    "./grid-view.js": {
+      "types": "./dist/types/grid-view.d.ts",
+      "default": "./dist/grid-view.js"
+    },
     "./teaching-tip.js": {
       "types": "./dist/types/teaching-tip.d.ts",
       "default": "./dist/teaching-tip.js"
@@ -191,6 +223,10 @@
     "./tab-view.js": {
       "types": "./dist/types/tab-view.d.ts",
       "default": "./dist/tab-view.js"
+    },
+    "./table-view.js": {
+      "types": "./dist/types/table-view.d.ts",
+      "default": "./dist/table-view.js"
     },
     "./selector-bar.js": {
       "types": "./dist/types/selector-bar.d.ts",
@@ -239,6 +275,10 @@
     "./calendar-date-picker.js": {
       "types": "./dist/types/calendar-date-picker.d.ts",
       "default": "./dist/calendar-date-picker.js"
+    },
+    "./menu-bar.js": {
+      "types": "./dist/types/menu-bar.d.ts",
+      "default": "./dist/menu-bar.js"
     },
     "./command-bar.js": {
       "types": "./dist/types/command-bar.d.ts",

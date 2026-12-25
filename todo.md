@@ -65,16 +65,14 @@ To do:
 ## Later: WinUI controls
 
 - [ ] SplitMenuFlyoutItem
-- [ ] TreeView
+- [ ] TableView: compare it again when a stable Windows App SDK has it. Ours follows 2.7.1-experimental.
 
 ## Windows Community Toolkit controls
 
 Popular ones, in order of their package's NuGet downloads (December 2026, WinUI 3
 packages). Downloads count packages, not controls, so this is a guide and not a ranking.
 
-- [ ] DataGrid (651k). Only in the 7.x toolkit, last released as 7.1.2. Can build on ListView.
 - [ ] MarkdownTextBlock (553k). The 7.x control; its rewrite is in Toolkit Labs.
-- [ ] GridSplitter (387k), with ContentSizer and PropertySizer from the same package
 - [ ] ColorPicker and ColorPickerButton (127k)
 - [ ] TokenizingTextBox (127k). Builds on AutoSuggestBox.
 - [ ] RangeSelector (103k). Extends our Slider.
@@ -82,7 +80,7 @@ packages). Downloads count packages, not controls, so this is a guide and not a 
 
 Left out because CSS already does the job: the Primitives package (667k; WrapPanel,
 DockPanel, UniformGrid, StaggeredPanel and similar), HeaderedControls (122k) and
-LayoutTransformControl (93k).
+LayoutTransformControl (93k). DataGrid (651k) is only in the 7.x toolkit; WinUI's own TableView is here instead.
 
 ## Known gaps in finished controls
 
@@ -117,6 +115,15 @@ LayoutTransformControl (93k).
 - [ ] ListView: removing an item from a list of 3000 takes half a second in Safari (WebKit), and not in the others
 - [ ] ListView: text in items with their own layout, in the header and in the footer is one device
       pixel higher than WinUI's at 2x
+- [ ] GridView: virtualization and dragging to reorder, as in ListView; WinUI's vertical orientation, MaximumRowsOrColumns
+      and fixed ItemWidth and ItemHeight
+- [ ] TreeView: reordering by dragging or Alt+Shift+arrows, which WinUI has on by default. It would move the page's own
+      elements, which React and Vue do not expect, so it needs an event that asks the page to do it. Also
+      virtualization, and typing the first letters of an item
+- [ ] TableView: editing cells, grouping, frozen columns, virtualization (1000 rows show in about 0.3 seconds in Chromium
+      and 0.6 in Firefox and Safari, 3000 in 1 to 2), a tooltip for text that is cut off, and rows that are disabled
+- [ ] MenuBar: access keys (Alt, then a letter)
+- [ ] TitleBar: try it as the real title bar of an installed web app and in Electron
 - [ ] SelectorBar, Segmented, ListView and AutoSuggestBox: WinUI's thin scroll bar over a bar or list that
       scrolls
 - [ ] Segmented: Ctrl+click or Ctrl+Space to deselect the only selected item, as a ListView can
@@ -144,6 +151,7 @@ Taken from WinUI's templates and source, not yet compared with the running Galle
 - [ ] MenuFlyout: the narrow padding used for mouse, pen and keyboard
 - [ ] TextBox, PasswordBox and NumberBox: focused in dark
 - [ ] CommandBar: high contrast and the open and close animations
+- [ ] MenuBar, GridView, TreeView, TableView, TitleBar and the sizers: high contrast
 - [ ] Editable ComboBox: high contrast, the list opening above the box, and the open animation
 
 ## Project
@@ -173,7 +181,8 @@ In the suggested order. First what makes an app feel like WinUI:
   travels from one page to the next (ConnectedAnimation)
 - [ ] Icons by name (`icon="Save"`, as WinUI's Symbol), and more of them outside Windows
 - [ ] Compact sizing: WinUI's compact mode (`Compact.xaml`), with tighter controls and lists
-- [ ] A title bar that also works in an installed web app, and WinUI's thin scroll bars for a page's own content
+- [x] A title bar that also works in an installed web app
+- [ ] WinUI's thin scroll bars for a page's own content
 
 What real apps need:
 
