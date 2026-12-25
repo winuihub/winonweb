@@ -37,6 +37,11 @@ for (const name of ['tokens', 'components', 'react', 'vue']) {
     if (after === undefined) needed.push(path);
     else if (![...has].some((f) => f.startsWith(before) && f.endsWith(after))) problem(`nothing for ${path}`);
   }
+  // What a coding agent reads, for the version that is installed.
+  if (name !== 'tokens') {
+    needed.push(...['README', 'app-shell', 'forms', 'data', 'styling', 'testing', 'controls/button'].map((f) => `guides/${f}.md`));
+    if (has.has('guides/README.md') && !read(`packages/${name}/guides/README.md`).includes(version)) problem(`its guides are not for ${version}`);
+  }
   for (const path of new Set(needed)) if (!has.has(path)) problem(`${path} is not in the package`);
   for (const path of has) if (/^(src|test|scripts)\//.test(path)) problem(`${path} should not be in the package`);
   // Written out, this type has a field that differs between versions of TypeScript, and an app's build fails.

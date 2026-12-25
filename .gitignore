@@ -1,5 +1,6 @@
 node_modules/
 dist/
+packages/*/guides/
 .wrangler/
 cdn/local-build
 .DS_Store

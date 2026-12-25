@@ -15,13 +15,14 @@ A release goes to four places, in this order:
 ## Before every release
 
 ```sh
-npm run set-version 0.1.0-beta.5   # then CHANGELOG.md, and the exact version in packages/components/README.md
+npm run set-version 0.1.0-beta.6   # then CHANGELOG.md, and the exact version in packages/components/README.md
 npm ci
 npm run build
-npm run skills:build                # the guides of the plugin for coding agents, for this version
+npm run skills:build                # the guides of the plugin winui-prototype, for this version
 npm run check:controls
 npm run check:bundle
 npm run check:packages
+npm run check:guides
 npm run check:skills
 npm run check:a11y
 node scripts/publish.mjs           # shows what would be published, and publishes nothing
@@ -33,9 +34,10 @@ and wrong types show.
 
 The plugin's prototypes load the version from the CDN, so push that commit only when the release follows at once.
 
-## The plugin for coding agents
+## The plugins for coding agents
 
-`plugins/winui-prototype` has two skills: `prototype` and `build-native`. This repository is its marketplace, for
+`plugins/winui-prototype` has two skills: `prototype` tries an idea in one HTML file, and `build-native` makes a WinUI app
+of it. `plugins/winonweb` has `build-app`, for real web apps with the packages. This repository is their marketplace, for
 Claude Code and Copilot (`.claude-plugin/`) and for Codex (`.agents/plugins/`): what is on `main` is what people install.
 
 - The guides in `references/controls`, `references/controls.md` and `elements.json` are written by `npm run skills:build`,
@@ -43,6 +45,11 @@ Claude Code and Copilot (`.claude-plugin/`) and for Codex (`.agents/plugins/`): 
   does not say so, it goes in `scripts/lib/winui-names.mjs`. Look it up first (`winapp find-api members <type>`).
 - The rest is written by hand. When a release has new controls, add them to the table in `prototype/SKILL.md` and take them
   out of its line "Not in WinOnWeb yet": only then does the version on the CDN have them.
+- `build-app` has no names of controls in it. It reads the guides in the installed package, `node_modules/@winonweb/*/guides`,
+  so they fit the version that the app has. `npm run build` writes them, from `custom-elements.json`, the gallery's pages and
+  what is written by hand in `scripts/guides`: the topics, and examples for controls that need state. `npm run check:guides`
+  compiles all their code. A new control gets its guide by itself.
+- Both have the same `scripts/check.mjs`: change one, and copy it over the other.
 - After any change, raise the plugin's own version in both `plugin.json` files, also when only the guides are new for a
   release. Without that, nobody who has the plugin gets it, and no check notices.
 

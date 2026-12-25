@@ -3,10 +3,10 @@
 The packages `@winonweb/tokens`, `@winonweb/components`, `@winonweb/react` and `@winonweb/vue` are
 released together, with the same version. [todo.md](todo.md#versioning) says what the numbers mean.
 
-## Not released yet
+## 0.1.0-beta.5 (December 25, 2026)
 
 Eight new controls, which makes 47: a menu bar, a title bar, a grid and a tree of items, a table, and three to resize
-the parts of a page. Nothing is renamed or removed.
+the parts of a page. Also guides for coding agents, in the packages. Nothing is renamed or removed.
 
 - **TableView** (`win-table-view`, `win-table-view-column`): WinUI's new table, which is still experimental in the Windows
   App SDK. Rows from an array, sorting, columns that can be resized, one selected row, three densities and grid lines,
@@ -22,6 +22,10 @@ the parts of a page. Nothing is renamed or removed.
 - **GridSplitter**, **ContentSizer** and **PropertySizer** (`win-grid-splitter`, `win-content-sizer`, `win-property-sizer`), from
   the Windows Community Toolkit: drag, or use the arrow keys, to resize the columns of a grid, an element or a value.
 - **Icons** outside Windows: five more, for the new controls and their examples.
+- **Guides for coding agents** in `@winonweb/react`, `@winonweb/vue` and `@winonweb/components`, in the folder `guides`: setup, the
+  shell of an app, forms, lists, styling, testing, and each control, with the names of that package and that version.
+- **A plugin for coding agents**, `winonweb`, with the skill `build-app`. It uses those guides to build real web apps. The
+  plugin `winui-prototype` stays for trying an idea, and for the way to a native app.
 
 ## 0.1.0-beta.4 (December 23, 2026)
 

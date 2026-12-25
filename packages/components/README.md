@@ -46,7 +46,7 @@ Every control in one script, and the tokens in one stylesheet:
 <win-button appearance="accent">Save</win-button>
 ```
 
-For a page that should not change by itself, write the exact version in place of `beta`: `0.1.0-beta.4`.
+For a page that should not change by itself, write the exact version in place of `beta`: `0.1.0-beta.5`.
 jsDelivr and unpkg have the same files, and you can copy the folder `dist/cdn` to a server of your own.
 
 ## Using the controls
@@ -207,6 +207,17 @@ Any other character is empty outside Windows. Use the `icon` slot for those, wit
 ```html
 <win-navigation-view-item><svg slot="icon" viewBox="0 0 16 16">...</svg>Reports</win-navigation-view-item>
 ```
+
+## With a coding agent
+
+Coding agents guess at names that they have not learned yet. The package has guides for them, for exactly this version:
+setup, the shell of an app, forms, lists, styling, testing, and each control. Put this in your `AGENTS.md` or `CLAUDE.md`:
+
+```md
+Before using WinOnWeb controls, read node_modules/@winonweb/components/guides/README.md.
+```
+
+Or install the [plugin `winonweb`](https://github.com/winuihub/winonweb#with-a-coding-agent), for Claude Code, Copilot and Codex.
 
 ## More
 

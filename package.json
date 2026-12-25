@@ -10,13 +10,14 @@
     "gallery"
   ],
   "scripts": {
-    "build": "npm run build -w @winonweb/tokens && npm run build -w @winonweb/components && npm run build -w @winonweb/react && npm run build -w @winonweb/vue && npm run build -w @winonweb/gallery",
+    "build": "npm run build -w @winonweb/tokens && npm run build -w @winonweb/components && npm run build -w @winonweb/react && npm run build -w @winonweb/vue && node scripts/guides.mjs && npm run build -w @winonweb/gallery",
     "test": "npm test --workspaces --if-present",
     "dev": "node scripts/serve.mjs",
     "check:controls": "node scripts/check-controls.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:packages": "node scripts/check-packages.mjs",
+    "check:guides": "node scripts/check-guides.mjs",
     "check:skills": "node scripts/skills.mjs --check",
     "skills:build": "node scripts/skills.mjs",
     "set-version": "node scripts/set-version.mjs",

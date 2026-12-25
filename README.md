@@ -116,6 +116,7 @@ TableView has all its items in the page, so a very long one can get slow. [What 
 - **Real form fields.** Input controls take part in `<form>`, validation and reset.
 - **Small builds.** Only what you import: Button is 9 kB gzipped, ten common controls 43 kB, all of them 165 kB.
 - **TypeScript types** for every property and event.
+- **Guides for coding agents** in the packages, and [a plugin](#with-a-coding-agent) that uses them.
 - **Server rendering** in Next.js, Nuxt and Angular.
 - **Icons on every system**: WinUI's own on Windows, and Microsoft's Fluent UI System Icons elsewhere.
 
@@ -137,22 +138,40 @@ The same in HTML is `<win-button>`, `<win-toggle-switch>`, `<win-info-bar>` and 
 real one pixel by pixel. What is left is mostly how browsers smooth text. [What was compared, and what
 differs](docs/fidelity.md)
 
+## With a coding agent
+
+WinOnWeb is newer than what most models have learned, so they guess at names. Two plugins put that right:
+
+| Plugin | Skills |
+| --- | --- |
+| `winonweb` | `build-app`: a real web app with React, Vue, Angular, Svelte or plain HTML |
+| `winui-prototype` | `prototype`: an idea as a clickable page. `build-native`: that page as a WinUI 3 app |
+
+| Agent | Install |
+| --- | --- |
+| Claude Code | `claude plugin marketplace add winuihub/winonweb`<br>`claude plugin install winonweb@winonweb` |
+| GitHub Copilot CLI | `copilot plugin marketplace add winuihub/winonweb`<br>`copilot plugin install winonweb@winonweb` |
+| OpenAI Codex | `codex plugin marketplace add winuihub/winonweb`<br>then choose it in Codex's list of plugins |
+| Others | copy the folders in [`plugins/winonweb/skills`](plugins/winonweb/skills) to where your agent keeps its skills |
+
+The other plugin is `winui-prototype@winonweb`, or the folders in
+[`plugins/winui-prototype/skills`](plugins/winui-prototype/skills).
+
+**Without a plugin**, one line in the project's `AGENTS.md` or `CLAUDE.md` does most of it:
+
+```md
+Before using WinOnWeb controls, read node_modules/@winonweb/react/guides/README.md.
+```
+
+The guides come with `@winonweb/react`, `@winonweb/vue` and `@winonweb/components`, each in its own language, and always
+match the version that is installed.
+
 ### From a web prototype to native WinUI
 
 A screen made with these controls is a precise brief: each one stands for the WinUI control of the same name, at
 the same size and in the same colors.
 
-**With a coding agent**, install the plugin `winui-prototype`. It has two skills: `prototype` turns an idea into a
-clickable page, and `build-native` turns that page into a WinUI 3 app.
-
-| Agent | Install |
-| --- | --- |
-| Claude Code | `claude plugin marketplace add winuihub/winonweb`<br>`claude plugin install winui-prototype@winonweb` |
-| GitHub Copilot CLI | `copilot plugin marketplace add winuihub/winonweb`<br>`copilot plugin install winui-prototype@winonweb` |
-| OpenAI Codex | `codex plugin marketplace add winuihub/winonweb`<br>then choose it in Codex's list of plugins |
-| Others | copy the folders in [`plugins/winui-prototype/skills`](plugins/winui-prototype/skills) to where your agent keeps its skills |
-
-Then say, for example, "Prototype a subscription tracker for Windows", and later "Now build it in WinUI".
+With the plugin `winui-prototype`, say, for example, "Prototype a subscription tracker for Windows", and later "Now build it in WinUI".
 
 **Without the plugin**, give the agent or developer:
 

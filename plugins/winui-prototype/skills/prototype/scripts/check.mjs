@@ -4,28 +4,69 @@
  * does not have, and the two mistakes that look right: `title` for a heading, and `checked="false"`.
  * Needs Node and nothing else.
  *
- *   node check.mjs prototype.html [more.html app.js ...]
+ *   node check.mjs prototype.html [more.html app.js src ...]
  *
- * It reads markup and the markup inside scripts. Attributes and slots that a script puts together from
- * pieces are beyond it.
+ * It reads markup and the markup inside scripts, with the bindings of Angular and Svelte, and goes
+ * through a folder. Attributes and slots that a script puts together from pieces are beyond it.
+ *
+ * The names come from elements.json beside this file, or else from the @winonweb/components that is
+ * installed where it runs.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
-const files = process.argv.slice(2);
+const files = process.argv.slice(2).flatMap(function read(path) {
+  if (!statSync(path).isDirectory()) return [path];
+  return readdirSync(path)
+    .filter((name) => !/^(node_modules|dist|build|\..*)$/.test(name))
+    .map((name) => join(path, name))
+    .flatMap((inner) => (statSync(inner).isDirectory() ? read(inner) : /\.(html?|[cm]?[jt]s|svelte|astro|php|erb|cshtml|razor)$/.test(inner) ? [inner] : []));
+});
 if (!files.length) {
-  console.error('Which file? For example: node check.mjs prototype.html');
+  console.error('Which file or folder? For example: node check.mjs index.html src');
   process.exit(2);
 }
 
-const { version, elements } = JSON.parse(readFileSync(new URL('elements.json', import.meta.url), 'utf8'));
+const { version, elements } = known();
+
+function known() {
+  const own = new URL('elements.json', import.meta.url);
+  if (existsSync(own)) return JSON.parse(readFileSync(own, 'utf8'));
+  for (let folder = process.cwd(); ; folder = dirname(folder)) {
+    const place = join(folder, 'node_modules/@winonweb/components');
+    if (existsSync(place)) {
+      const { modules } = JSON.parse(readFileSync(join(place, 'custom-elements.json'), 'utf8'));
+      const all = modules.flatMap((m) => m.declarations ?? []).filter((d) => d.tagName);
+      const names = (list) => (list ?? []).map((x) => x.name).filter(Boolean);
+      const describe = (d) => {
+        const members = (d.members ?? []).filter((m) => m.kind === 'field' && (m.privacy ?? 'public') === 'public');
+        return {
+          attributes: [...new Set([...names(d.attributes), ...members.map((m) => m.attribute), 'disabled'])].filter(Boolean),
+          flags: members.filter((m) => m.attribute && m.type?.text === 'boolean').map((m) => m.attribute),
+          properties: names(members),
+          slots: names(d.slots),
+          events: names(d.events),
+        };
+      };
+      return { version: JSON.parse(readFileSync(join(place, 'package.json'), 'utf8')).version, elements: Object.fromEntries(all.map((d) => [d.tagName, describe(d)])) };
+    }
+    if (folder === dirname(folder)) {
+      console.error('@winonweb/components is not installed here: run this in the folder of the app.');
+      process.exit(2);
+    }
+  }
+}
 const tags = Object.keys(elements);
 const events = new Set(tags.flatMap((tag) => elements[tag].events));
 const byLowercase = new Map([...events].map((name) => [name.replace(/[^a-z]/g, ''), name]));
 /** Attributes of every HTML element, with what frameworks add. */
 const ANY = /^(id|class|style|slot|title|hidden|tabindex|role|lang|dir|part|is|inert|autofocus|accesskey|name|on\w+|aria-[\w-]+|data-[\w-]+|[@:#*[(v].*)$/;
+/** The value of an attribute: Svelte's is in braces, and can have spaces and other braces in it. */
+const VALUE = String.raw`"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^\s"'>]+`;
+const REST = String.raw`((?:\s+[^\s"'>=/]+(?:\s*=\s*(?:${VALUE}))?)*)\s*(\/?)>`;
 /** A tag: WinOnWeb's in the first four groups, any other in the last four. */
-const OPEN = /<(\/?)(win-[\w-]+)((?:\s+[^\s"'>=/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(\/?)>|<(\/?)([a-z][\w-]*)((?:\s+[^\s"'>=/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(\/?)>/g;
-const ATTRIBUTE = /([^\s"'>=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+const OPEN = new RegExp(String.raw`<(\/?)(win-[\w-]+)${REST}|<(\/?)([a-z][\w-]*)${REST}`, 'g');
+const ATTRIBUTE = new RegExp(String.raw`([^\s"'>=/]+)(?:\s*=\s*(${VALUE}))?`, 'g');
 /** The browser's own events that a page is likely to use. */
 const DOM = /^((dbl|aux)?click|contextmenu|input|beforeinput|change|submit|reset|invalid|select(ionchange|start)?|(before)?toggle|cancel|close|scroll(end)?|wheel|resize|load(end|start|eddata|edmetadata)?|unload|beforeunload|DOMContentLoaded|error|abort|online|offline|storage|message|hashchange|popstate|page(show|hide)|visibilitychange|fullscreenchange|focus(in|out)?|blur|copy|cut|paste|play(ing)?|pause|ended|timeupdate|volumechange|(key|pointer|mouse|touch|drag|drop|transition|animation|composition)\w*|(got|lost)pointercapture|before(print)|afterprint)$/;
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
@@ -68,8 +109,20 @@ for (const file of files) {
     }
     const known = elements[tag];
     if (tag.startsWith('win-') && !known) problem(match.index, `there is no <${tag}>${closest(tag, tags)}`);
-    for (const [, name, a, b, c] of rest.matchAll(ATTRIBUTE)) {
-      const value = a ?? b ?? c ?? '';
+    for (const [, name, written = ''] of rest.matchAll(ATTRIBUTE)) {
+      const value = written.replace(/^(["'])([\s\S]*)\1$/, '$2');
+      // Bindings: `[selectedIndex]` and `(selectionchanged)` in Angular, `selectedIndex={...}` and `onselectionchanged={...}` in Svelte.
+      const property = /^\[\(?([a-zA-Z]+)\)?\]$/.exec(name)?.[1] ?? (value.startsWith('{') && !name.startsWith('on') ? name : undefined);
+      const event = /^\((\w[\w-]*)\)$/.exec(name)?.[1] ?? (value.startsWith('{') ? /^on(\w+)$/.exec(name)?.[1] : undefined);
+      if (known?.properties && property) {
+        const right = [...known.properties, ...known.attributes];
+        if (!right.includes(property) && !ANY.test(property) && !/^(ngModel|formControl|textContent|innerHTML|className)$/.test(property)) problem(match.index, `<${tag}> has no property \`${property}\`${closest(property, right)}`);
+        continue;
+      }
+      if (known && event) {
+        if (!known.events.includes(event) && !DOM.test(event)) problem(match.index, `<${tag}> has no event \`${event}\`${closest(event, known.events)}`);
+        continue;
+      }
       if (name === 'slot' && elements[parents.at(-1)] && !value.includes('$')) {
         const { slots } = elements[parents.at(-1)];
         if (!slots.includes(value)) problem(match.index, `<${parents.at(-1)}> has no slot \`${value}\`${closest(value, slots)}`);

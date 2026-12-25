@@ -10,8 +10,10 @@ use it to say what a control is compared with, never as a name of ours.
 
 **Adding or changing a control? Read [docs/new-control.md](docs/new-control.md) first.** It has
 the steps, the list of places to register a control, WinUI's layout and color rules, and the
-testing pitfalls. Releasing is in [docs/releasing.md](docs/releasing.md). What to build next, and the
-known gaps, are in [todo.md](todo.md).
+testing pitfalls. What to build next, and the known gaps, are in [todo.md](todo.md).
+
+**Releasing or deploying? Read [docs/releasing.md](docs/releasing.md) first.** A release is done only
+when all four have the new version: npm, the CDN, the gallery and the GitHub release.
 
 ## Commands
 
@@ -23,7 +25,8 @@ npm run check:controls       # is every control in the exports, demo, gallery, m
 npm run check:bundle         # does an app's production build keep every control? (build first)
 npm run check:a11y           # axe on every gallery page, with its popups open, in 3 themes (build first)
 npm run check:packages       # is what goes to npm complete: files, licenses, versions? (build first)
-npm run check:skills         # is the plugin for coding agents complete, and for this version?
+npm run check:guides         # does the code in the packages' guides for coding agents compile? (build first)
+npm run check:skills         # are the plugins for coding agents complete, and for this version?
 npm run set-version 0.1.0-beta.2 # one version for all packages, and for what they need of each other
 npm run typecheck -w @winonweb/components
 npm run typecheck -w @winonweb/gallery # also: react, vue (build first)
@@ -62,8 +65,8 @@ Dev servers are in `.claude/launch.json`: `gallery` (5175), `components-demo` (5
   are invisible in diffs.
 - Do not write React or Vue code for one control. Change `scripts/lib/controls.mjs`, which both packages
   are made from, or `src/control.js` in them, which every control shares.
-- `plugins/winui-prototype` is what coding agents get. A change of a skill raises its version, and its guides to the
-  controls are written by a script: see [docs/releasing.md](docs/releasing.md#the-plugin-for-coding-agents).
+- `plugins/` is what coding agents get. A change of a skill raises its plugin's version. The guides to the controls, there
+  and in `packages/*/guides`, are written by scripts: see [docs/releasing.md](docs/releasing.md#the-plugins-for-coding-agents).
 - Do not edit `dist/` or `custom-elements.json` by hand, nor `packages/tokens/src/winui/snapshot.mjs`
   (it comes from `npm run sync:winui`).
 - Put temporary scripts and screenshots outside the repo.

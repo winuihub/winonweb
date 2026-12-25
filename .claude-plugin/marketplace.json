@@ -6,6 +6,12 @@
   },
   "plugins": [
     {
+      "name": "winonweb",
+      "source": "./plugins/winonweb",
+      "description": "Build web apps that look and behave like Windows 11 apps with WinOnWeb: WinUI 3 controls for React, Vue, Angular, Svelte and plain HTML. Not affiliated with Microsoft.",
+      "category": "development"
+    },
+    {
       "name": "winui-prototype",
       "source": "./plugins/winui-prototype",
       "description": "Turn an idea into a clickable prototype of a Windows app, with WinUI 3 controls for the web (WinOnWeb), and then into a native WinUI 3 app. Not affiliated with Microsoft.",

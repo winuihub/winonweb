@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: "Turn an idea into a clickable web prototype that looks and behaves like a Windows 11 app, with WinOnWeb (WinUI 3 controls as web components, `win-*`). Use when someone asks to mock up, sketch, design, prototype or try out a Windows or WinUI app or screen, or to build a page with WinOnWeb. Not for writing XAML: the build-native skill turns the result into a WinUI 3 app."
+description: "Turn an idea into a clickable web prototype that looks and behaves like a Windows 11 app, with WinOnWeb (WinUI 3 controls as web components, `win-*`). Use when someone asks to mock up, sketch, design, prototype or try out a Windows or WinUI app or screen, before it is built for real. Not for an app that already uses a `@winonweb` package or is to be a real web app, and not for writing XAML: the build-native skill turns the result into a WinUI 3 app."
 ---
 
 # Prototype a Windows app
@@ -41,9 +41,9 @@ switch, each done the way that works. Remove what the app does not need.
 
 Keep the exact version in the two CDN addresses. The guides here are for that version.
 
-If the user's project already uses React or Vue, use `@winonweb/react` or `@winonweb/vue` with `@winonweb/tokens`
-instead: the same controls with XAML's names (`<ToggleSwitch>`, `<CheckBox>`), properties in camel case, and events as
-`onSelectionChanged` or `@selection-changed`.
+This page is for trying an idea. If the user wants the app itself, in a project with React, Vue or another framework,
+that is the `build-app` skill of the plugin `winonweb`. Without that plugin, use `@winonweb/react`, `@winonweb/vue` or
+`@winonweb/components` with `@winonweb/tokens`, and take the names from the `guides` folder in the package.
 
 ## 3. Choose the controls
 
@@ -55,9 +55,10 @@ and an example.
 | The app's pages | NavigationView | [navigation](references/controls/navigation.md) |
 | Views of one page: recent, shared | SelectorBar, or Segmented for a compact choice | navigation, [toolkit](references/controls/community-toolkit.md) |
 | Open documents; a path of folders | TabView; BreadcrumbBar | navigation |
-| Items to choose or open | ListView | [collections](references/controls/collections.md) |
+| Items to choose or open; pictures or tiles | ListView; GridView | [collections](references/controls/collections.md) |
+| Things with several values to compare or sort; things in things | TableView; TreeView | collections |
 | An action; the main one on the page | Button; `appearance="accent"`, one per view | [basic input](references/controls/basic-input.md) |
-| More actions on an item or a page | MenuFlyout; CommandBar | [menus](references/controls/menus.md) |
+| More actions on an item or a page; the menus of an editor | MenuFlyout; CommandBar; MenuBar | [menus](references/controls/menus.md) |
 | On or off, at once; yes or no in a form | ToggleSwitch; CheckBox | basic input |
 | One of two or three; one of more | RadioButtons (`win-radio-group`); ComboBox | basic input |
 | An amount to feel out; an exact number | Slider; NumberBox | basic input, [text](references/controls/text.md) |
@@ -67,10 +68,11 @@ and an example.
 | A small question beside a button; a hint | Flyout; TeachingTip | dialogs |
 | A message in the page; a wait; a count | InfoBar; ProgressRing or ProgressBar; InfoBadge | [status](references/controls/status-and-info.md) |
 | A setting; a setting with more under it | SettingsCard; SettingsExpander | toolkit |
-| Details most people skip | Expander | [layout](references/controls/layout.md) |
+| Details most people skip; the top row of the window | Expander; TitleBar | [layout](references/controls/layout.md) |
+| Two parts that share the room, to resize | GridSplitter | toolkit |
 
-**Not in WinOnWeb yet**: TreeView, GridView, DataGrid, ColorPicker, MenuBar, PersonPicture and others. Say so, and use
-what comes closest: a ListView with columns in a CSS grid for a table, a grid of cards for tiles. Never invent a
+**Not in WinOnWeb yet**: ColorPicker, PersonPicture and others, and editing in the cells of a TableView. Say so, and use
+what comes closest: a tile with initials for a person, a dialog to edit a row. Never invent a
 `win-*` element, and never build a look-alike of a control that exists.
 
 What the guides leave out, because it is the same everywhere: `disabled`; `label`, a name for screen readers where there
@@ -127,7 +129,7 @@ tile with an initial, not a logo: `--win-system-fill-color-neutral-background` b
   choose their accent in Windows.
 
   ```js
-  import { applyAccent } from 'https://cdn.jsdelivr.net/npm/@winonweb/tokens@0.1.0-beta.4/dist/js/accent.mjs';
+  import { applyAccent } from 'https://cdn.jsdelivr.net/npm/@winonweb/tokens@0.1.0-beta.5/dist/js/accent.mjs';
   applyAccent('#107c10');
   ```
 - **Space** in steps of 4: 4 between setting cards, 8 between buttons, 16 between fields, 24 between sections.
@@ -168,4 +170,5 @@ What it is and who it is for, in two sentences.
 ```
 
 Then tell the user in a few lines: how to open it, what works, what you assumed, and what is not real yet. When they
-are happy with it, `build-native` makes the WinUI app.
+are happy with it, there are two ways on, and the notes serve both: `build-native` makes the native WinUI app, and
+`build-app`, in the plugin `winonweb`, makes a real web app of it.

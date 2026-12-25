@@ -1,6 +1,6 @@
 # Text
 
-For WinOnWeb 0.1.0-beta.4. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.5. Written by a script: do not edit.
 
 ## AutoSuggestBox
 

@@ -190,9 +190,13 @@ What real apps need:
 - [ ] ListView: large lists, dragging to reorder and loading more (see the known gaps)
 - [ ] Keyboard: accelerators that also run their command where they only show it now, and access keys (Alt, then a letter)
 - [ ] Languages: one place to translate the texts of all controls ("See more", "Close"), not one on each control
+- [ ] TypeScript without React or Vue: `addEventListener('itemclick', (e) => e.detail)` on a `win-*` element. Now `e` is an
+      `Event`, and needs a cast to the type that its guide names.
 
 What helps people start with it, and trust it:
 
+- [x] Guides for coding agents in the packages, and the skill `build-app` that uses them
+- [ ] `build-app` tried by an agent that has not seen this repository, in an empty project and in one that exists
 - [ ] Starter templates: an app shell, a settings page, and a list with details, in HTML, React and Vue. The
       plugin's skills could start from them.
 - [ ] Pictures compared with the Gallery's by a script, and an hour with Narrator (see Project). Before 0.1.0.

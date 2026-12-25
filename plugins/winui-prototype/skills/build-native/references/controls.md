@@ -1,6 +1,6 @@
 # WinUI's names
 
-For WinOnWeb 0.1.0-beta.4. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.5. Written by a script: do not edit.
 
 What is not listed has the same name in WinUI, in capitals: `pane-title` is `PaneTitle`.
 Values too: `left-compact` is `LeftCompact`. "Inverted" means that the web attribute turns the property off:
@@ -130,6 +130,12 @@ These are the same everywhere, and are not repeated:
 - event `primarybuttonclick`: `PrimaryButtonClick`; `preventDefault()` is `args.Cancel = true`
 - slot `heading`: `Title`
 
+## `win-content-sizer`: `ContentSizer`
+
+- `drag-inverted`: `IsDragInverted`
+- `for`: `TargetControl`, with `x:Bind`
+- `no-thumb`: `IsThumbVisible`, inverted
+
 ## `win-date-picker`: `DatePicker`
 
 - `no-day`: `DayVisible`, inverted
@@ -157,6 +163,26 @@ These are the same everywhere, and are not repeated:
 - `show()`: `ShowAt(element)`
 - event `open`: `Opened`
 - event `close`: `Closed`
+
+## `win-grid-splitter`: `GridSplitter`
+
+- `no-thumb`: `IsThumbVisible`, inverted
+
+## `win-grid-view`: `GridView`
+
+- `item-click-enabled`: `IsItemClickEnabled`
+- `no-check-boxes`: `IsMultiSelectCheckBoxEnabled`, inverted
+- `no-selection-follows-focus`: `SingleSelectionFollowsFocus`, inverted
+- `no-item-transitions`: `ItemContainerTransitions`, inverted
+- `deselectAll()`: `SelectedItems.Clear()`, or `SelectedItem = null`
+- its content: `ItemsSource`
+
+## `win-grid-view-group`: a group of a `CollectionViewSource` with `IsSourceGrouped="True"`; the header is a `GroupStyle.HeaderTemplate`
+
+## `win-grid-view-item`: an item of `ItemsSource`, drawn by a `DataTemplate` with `x:DataType`
+
+- `selected`: `IsSelected`; better, the `SelectedItem` of the parent
+- its content: the `DataTemplate`
 
 ## `win-hyperlink-button`: `HyperlinkButton`
 
@@ -194,6 +220,15 @@ These are the same everywhere, and are not repeated:
 
 - `selected`: `IsSelected`; better, the `SelectedItem` of the parent
 - its content: the `DataTemplate`
+
+## `win-menu-bar`: `MenuBar`
+
+- its content: `Items`
+
+## `win-menu-bar-item`: `MenuBarItem`
+
+- `text`: `Title`
+- its content: `Items`
 
 ## `win-menu-flyout`: `MenuFlyout`
 
@@ -276,6 +311,14 @@ These are the same everywhere, and are not repeated:
 - `max`: `Maximum`
 - `indeterminate`: `IsIndeterminate`
 - `inactive`: `IsActive`, inverted
+
+## `win-property-sizer`: `PropertySizer`
+
+- `drag-inverted`: `IsDragInverted`
+- `value`: `Binding`, with `x:Bind` and `Mode=TwoWay`
+- `min`: `Minimum`
+- `max`: `Maximum`
+- `no-thumb`: `IsThumbVisible`, inverted
 
 ## `win-radio-button`: `RadioButton`
 
@@ -362,6 +405,22 @@ These are the same everywhere, and are not repeated:
 - `tooltip`: `ToolTipService.ToolTip`
 - event `closerequested`: `CloseRequested`
 
+## `win-table-view`: `TableView`
+
+- `selectedItem`: `SelectedItem`, which is read-only in WinUI
+- `no-resize`: `CanUserResizeColumns`, inverted
+- `no-sort`: `CanUserSortColumns`, inverted
+- its content: `Columns`
+- slot `empty`: `EmptyTemplate`
+
+## `win-table-view-column`: `TableViewColumn`
+
+- `header`: `Header`
+- `binding`: `Binding`
+- `no-resize`: `CanResize`, inverted
+- `no-sort`: `CanSort`, inverted
+- `sort-direction`: `SortDirection`, which is read-only in WinUI
+
 ## `win-teaching-tip`: `TeachingTip`
 
 - `open`: `IsOpen`
@@ -389,6 +448,15 @@ These are the same everywhere, and are not repeated:
 - `value`: `SelectedTime`, a `TimeSpan?`
 - event `change`: `SelectedTimeChanged`
 
+## `win-title-bar`: `TitleBar`
+
+- `heading`: `Title`
+- `back-button-visible`: `IsBackButtonVisible`
+- `back-button-disabled`: `IsBackButtonEnabled="False"`
+- `pane-toggle-button-visible`: `IsPaneToggleButtonVisible`
+- its content: `Content`
+- slot `icon`: `IconSource`
+
 ## `win-toggle-button`: `ToggleButton`
 
 - `checked`: `IsChecked`, a `bool?`
@@ -415,3 +483,15 @@ These are the same everywhere, and are not repeated:
 
 - `for`: `ToolTipService.ToolTip` on the element it is about
 - `placement`: `ToolTipService.Placement`
+
+## `win-tree-view`: `TreeView`
+
+- `deselectAll()`: `SelectedItems.Clear()`, or `SelectedItem = null`
+- its content: `RootNodes`, or `ItemsSource`
+
+## `win-tree-view-item`: `TreeViewItem`
+
+- `expanded`: `IsExpanded`
+- `selected`: `IsSelected`; better, the `SelectedItem` of the parent
+- `parentItem`: `TreeViewNode.Parent`
+- its content: `TreeViewNode.Content` and `TreeViewNode.Children`

@@ -1,6 +1,6 @@
 # Menus and toolbars
 
-For WinOnWeb 0.1.0-beta.4. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.5. Written by a script: do not edit.
 
 ## CommandBar
 
@@ -74,6 +74,53 @@ bar.addEventListener('click', (e) => {
   if (e.target === bar) return;
   const checked = 'checked' in e.target ? (e.target.checked ? ' (on)' : ' (off)') : '';
   said.textContent = e.target.label + checked;
+});
+```
+
+## MenuBar
+
+Use a menu bar when an app has more commands than fit in a command bar, such as an editor. Put it at the top of the window. While one menu is open, the pointer or the Left and Right arrow keys open the others.
+
+### `<win-menu-bar>`
+
+- property `items`: The menus, in order.
+- property `openItem`: The item whose menu is open.
+- method `focus(options)`: Focus the item that had the focus last, or the first one.
+- content: The menus: `win-menu-bar-item` elements.
+
+### `<win-menu-bar-item>`
+
+- `text`: What the menu is called, in the bar.
+- property `isOpen`: Whether the menu is open.
+- method `showMenu()`: Open the menu under the item, and close the bar's other one.
+- method `hideMenu()`: Close the menu.
+- content: The commands: `win-menu-flyout-item`, `win-menu-flyout-sub-item` and `win-menu-flyout-separator` elements.
+
+```html
+<win-menu-bar aria-label="Notes">
+  <win-menu-bar-item text="File">
+    <win-menu-flyout-item value="new">New</win-menu-flyout-item>
+    <win-menu-flyout-item value="open">Open...</win-menu-flyout-item>
+    <win-menu-flyout-item value="save">Save</win-menu-flyout-item>
+    <win-menu-flyout-item value="exit">Exit</win-menu-flyout-item>
+  </win-menu-bar-item>
+  <win-menu-bar-item text="Edit">
+    <win-menu-flyout-item value="undo">Undo</win-menu-flyout-item>
+    <win-menu-flyout-item value="cut">Cut</win-menu-flyout-item>
+    <win-menu-flyout-item value="copy">Copy</win-menu-flyout-item>
+    <win-menu-flyout-item value="paste">Paste</win-menu-flyout-item>
+  </win-menu-bar-item>
+  <win-menu-bar-item text="Help">
+    <win-menu-flyout-item value="about">About</win-menu-flyout-item>
+  </win-menu-bar-item>
+</win-menu-bar>
+<output>Choose a command.</output>
+```
+
+```js
+const said = document.querySelector('output');
+document.querySelector('win-menu-bar').addEventListener('click', (e) => {
+  if (e.target.localName === 'win-menu-flyout-item') said.textContent = 'You chose ' + e.target.value;
 });
 ```
 

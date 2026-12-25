@@ -1,6 +1,6 @@
 {
   "name": "@winonweb/react",
-  "version": "0.1.0-beta.4",
+  "version": "0.1.0-beta.5",
   "description": "WinUI 3 controls for React: the look and behavior of Windows 11 apps. Button, NavigationView, ContentDialog and 36 more.",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,8 @@
   },
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "guides"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -52,7 +53,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@winonweb/components": "0.1.0-beta.4"
+    "@winonweb/components": "0.1.0-beta.5"
   },
   "peerDependencies": {
     "react": ">=18"

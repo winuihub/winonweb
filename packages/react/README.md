@@ -100,6 +100,17 @@ for the next visit, and CSS with WinUI's names, such as `--win-button-background
 
 **Server rendering.** Pages can be rendered on a server. The controls get their looks in the browser.
 
+## With a coding agent
+
+Coding agents guess at names that they have not learned yet. The package has guides for them, for exactly this version:
+setup, the shell of an app, forms, lists, styling, testing, and each control. Put this in your `AGENTS.md` or `CLAUDE.md`:
+
+```md
+Before using WinOnWeb controls, read node_modules/@winonweb/react/guides/README.md.
+```
+
+Or install the [plugin `winonweb`](https://github.com/winuihub/winonweb#with-a-coding-agent), for Claude Code, Copilot and Codex.
+
 ## More
 
 - [Changelog](https://github.com/winuihub/winonweb/blob/main/CHANGELOG.md) and

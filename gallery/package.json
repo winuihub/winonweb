@@ -10,8 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@winonweb/components": "0.1.0-beta.4",
-    "@winonweb/tokens": "0.1.0-beta.4",
+    "@winonweb/components": "0.1.0-beta.5",
+    "@winonweb/tokens": "0.1.0-beta.5",
     "lit": "^3.3.3"
   },
   "devDependencies": {

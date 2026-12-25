@@ -10,9 +10,9 @@
  * They belong to a version on npm and the CDN, which the prototypes load. So they do not follow the
  * components between two releases: docs/releasing.md says when to write them again.
  */
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readControls } from './lib/controls.mjs';
+import { gallery, guide, readElements, tokens, unions, visible } from './lib/guide.mjs';
 import { EVERYWHERE, NAMES, TYPES } from './lib/winui-names.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -22,25 +22,32 @@ const PROTOTYPE = `${PLUGIN}skills/prototype/`;
 const NATIVE = `${PLUGIN}skills/build-native/`;
 const { version } = JSON.parse(read('packages/components/package.json'));
 
+/** For apps that use the packages. Its guides are in the packages: scripts/guides.mjs. */
+const APPS = 'plugins/winonweb/';
+const APP = `${APPS}skills/build-app/`;
 /** They have the plugin's own version, which goes up with every change of a skill. */
-const MANIFESTS = [`${PLUGIN}plugin.json`, `${PLUGIN}.claude-plugin/plugin.json`];
+const MANIFESTS = [PLUGIN, APPS].map((plugin) => [`${plugin}plugin.json`, `${plugin}.claude-plugin/plugin.json`]);
 const LOADERS = [`${PROTOTYPE}assets/starter.html`, `${PROTOTYPE}SKILL.md`];
 /** The addresses that have the version in them, on the CDN and on jsDelivr. */
 const ADDRESS = /(cdn\.winuihub\.com\/winonweb\/|@winonweb\/\w+@)([^/"]+)(?=\/)/g;
 
 function check() {
   const problems = [];
-  if (new Set(MANIFESTS.map((file) => JSON.parse(read(file)).version)).size > 1) problems.push(`${MANIFESTS.join(' and ')}: not the same version`);
+  for (const files of MANIFESTS) {
+    if (new Set(files.map((file) => JSON.parse(read(file)).version)).size > 1) problems.push(`${files.join(' and ')}: not the same version`);
+  }
+  if (read(`${PROTOTYPE}scripts/check.mjs`) !== read(`${APP}scripts/check.mjs`)) problems.push(`${APP}scripts/check.mjs: not the same as the one of prototype`);
   if (JSON.parse(read(`${PROTOTYPE}scripts/elements.json`)).version !== version) problems.push(`${PROTOTYPE}: written for another version`);
   for (const file of LOADERS) {
     for (const [url, , loaded] of read(file).matchAll(ADDRESS)) if (loaded !== version) problems.push(`${file}: loads ${url}`);
   }
 
-  // Two marketplaces have to offer the plugin, and an agent finds a skill by its front matter.
+  // Two marketplaces have to offer the plugins, and an agent finds a skill by its front matter.
   for (const file of ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json']) {
-    if (!JSON.parse(read(file)).plugins.some((p) => p.name === 'winui-prototype')) problems.push(`${file}: without the plugin`);
+    const offered = JSON.parse(read(file)).plugins.map((p) => p.name);
+    for (const name of ['winui-prototype', 'winonweb']) if (!offered.includes(name)) problems.push(`${file}: without the plugin ${name}`);
   }
-  for (const [skill, folder] of [['prototype', PROTOTYPE], ['build-native', NATIVE]]) {
+  for (const [skill, folder] of [['prototype', PROTOTYPE], ['build-native', NATIVE], ['build-app', APP]]) {
     const text = read(`${folder}SKILL.md`).replaceAll('\r\n', '\n');
     const [, front = ''] = /^---\n([\s\S]*?)\n---\n/.exec(text) ?? [];
     const description = /^description: "?(.+?)"?$/m.exec(front)?.[1] ?? '';
@@ -54,18 +61,13 @@ function check() {
       }
     }
   }
-  console.log(problems.length ? problems.join('\n') : `the plugin winui-prototype is complete, for ${version}`);
+  console.log(problems.length ? problems.join('\n') : `the plugins winui-prototype and winonweb are complete, for ${version}`);
   process.exitCode = problems.length ? 1 : 0;
 }
 
 async function build() {
   const { categories } = await gallery();
-  const elements = new Map(
-    JSON.parse(read('packages/components/custom-elements.json'))
-      .modules.flatMap((m) => m.declarations ?? [])
-      .filter((d) => d.tagName)
-      .map((d) => [d.tagName, d]),
-  );
+  const elements = readElements();
   const camel = new Map(readControls().flatMap((c) => c.events.map((e) => [e.name, e.camel])));
   const values = unions();
 
@@ -86,7 +88,7 @@ async function build() {
   );
   write(`${PROTOTYPE}scripts/elements.json`, JSON.stringify({ version, elements: known }).replaceAll('"win-', '\n"win-'));
 
-  write(`${PROTOTYPE}references/tokens.md`, tokens());
+  write(`${PROTOTYPE}references/tokens.md`, tokens(version));
 
   write(`${NATIVE}references/controls.md`, names([...elements.values()].sort((a, b) => (a.tagName < b.tagName ? -1 : 1)), camel));
 
@@ -94,124 +96,8 @@ async function build() {
   console.log(`the plugin winui-prototype is written for ${version}`);
 }
 
-/** The names of the tokens that a page may need. The rest are parts of the controls. */
-function tokens() {
-  const css = read('packages/tokens/dist/css/tokens.css');
-  const all = [...new Set([...css.matchAll(/^\s*--win-([\w-]+):/gm)].map((m) => m[1]))].sort();
-  const parts = [
-    ['Text and icons', /^(text-fill|text-on-accent|accent-text)/],
-    ['Backgrounds', /^(card-background|layer-fill|solid-background|subtle-fill|control-fill|accent-fill|smoke-fill)/],
-    ['Status', /^system-fill/],
-    ['Borders and lines', /^(card-stroke|control-stroke|divider|surface-stroke)/],
-    ['Type, for `font`', /^type-/],
-    ['Space', /^space-/],
-    ['Corners and shadows', /^(corner-radius|elevation)-/],
-    ['Fonts', /^font-family/],
-  ];
-  return [
-    '# Tokens',
-    `For WinOnWeb ${version}. Written by a script: do not edit.`,
-    'Write `--win-` before each name: `var(--win-text-fill-color-primary)`. The colors follow light, dark and high contrast.',
-    ...parts.map(([title, names]) => `## ${title}\n\n${all.filter((n) => names.test(n)).map((n) => `\`${n}\``).join(', ')}`),
-    `## Classes
-
-- Borders with WinUI's raised edge, for something of your own: \`win-control-elevation-border\`, on an accent fill
-  \`win-accent-control-elevation-border\`, on a text field \`win-text-control-elevation-border\`, on a circle
-  \`win-circle-elevation-border\`. Give the fill as \`background-color\`, and the corners.
-- Surfaces: \`win-mica\`, \`win-layer\`, \`win-card\`, \`win-acrylic\`. A line: \`<hr class="win-divider">\`.`,
-    `## Other colors for a control
-
-Seldom right: people expect Windows' own. Where it is, as for a button that deletes, use the name of WinUI's brush, on the
-control or around it: ButtonForegroundPointerOver is \`--win-button-foreground-pointer-over\`. Each state has its own, so set
-those for \`-pointer-over\` and \`-pressed\` too. Every control has such names, for each key of
-WinUI's template: CheckBoxCheckBackgroundFillChecked is \`--win-check-box-check-background-fill-checked\`. The text boxes
-share theirs (\`text-control\`). In XAML the same names go in the control's \`Resources\`.`,
-  ].join('\n\n');
-}
-
 function write(path, text) {
   writeFileSync(new URL(path, root), `${text}\n`);
-}
-
-/** The gallery's pages, which are TypeScript. */
-async function gallery() {
-  const { build } = await import('vite');
-  const [{ output }] = await build({
-    configFile: false,
-    logLevel: 'error',
-    build: { write: false, minify: false, lib: { entry: fileURLToPath(new URL('gallery/src/controls/index.ts', root)), formats: ['es'] } },
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(output[0].code).toString('base64')}`);
-}
-
-/** The values of the types that are a choice of words: `ButtonAppearance`, standard, accent or subtle. */
-function unions() {
-  const found = new Map();
-  const src = new URL('packages/components/src/', root);
-  for (const file of readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.ts'))) {
-    const text = readFileSync(new URL(file.replaceAll('\\', '/'), src), 'utf8');
-    for (const [, name, type] of text.matchAll(/export type (\w+) =([^;]+);/g)) {
-      const words = [...type.matchAll(/'([^']+)'/g)].map((m) => m[1]);
-      if (words.length && !type.replace(/'[^']*'|[|\s]/g, '')) found.set(name, words);
-    }
-  }
-  return found;
-}
-
-/** One line, without the remarks on WinUI's names: those are in the other skill. */
-function plain(text = '') {
-  return text
-    .replace(/\s+/g, ' ')
-    .replace(/ \((?:WinUI|the toolkit)(?:'s)?[^()]*(?:\([^()]*\)[^()]*)*\)/g, '')
-    .replace(/ WinUI [A-Z]\w+\.$/, '')
-    .replace(/[\uE000-\uF8FF]/g, (c) => `&#x${c.codePointAt(0).toString(16).toUpperCase()};`)
-    .trim();
-}
-
-/** What most controls have, and the front page of the guide explains. */
-const COMMON = new Set(['disabled', 'name', 'form', 'isDisabled', 'label', 'required', 'input', 'shadowRootOptions', 'popupKind', 'role', 'defaultValue', 'defaultChecked', 'fraction', 'isVertical', 'select']);
-/** Names for screen readers and tooltips, already in English. */
-const WORDS = /(?:Label|Tooltip)$/;
-
-const visible = (m) => (m.privacy ?? 'public') === 'public' && !m.static && !/^[_#]/.test(m.name) && m.description;
-
-function guide(control, elements, values) {
-  const out = [`## ${control.name}`, control.about.split(/(?<=\.) /).filter((s) => !/gallery|every example here/i.test(s)).join(' ')];
-  for (const tag of control.tags) {
-    const d = elements.get(tag);
-    const rows = [];
-    // `label` is an accessible name everywhere but on the commands of a bar, where it shows.
-    const own = (m) => !COMMON.has(m.name) || (m.name === 'label' && tag.startsWith('win-app-bar'));
-    for (const m of d.members.filter(visible).filter(own)) {
-      if (m.kind === 'method') {
-        rows.push(`- method \`${m.name}(${(m.parameters ?? []).map((p) => p.name).join(', ')})\`: ${plain(m.description)}`);
-        continue;
-      }
-      if (WORDS.test(m.name) && m.name !== 'label') continue;
-      const type = (m.type?.text ?? '').replace(' | undefined', '');
-      const words = values.get(type) ?? [...type.matchAll(/'([^']+)'/g)].map((x) => x[1]);
-      const text = plain(m.description);
-      const unsaid = words.some((w) => !text.includes(`\`${w}\``)) ? ` One of ${words.map((w) => `\`${w}\``).join(', ')}.` : '';
-      const start = m.default && !/^(undefined|null|false|''|NaN|-?Number)/.test(m.default) && type !== 'boolean' ? ` Default ${m.default}.` : '';
-      rows.push(`- ${m.attribute ? `\`${m.attribute}\`` : `property \`${m.name}\``}: ${text}${unsaid}${start}`);
-    }
-    for (const e of d.events ?? []) rows.push(`- event \`${e.name}\`: ${plain(e.description)}`);
-    for (const s of d.slots ?? []) if (s.name !== 'description') rows.push(`- ${s.name ? `slot \`${s.name}\`` : 'content'}: ${plain(s.description)}`);
-    out.push(`### \`<${tag}>\``, rows.join('\n') || 'Nothing to set.');
-  }
-  const example = control.examples[0];
-  const at = Object.fromEntries((example.options ?? []).map((o) => [o.name, o.value]));
-  const code = [['html', example.html], ['js', example.js]].map(([language, text]) => {
-    const source = dedent(typeof text === 'function' ? text(at) : (text ?? ''));
-    return source && `\`\`\`${language}\n${source}\n\`\`\``;
-  });
-  return [...out, ...code.filter(Boolean)].join('\n\n');
-}
-
-function dedent(text) {
-  const lines = text.replace(/^[ \t]*\n/, '').trimEnd().split('\n');
-  const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.search(/\S/)));
-  return lines.map((l) => l.slice(Number.isFinite(indent) ? indent : 0)).join('\n');
 }
 
 /** WinUI's name for what has another one on the web. */

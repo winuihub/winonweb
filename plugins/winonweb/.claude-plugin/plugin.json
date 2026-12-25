@@ -1,0 +1,21 @@
+{
+  "name": "winonweb",
+  "version": "0.1.0",
+  "description": "Build web apps that look and behave like Windows 11 apps with WinOnWeb: WinUI 3 controls for React, Vue, Angular, Svelte and plain HTML. Not affiliated with Microsoft.",
+  "author": {
+    "name": "Aadhil"
+  },
+  "homepage": "https://winuihub.com/winonweb/",
+  "repository": "https://github.com/winuihub/winonweb",
+  "license": "MIT",
+  "keywords": [
+    "windows",
+    "winui",
+    "fluent",
+    "react",
+    "vue",
+    "web components",
+    "winonweb"
+  ],
+  "displayName": "WinOnWeb"
+}

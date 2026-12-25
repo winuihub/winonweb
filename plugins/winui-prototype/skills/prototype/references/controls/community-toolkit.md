@@ -1,6 +1,87 @@
 # Community Toolkit
 
-For WinOnWeb 0.1.0-beta.4. Written by a script: do not edit.
+For WinOnWeb 0.1.0-beta.5. Written by a script: do not edit.
+
+## ContentSizer
+
+Use a content sizer to let people resize one element, such as a panel at the side. Between two columns of a grid use a GridSplitter, and for a size that is in a property a PropertySizer. From the Windows Community Toolkit.
+
+### `<win-content-sizer>`
+
+- `orientation`: A `vertical` bar changes the width, and a `horizontal` one the height. Default 'vertical'.
+- `drag-inverted`: The other way around, for an element that is after the bar.
+- `for`: Id of the element to resize, in the same document or shadow root.
+- property `targetControl`: The element to resize, for when it has no id. It goes before `for`.
+- `drag-increment`: The steps of a drag, in pixels, such as 16 to snap to 16, 32 and so on. Default 1.
+- `keyboard-increment`: How far an arrow key moves it, in pixels. Default 8.
+- `no-thumb`: Whether the grip in the middle shows. `no-thumb` hides it.
+- event `input`: It moved a bit.
+- event `change`: It was let go in another place, or moved with a key. This is the time to save the size.
+
+```html
+<div class="app">
+  <div id="panel" class="pane">120 to 320 wide</div>
+  <win-content-sizer for="panel" aria-label="Width of the panel"></win-content-sizer>
+  <div class="pane page">The page</div>
+</div>
+```
+
+## GridSplitter
+
+Use a grid splitter between two parts of a page that share the room, such as a list and what is chosen in it. Give the columns a minmax(), so that neither gets too small. From the Windows Community Toolkit.
+
+### `<win-grid-splitter>`
+
+- `resize-direction`: What it resizes. `auto` sees it by its shape: one that is higher than it is wide resizes columns. One of `auto`, `columns`, `rows`. Default 'auto'.
+- `resize-behavior`: Which two it resizes: those next to its own column, or its own column and one next to it. `based-on-alignment` is the first, unless `justify-self` puts it at the `start` or the `end` of a column. One of `based-on-alignment`, `current-and-next`, `previous-and-current`, `previous-and-next`. Default 'based-on-alignment'.
+- `drag-increment`: The steps of a drag, in pixels, such as 16 to snap to 16, 32 and so on. Default 1.
+- `keyboard-increment`: How far an arrow key moves it, in pixels. Default 8.
+- `no-thumb`: Whether the grip in the middle shows. `no-thumb` hides it.
+- event `input`: It moved a bit.
+- event `change`: It was let go in another place, or moved with a key. This is the time to save the size.
+
+```html
+<div class="app">
+  <div class="pane">At least 100</div>
+  <win-grid-splitter aria-label="Width of the first column"></win-grid-splitter>
+  <div class="pane">The rest</div>
+</div>
+```
+
+## PropertySizer
+
+Use a property sizer for a control that has its size in a property, such as the pane of a NavigationView. From the Windows Community Toolkit.
+
+### `<win-property-sizer>`
+
+- `orientation`: A `vertical` bar is dragged to the side, and a `horizontal` one up and down. Default 'vertical'.
+- `drag-inverted`: The other way around, for what is after the bar.
+- `value`: The size, in pixels. Default 0.
+- `min`: The least the value can be.
+- `max`: The most the value can be.
+- `drag-increment`: The steps of a drag, in pixels, such as 16 to snap to 16, 32 and so on. Default 1.
+- `keyboard-increment`: How far an arrow key moves it, in pixels. Default 8.
+- `no-thumb`: Whether the grip in the middle shows. `no-thumb` hides it.
+- event `input`: The value changed while it is dragged, or with a key.
+- event `change`: It was let go with another value, or moved with a key. This is the time to save the size.
+
+```html
+<div class="app">
+  <win-navigation-view label="Pages" pane-display-mode="left" open-pane-length="200" no-settings no-pane-toggle back-button="collapsed">
+    <win-navigation-view-item slot="menu" icon="&#xE80F;" selected>Home</win-navigation-view-item>
+    <win-navigation-view-item slot="menu" icon="&#xE715;">Mail</win-navigation-view-item>
+    <win-property-sizer value="200" min="140" max="320" aria-label="Width of the pane"></win-property-sizer>
+  </win-navigation-view>
+</div>
+```
+
+```js
+const sizer = document.querySelector('win-property-sizer');
+
+sizer.addEventListener('input', () => {
+  document.querySelector('win-navigation-view').openPaneLength = sizer.value;
+});
+```
 
 ## Segmented
 

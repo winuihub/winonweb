@@ -32,6 +32,7 @@ jobs:
       - run: npm run check:controls
       - run: npm run check:bundle
       - run: npm run check:packages
+      - run: npm run check:guides
       - run: npm run check:skills
       - run: npm test -w @winonweb/tokens
       - run: npx playwright install --with-deps --only-shell chromium
